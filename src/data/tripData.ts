@@ -749,17 +749,18 @@ export const WATHEN_CHECKLIST: WathenChecklistItem[] = [
   },
   {
     id: 'uk-sim',
-    title: 'UK SIM / eSIM Activated',
+    title: 'Verizon Unlock Check, Wi-Fi Calling & UK eSIM Ready',
     detail:
-      'Pre-load an unlocked UK eSIM for arrival navigation, campus Wi-Fi verification, and UK banking SMS.',
-    timing: 'Before Jan 8',
+      'By Dec 18: confirm Settings → General → About → Carrier Lock reads "No SIM Restrictions" and enable Verizon Wi-Fi Calling. Jan 2–5: install a £10/mo giffgaff UK eSIM (+44 number) and switch Verizon Data Roaming OFF before takeoff.',
+    timing: 'Check Dec 18 · Buy Jan 2–5',
+    critical: true,
   },
   {
     id: 'us-card-buffer',
-    title: '2–3 Week US Card Meal Buffer Ready',
+    title: 'Navy Federal Credit Card + Wise UK GBP Account Ready',
     detail:
-      'The £1,140 meal stipend disburses in one lump sum in Weeks 2–3; carry a no-foreign-fee US card for initial expenses.',
-    timing: 'Before Departure',
+      'Carry a Navy Federal credit card ($0 foreign transaction fee; avoid 1% debit fee) for Weeks 1–3. Open Wise from the US for a UK Sort Code & Account Number (confirm acceptance with Bradford Finance; Monzo on arrival as backup).',
+    timing: 'Set Up Dec 2026',
   },
   {
     id: 'welcome-induction',

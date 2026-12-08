@@ -253,26 +253,154 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
         <div className="mt-6 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="p-4">
             <p className="brochure-eyebrow">Weeks 1 – 2</p>
-            <p className="mt-1 font-display text-xl text-charcoal">US Card Buffer</p>
+            <p className="mt-1 font-display text-xl text-charcoal">NFCU Credit Buffer</p>
             <p className="mt-1 text-xs font-light leading-relaxed text-graphite">
-              Bring a no-foreign-transaction-fee US card and open a UK bank account during
-              Welcome &amp; Induction.
+              Tap a Navy Federal credit card ($0 foreign transaction fee; always choose GBP)
+              while your UK stipend details process.
             </p>
           </div>
           <div className="bg-pine-tint/55 p-4">
             <p className="brochure-eyebrow text-pine">Weeks 2 – 3 · Disbursement</p>
             <p className="mt-1 font-display text-xl text-pine">£1,140 Lump Sum</p>
             <p className="mt-1 text-xs font-light leading-relaxed text-charcoal">
-              Full semester stipend transfers in a single payment into Wathen IV&apos;s UK
-              account.
+              Paid via UK BACS transfer requiring a 6-digit UK Sort Code &amp; 8-digit
+              Account Number (Wise or Monzo).
             </p>
           </div>
           <div className="p-4">
             <p className="brochure-eyebrow">Weeks 4 – 17</p>
             <p className="mt-1 font-display text-xl text-charcoal">£67 Weekly Pace</p>
             <p className="mt-1 text-xs font-light leading-relaxed text-graphite">
-              Covers groceries and dining through the May 31 conclusion of ISEP benefits.
+              Spend directly in pounds with zero conversion markup through the May 31 end of
+              ISEP benefits.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Banking & Verizon Mobile Strategy */}
+      <section className="brochure-section space-y-10">
+        {/* Banking Subsection */}
+        <div>
+          <p className="brochure-eyebrow text-pine">
+            Banking Strategy · Navy Federal + UK Stipend
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+            Navy Federal Credit Union &amp; UK GBP Banking
+          </h2>
+
+          <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="p-5">
+              <p className="brochure-eyebrow">Everyday Spending · Navy Federal</p>
+              <p className="mt-1.5 font-display text-xl text-charcoal">
+                Use NFCU Credit ($0 Fee) — Not Debit
+              </p>
+              <ul className="mt-2.5 space-y-1.5 text-sm font-light text-graphite">
+                <li>• All Navy Federal credit cards carry $0 foreign transaction fees.</li>
+                <li>• NFCU debit cards charge a 1% foreign fee + $1 non-network ATM fee.</li>
+                <li>• Always select British Pounds (GBP) on card readers to avoid markup.</li>
+                <li>
+                  • US routing numbers cannot receive UK domestic BACS transfers for the
+                  £1,140 stipend.
+                </li>
+              </ul>
+            </div>
+
+            <div className="p-5">
+              <p className="brochure-eyebrow text-pine">
+                Receiving £1,140 Stipend · Wise / Monzo
+              </p>
+              <p className="mt-1.5 font-display text-xl text-charcoal">
+                UK Sort Code Without a Branch Visit
+              </p>
+              <ul className="mt-2.5 space-y-1.5 text-sm font-light text-graphite">
+                <li>
+                  • Because a 1-semester UK ETA stay is under 6 months, traditional UK banks
+                  often decline short-term students.
+                </li>
+                <li>
+                  • <span className="font-normal text-charcoal">Wise (open in US):</span>{' '}
+                  Gives a real UK Sort Code &amp; Account Number with no UK visa or address
+                  required.
+                </li>
+                <li>
+                  • Confirm via email that Bradford Finance accepts Wise UK details; if a
+                  UK-regulated bank is required, open{' '}
+                  <span className="font-normal text-charcoal">Monzo</span> in 10 minutes
+                  after check-in at The Green.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Verizon Wireless Subsection */}
+        <div>
+          <p className="brochure-eyebrow text-pine">
+            Mobile Strategy · Verizon Wireless &amp; UK eSIM
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+            Dual-eSIM Setup for a Five-Month Semester
+          </h2>
+          <p className="mt-2 border-l border-pine pl-5 font-editorial text-lg font-light italic text-graphite">
+            Avoid relying on Verizon roaming for five straight months: Verizon&apos;s Primary
+            Use Policy flags accounts with &gt;50% international usage over any 60-day
+            window, and US plans do not provide a UK +44 number.
+          </p>
+
+          <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="p-5">
+              <p className="brochure-eyebrow text-pine">
+                Optimal Setup · Wathen IV (5 Months)
+              </p>
+              <p className="mt-1.5 font-display text-xl text-charcoal">
+                Verizon Wi-Fi Calling + UK eSIM (~£10/mo)
+              </p>
+              <ul className="mt-2.5 space-y-1.5 text-sm font-light text-graphite">
+                <li>
+                  • Keep Verizon on your lowest base plan, enable{' '}
+                  <span className="font-normal text-charcoal">Wi-Fi Calling</span> in the
+                  US, and turn Data Roaming OFF before takeoff.
+                </li>
+                <li>
+                  • Add a no-contract{' '}
+                  <span className="font-normal text-charcoal">giffgaff UK eSIM</span>{' '}
+                  (£10/mo for ~15 GB 5G, unlimited UK calls/texts, 5 GB EU roaming, and a
+                  real +44 UK number).
+                </li>
+                <li>
+                  • Total 5-month cost: ~$65 vs. $500+ on Verizon&apos;s $100/mo add-on,
+                  with US iMessage &amp; bank 2FA codes working seamlessly over Wi-Fi Calling.
+                </li>
+              </ul>
+            </div>
+
+            <div className="p-5">
+              <p className="brochure-eyebrow">Mom &amp; Dad (7 Days) · Unlock Timing</p>
+              <p className="mt-1.5 font-display text-xl text-charcoal">
+                Key Verizon Milestones
+              </p>
+              <ul className="mt-2.5 space-y-1.5 text-sm font-light text-graphite">
+                <li>
+                  • <span className="font-normal text-charcoal">By Dec 18:</span> Check
+                  Wathen IV&apos;s iPhone (Settings → General → About → Carrier Lock) for
+                  &ldquo;No SIM Restrictions.&rdquo; Phones bought on/after Jan 27, 2026
+                  remain locked until paid off.
+                </li>
+                <li>
+                  • <span className="font-normal text-charcoal">Jan 2–5:</span> Install
+                  Wathen IV&apos;s giffgaff UK eSIM. For Nikki &amp; Wathen&apos;s 7-day
+                  trip, switch both lines to{' '}
+                  <span className="font-normal text-charcoal">Unlimited Ultimate</span> for
+                  one billing cycle (typically far less than 7 × $12/day TravelPass).
+                </li>
+                <li>
+                  • <span className="font-normal text-charcoal">Jan 8 at Dulles Gate:</span>{' '}
+                  Switch Wathen IV&apos;s Verizon Data Roaming OFF and set Cellular Data to
+                  the UK eSIM.
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
