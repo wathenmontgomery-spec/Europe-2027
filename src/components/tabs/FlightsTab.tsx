@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-  Check,
-  CheckCircle2,
-  ExternalLink,
-  Plane,
-  ShieldCheck,
-  Sparkles,
-  Ticket,
-} from 'lucide-react';
+import { Check, ExternalLink, ShieldCheck } from 'lucide-react';
 import {
   DECISION_DEADLINES,
   FLIGHT_PRICING,
@@ -40,74 +32,55 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
   const isFlightLocked = Boolean(selections.completedDeadlines[flightDeadline.id]);
   const pricing =
     FLIGHT_PRICING.matrix[selections.flightDate][selections.seatingTier];
-
   const isFriRecommended = selections.flightDate === 'fri-jan-8';
 
   return (
-    <div className="space-y-5">
-      {/* Editorial Hero */}
-      <EditorialImage
-        slug="westminster-twilight"
-        alt="Palace of Westminster, Big Ben, and the River Thames illuminated at crisp winter twilight"
-        eager
-        aspectClass="aspect-[16/10] sm:aspect-[16/8]"
-      >
-        <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="rounded-full bg-emerald-york/95 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white shadow">
-            Jan 8–15, 2027 · Operation Drop Off Wathen IV
-          </span>
+    <div>
+      {/* Brochure Masthead & Hero */}
+      <section className="pb-8 border-b border-stone-hairline">
+        <div className="mb-5 text-center sm:mb-7">
+          <p className="brochure-eyebrow">
+            Montgomery Family · January 8–15, 2027
+          </p>
+          <h1 className="mt-2 font-display text-4xl font-light tracking-tight text-charcoal sm:text-6xl">
+            Yorkshire &amp; London
+          </h1>
+          <p className="mx-auto mt-2 max-w-xl font-editorial text-lg font-light italic text-graphite sm:text-2xl">
+            University of Bradford spring arrival, a three-night Leeds base, and a winter
+            sojourn in London.
+          </p>
         </div>
-        <h1 className="font-display text-2xl font-bold leading-tight text-white sm:text-4xl">
-          Montgomery Family European Vacation
-        </h1>
-        <p className="mt-1.5 font-editorial text-lg italic leading-snug text-amber-100 sm:text-2xl">
-          “Look Kids, Big Ben! Parliament! (And The Green at University of Bradford!)”
-        </p>
-      </EditorialImage>
 
-      {/* Griswold Flights Callout */}
-      <div className="editorial-card border-l-4 border-l-emerald-york p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-york">
-              Griswold Flight Directive
-            </p>
-            <p className="mt-1 font-editorial text-xl font-semibold italic leading-snug text-ink sm:text-2xl">
-              “Skip the Family Truckster — Fly Nonstop IAD → LHR in Economy Delight
-              (6&apos;3&quot; Legroom Approved).”
-            </p>
-          </div>
-          <PassportStamp
-            label={`6'3" APPROVED`}
-            sublabel="IAD → LHR"
-            tone="emerald"
-            rotate="right"
-          />
-        </div>
-      </div>
+        <EditorialImage
+          slug="westminster-twilight"
+          alt="Palace of Westminster, Big Ben, and the River Thames illuminated at crisp winter twilight"
+          eager
+          aspectClass="aspect-[16/10] sm:aspect-[16/8]"
+          eyebrow="Washington Dulles (IAD) — London Heathrow (LHR)"
+          caption="Nonstop Transatlantic Crossing"
+        />
+      </section>
 
-      {/* Urgent Flight Decision Countdown Card */}
-      <div className="editorial-card p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded bg-crimson-light px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-crimson-rail">
-                {flightDeadline.priorityLabel}
-              </span>
-              <span className="text-xs font-semibold text-slate-600">
-                Due {flightDeadline.deadlineDisplay}
-              </span>
-            </div>
+      {/* Editorial Pull-Note & Tonight's Milestone */}
+      <section className="brochure-section">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
+          <div className="max-w-xl space-y-2 border-l border-pine pl-5">
+            <p className="brochure-eyebrow text-pine">
+              {flightDeadline.priorityLabel} · {flightDeadline.deadlineDisplay}
+            </p>
             <h2
-              className={`mt-1.5 font-display text-lg font-bold text-ink sm:text-xl ${
-                isFlightLocked ? 'line-through opacity-60' : ''
+              className={`font-display text-2xl font-normal text-charcoal sm:text-3xl ${
+                isFlightLocked ? 'line-through opacity-55' : ''
               }`}
             >
               {flightDeadline.title}
             </h2>
-            <p className="mt-1 text-sm text-slate-600">{flightDeadline.whyItMatters}</p>
+            <p className="text-sm font-light leading-relaxed text-graphite">
+              {flightDeadline.whyItMatters}
+            </p>
           </div>
-          <div className="flex flex-col items-end gap-2">
+
+          <div className="flex flex-wrap items-center gap-3 sm:flex-col sm:items-end">
             <CountdownChip
               isoTimestamp={flightDeadline.isoTimestamp}
               nowMs={nowMs}
@@ -116,147 +89,152 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             <button
               type="button"
               onClick={() => onToggleDeadline(flightDeadline.id)}
-              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-sm border px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] transition ${
                 isFlightLocked
-                  ? 'border-emerald-york bg-emerald-light text-emerald-york'
-                  : 'border-slate-300 bg-white text-ink hover:bg-slate-50'
+                  ? 'border-pine bg-pine-tint text-pine'
+                  : 'border-stone-hairline bg-paper text-charcoal hover:border-charcoal'
               }`}
             >
-              <CheckCircle2 className="h-4 w-4" />
-              <span>{isFlightLocked ? 'Booked & Locked' : 'Mark Flights Booked'}</span>
+              <Check className="h-3.5 w-3.5 stroke-[1.75]" />
+              <span>{isFlightLocked ? 'Flights Confirmed' : 'Mark Confirmed'}</span>
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Step 1: Outbound Date Picker */}
-      <section className="editorial-card p-4 sm:p-5" aria-labelledby="outbound-heading">
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-brass-luggage">
-              Decision 1A · Pick Outbound Date
-            </p>
-            <h2 id="outbound-heading" className="font-display text-lg font-bold text-ink">
-              Friday Jan 8 vs. Saturday Jan 9
-            </h2>
+      {/* Flight Configuration: Date & Cabin */}
+      <section className="brochure-section space-y-8" aria-labelledby="outbound-heading">
+        <div>
+          <p className="brochure-eyebrow">01 · Departure Date</p>
+          <h2
+            id="outbound-heading"
+            className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl"
+          >
+            Select Outbound Crossing
+          </h2>
+
+          <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <button
+              type="button"
+              onClick={() => onChangeFlightDate('fri-jan-8')}
+              aria-pressed={selections.flightDate === 'fri-jan-8'}
+              className={`flex min-h-[124px] flex-col justify-between p-5 text-left transition ${
+                selections.flightDate === 'fri-jan-8'
+                  ? 'bg-paper ring-1 ring-inset ring-pine/30'
+                  : 'bg-transparent hover:bg-paper/60'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-pine">
+                    Recommended · Save $610
+                  </span>
+                  <p className="mt-1 font-display text-2xl font-normal text-charcoal">
+                    Fri, Jan 8 — Fri, Jan 15
+                  </p>
+                </div>
+                <span
+                  className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                    selections.flightDate === 'fri-jan-8'
+                      ? 'border-pine bg-pine text-white'
+                      : 'border-stone-muted'
+                  }`}
+                >
+                  {selections.flightDate === 'fri-jan-8' && (
+                    <Check className="h-3 w-3 stroke-[2.2]" />
+                  )}
+                </span>
+              </div>
+              <p className="mt-3 text-sm font-light text-graphite">
+                Two round-trip fares at{' '}
+                <span className="font-medium text-charcoal">$1,949</span> plus Wathen IV
+                one-way at <span className="font-medium text-charcoal">$544</span>. Adds a
+                calm Sunday in Yorkshire before Monday campus arrival.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onChangeFlightDate('sat-jan-9')}
+              aria-pressed={selections.flightDate === 'sat-jan-9'}
+              className={`flex min-h-[124px] flex-col justify-between p-5 text-left transition ${
+                selections.flightDate === 'sat-jan-9'
+                  ? 'bg-paper ring-1 ring-inset ring-pine/30'
+                  : 'bg-transparent hover:bg-paper/60'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-graphite">
+                    +$610 vs. Friday
+                  </span>
+                  <p className="mt-1 font-display text-2xl font-normal text-charcoal">
+                    Sat, Jan 9 — Fri, Jan 15
+                  </p>
+                </div>
+                <span
+                  className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                    selections.flightDate === 'sat-jan-9'
+                      ? 'border-pine bg-pine text-white'
+                      : 'border-stone-muted'
+                  }`}
+                >
+                  {selections.flightDate === 'sat-jan-9' && (
+                    <Check className="h-3 w-3 stroke-[2.2]" />
+                  )}
+                </span>
+              </div>
+              <p className="mt-3 text-sm font-light text-graphite">
+                Two round-trip fares at{' '}
+                <span className="font-medium text-charcoal">$2,559</span> plus Wathen IV
+                one-way at <span className="font-medium text-charcoal">$544</span>. Arrives
+                Sunday morning with a tighter turnaround into Monday arrival.
+              </p>
+            </button>
           </div>
-          <Plane className="h-5 w-5 text-emerald-york" />
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          {/* Option 1: Fri Jan 8 */}
-          <button
-            type="button"
-            onClick={() => onChangeFlightDate('fri-jan-8')}
-            aria-pressed={selections.flightDate === 'fri-jan-8'}
-            className={`relative flex min-h-[108px] flex-col justify-between rounded-2xl border-2 p-4 text-left transition ${
-              selections.flightDate === 'fri-jan-8'
-                ? 'border-emerald-york bg-emerald-light/45 shadow-sm'
-                : 'border-slate-200 bg-white hover:border-slate-300'
-            }`}
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="inline-block rounded-full bg-emerald-york px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                  Recommended · Save $610
-                </span>
-                <p className="mt-1.5 text-base font-extrabold text-ink">
-                  Fri, Jan 8 → Fri, Jan 15
-                </p>
-              </div>
-              <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
-                  selections.flightDate === 'fri-jan-8'
-                    ? 'border-emerald-york bg-emerald-york text-white'
-                    : 'border-slate-300 bg-white'
-                }`}
-              >
-                {selections.flightDate === 'fri-jan-8' && <Check className="h-3.5 w-3.5" />}
-              </span>
-            </div>
-            <p className="mt-2 text-sm text-slate-700">
-              2 RT: <strong className="text-emerald-york">$1,949</strong> + Wathen IV 1-Way{' '}
-              <strong>$544</strong>. Extra jet-lag buffer day in Leeds before Mon move-in!
-            </p>
-          </button>
+        <div>
+          <p className="brochure-eyebrow">02 · Cabin Comfort</p>
+          <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+            Select Seating Class
+          </h2>
 
-          {/* Option 2: Sat Jan 9 */}
-          <button
-            type="button"
-            onClick={() => onChangeFlightDate('sat-jan-9')}
-            aria-pressed={selections.flightDate === 'sat-jan-9'}
-            className={`relative flex min-h-[108px] flex-col justify-between rounded-2xl border-2 p-4 text-left transition ${
-              selections.flightDate === 'sat-jan-9'
-                ? 'border-emerald-york bg-emerald-light/45 shadow-sm'
-                : 'border-slate-200 bg-white hover:border-slate-300'
-            }`}
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="inline-block rounded-full bg-brass-light px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-brass-dark">
-                  +$610 vs. Friday
-                </span>
-                <p className="mt-1.5 text-base font-extrabold text-ink">
-                  Sat, Jan 9 → Fri, Jan 15
-                </p>
-              </div>
-              <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
-                  selections.flightDate === 'sat-jan-9'
-                    ? 'border-emerald-york bg-emerald-york text-white'
-                    : 'border-slate-300 bg-white'
-                }`}
-              >
-                {selections.flightDate === 'sat-jan-9' && <Check className="h-3.5 w-3.5" />}
-              </span>
-            </div>
-            <p className="mt-2 text-sm text-slate-700">
-              2 RT: <strong>$2,559</strong> + Wathen IV 1-Way <strong>$544</strong>. Lands Sun
-              morning, tighter sprint into Mon Jan 11 Bradford move-in.
-            </p>
-          </button>
-        </div>
-
-        {/* Step 2: Seating Tier Picker */}
-        <div className="mt-5">
-          <p className="mb-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-brass-luggage">
-            Decision 1B · Pick Cabin & Legroom
-          </p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             <button
               type="button"
               onClick={() => onChangeSeating('econ-delight')}
               aria-pressed={selections.seatingTier === 'econ-delight'}
-              className={`flex min-h-[96px] flex-col justify-between rounded-2xl border-2 p-4 text-left transition ${
+              className={`flex min-h-[112px] flex-col justify-between p-5 text-left transition ${
                 selections.seatingTier === 'econ-delight'
-                  ? 'border-emerald-york bg-emerald-light/45 shadow-sm'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
+                  ? 'bg-paper ring-1 ring-inset ring-pine/30'
+                  : 'bg-transparent hover:bg-paper/60'
               }`}
             >
-              <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-york px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                    <Sparkles className="h-3 w-3" /> Smart Pick
+                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-pine">
+                    Balanced Value · 34&quot; Pitch
                   </span>
-                  <p className="mt-1 text-base font-extrabold text-ink">
+                  <p className="mt-1 font-display text-2xl font-normal text-charcoal">
                     Economy + Economy Delight
                   </p>
                 </div>
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
+                  className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                     selections.seatingTier === 'econ-delight'
-                      ? 'border-emerald-york bg-emerald-york text-white'
-                      : 'border-slate-300 bg-white'
+                      ? 'border-pine bg-pine text-white'
+                      : 'border-stone-muted'
                   }`}
                 >
                   {selections.seatingTier === 'econ-delight' && (
-                    <Check className="h-3.5 w-3.5" />
+                    <Check className="h-3 w-3 stroke-[2.2]" />
                   )}
                 </span>
               </div>
-              <p className="mt-1.5 text-sm text-slate-700">
-                Up to <strong>34&quot; pitch</strong> on Virgin Atlantic (3&quot; extra legroom +
-                priority check-in & boarding).
+              <p className="mt-2.5 text-sm font-light text-graphite">
+                Up to 34&quot; Virgin Atlantic legroom (comfortable for 6&apos;3&quot;
+                height) with priority check-in and boarding.
               </p>
             </button>
 
@@ -264,227 +242,205 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
               type="button"
               onClick={() => onChangeSeating('premium-econ')}
               aria-pressed={selections.seatingTier === 'premium-econ'}
-              className={`flex min-h-[96px] flex-col justify-between rounded-2xl border-2 p-4 text-left transition ${
+              className={`flex min-h-[112px] flex-col justify-between p-5 text-left transition ${
                 selections.seatingTier === 'premium-econ'
-                  ? 'border-emerald-york bg-emerald-light/45 shadow-sm'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
+                  ? 'bg-paper ring-1 ring-inset ring-pine/30'
+                  : 'bg-transparent hover:bg-paper/60'
               }`}
             >
-              <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="inline-block rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
-                    Splurge Cabin
+                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-graphite">
+                    Dedicated Cabin · 38&quot; Pitch
                   </span>
-                  <p className="mt-1 text-base font-extrabold text-ink">
+                  <p className="mt-1 font-display text-2xl font-normal text-charcoal">
                     Full Premium Economy
                   </p>
                 </div>
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
+                  className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                     selections.seatingTier === 'premium-econ'
-                      ? 'border-emerald-york bg-emerald-york text-white'
-                      : 'border-slate-300 bg-white'
+                      ? 'border-pine bg-pine text-white'
+                      : 'border-stone-muted'
                   }`}
                 >
                   {selections.seatingTier === 'premium-econ' && (
-                    <Check className="h-3.5 w-3.5" />
+                    <Check className="h-3 w-3 stroke-[2.2]" />
                   )}
                 </span>
               </div>
-              <p className="mt-1.5 text-sm text-slate-700">
-                <strong>38&quot; pitch</strong>, wider leather seat, prosecco welcome & dedicated
-                cabin ($4,642 2-RT on Fri Jan 8).
+              <p className="mt-2.5 text-sm font-light text-graphite">
+                Wider leather seating, elevated dining, and dedicated cabin ($4,642 for two
+                round-trips on Fri Jan 8).
               </p>
             </button>
           </div>
         </div>
       </section>
 
-      {/* Boarding-Pass Live Total Summary Card */}
-      <section className="editorial-card overflow-hidden p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Ticket className="h-5 w-5 text-crimson-rail" />
-            <span className="text-xs font-extrabold uppercase tracking-[0.15em] text-crimson-rail">
-              Live Boarding Pass Quote · Nonstop IAD ↔ LHR
-            </span>
+      {/* Live Fare Ledger (Open Architectural Grid, No Heavy Card Box) */}
+      <section className="brochure-section">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div>
+            <p className="brochure-eyebrow">Live Airfare Summary · Nonstop IAD ↔ LHR</p>
+            <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+              {pricing.headline}
+            </h2>
           </div>
           <PassportStamp
             label={
               pricing.deltaVsPrior2RT < 0
-                ? `SAVE $${Math.abs(pricing.deltaVsPrior2RT).toLocaleString()}`
-                : 'PREMIUM CABIN'
+                ? `Saves $${Math.abs(pricing.deltaVsPrior2RT).toLocaleString()}`
+                : 'Premium Cabin'
             }
-            tone={pricing.deltaVsPrior2RT < 0 ? 'emerald' : 'brass'}
-            rotate="right"
+            tone={pricing.deltaVsPrior2RT < 0 ? 'emerald' : 'ink'}
           />
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-xl bg-mist p-3.5">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Nikki & Wathen (2 RT)
-            </p>
-            <p className="mt-1 font-display text-2xl font-bold text-ink">
+        <div className="mt-6 grid grid-cols-1 divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="p-5">
+            <p className="brochure-eyebrow">Nikki &amp; Wathen (2 RT)</p>
+            <p className="mt-2 font-display text-4xl font-light text-charcoal">
               ${pricing.twoRT.toLocaleString()}
               {pricing.estimated && (
-                <span className="ml-1 text-xs font-semibold text-brass-luggage">est.</span>
+                <span className="ml-1.5 font-sans text-xs font-light text-graphite">
+                  est.
+                </span>
               )}
             </p>
-            <p className="mt-0.5 text-xs text-slate-600">
-              {pricing.deltaVsPrior2RT < 0 ? (
-                <span className="font-bold text-emerald-york">
-                  −${Math.abs(pricing.deltaVsPrior2RT).toLocaleString()} vs. prior $3,040 quote
-                </span>
-              ) : (
-                <span className="font-semibold text-brass-dark">
-                  +${pricing.deltaVsPrior2RT.toLocaleString()} vs. prior $3,040 Econ quote
-                </span>
-              )}
+            <p className="mt-1 text-xs font-light text-graphite">
+              {pricing.deltaVsPrior2RT < 0
+                ? `−$${Math.abs(pricing.deltaVsPrior2RT).toLocaleString()} vs. prior $3,040 quote`
+                : `+$${pricing.deltaVsPrior2RT.toLocaleString()} vs. prior $3,040 economy quote`}
             </p>
           </div>
 
-          <div className="rounded-xl bg-mist p-3.5">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Wathen IV (1-Way Nonstop)
-            </p>
-            <p className="mt-1 font-display text-2xl font-bold text-ink">
+          <div className="p-5">
+            <p className="brochure-eyebrow">Wathen IV (1-Way Nonstop)</p>
+            <p className="mt-2 font-display text-4xl font-light text-charcoal">
               ${pricing.wathenOneWay.toLocaleString()}
             </p>
-            <p className="mt-0.5 text-xs text-slate-600">
-              Direct IAD → LHR (never via Ireland!)
+            <p className="mt-1 text-xs font-light text-graphite">
+              Direct IAD → LHR (avoids Ireland transit)
             </p>
           </div>
 
-          <div className="rounded-xl border-2 border-emerald-york/25 bg-emerald-light/45 p-3.5">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-york">
-              All-In Family Airfare
-            </p>
-            <p className="mt-1 font-display text-3xl font-extrabold text-emerald-york">
+          <div className="bg-pine-tint/55 p-5">
+            <p className="brochure-eyebrow text-pine">Combined Family Airfare</p>
+            <p className="mt-2 font-display text-4xl font-normal text-pine">
               ${pricing.total.toLocaleString()}
             </p>
-            <p className="mt-0.5 text-xs font-semibold text-emerald-dark">
-              {isFriRecommended ? 'Fri Jan 8 – Fri Jan 15' : 'Sat Jan 9 – Fri Jan 15'}
+            <p className="mt-1 text-xs font-light text-pine">
+              {isFriRecommended ? 'Fri, Jan 8 — Fri, Jan 15' : 'Sat, Jan 9 — Fri, Jan 15'}
             </p>
           </div>
         </div>
 
-        {/* Perforated Boarding Pass Divider */}
-        <div className="boarding-divider" />
+        <p className="mt-4 text-sm font-light leading-relaxed text-graphite">
+          {pricing.cabinNote}
+        </p>
 
-        <p className="text-sm font-semibold text-ink">{pricing.headline}</p>
-        <p className="mt-1 text-sm leading-relaxed text-slate-600">{pricing.cabinNote}</p>
-
-        {/* Quick Comparison Reference Table -> Stacked Mobile Cards */}
-        <div className="mt-4 grid gap-2 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs">
-            <p className="font-bold text-slate-500">Fri Jan 8 + Econ Delight</p>
-            <p className="mt-0.5 font-extrabold text-emerald-york">
-              $1,949 + $544 = $2,493
-            </p>
-            <p className="text-[11px] text-slate-600">−$1,091 vs. prior $3,040 2-RT</p>
+        {/* Quiet 3-Option Reference Strip */}
+        <div className="mt-6 grid gap-4 border-t border-stone-hairline pt-5 text-xs sm:grid-cols-3">
+          <div>
+            <p className="font-medium text-charcoal">Fri Jan 8 · Economy Delight</p>
+            <p className="mt-0.5 font-light text-pine">$1,949 + $544 = $2,493 (−$1,091)</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs">
-            <p className="font-bold text-slate-500">Sat Jan 9 + Econ Delight</p>
-            <p className="mt-0.5 font-extrabold text-ink">$2,559 + $544 = $3,103</p>
-            <p className="text-[11px] text-slate-600">−$481 vs. prior $3,040 2-RT</p>
+          <div>
+            <p className="font-medium text-charcoal">Sat Jan 9 · Economy Delight</p>
+            <p className="mt-0.5 font-light text-graphite">$2,559 + $544 = $3,103 (−$481)</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs">
-            <p className="font-bold text-slate-500">Fri Jan 8 + Premium Econ</p>
-            <p className="mt-0.5 font-extrabold text-ink">$4,642 + $544 = $5,186</p>
-            <p className="text-[11px] text-slate-600">38&quot; full Premium cabin</p>
+          <div>
+            <p className="font-medium text-charcoal">Fri Jan 8 · Premium Economy</p>
+            <p className="mt-0.5 font-light text-graphite">$4,642 + $544 = $5,186</p>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2.5">
+        <div className="mt-6 flex flex-wrap gap-3">
           <a
             href={VERIFIED_LINKS.googleFlights}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-york px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-dark"
+            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-sm bg-pine px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-white transition hover:bg-pine-dark sm:flex-none"
           >
-            <span>Verify on Google Flights</span>
-            <ExternalLink className="h-4 w-4" />
+            <span>Google Flights</span>
+            <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
           </a>
           <a
             href={VERIFIED_LINKS.virginAtlantic}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-slate-50"
+            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-sm border border-charcoal px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-charcoal transition hover:bg-charcoal hover:text-white sm:flex-none"
           >
             <span>Virgin Economy Delight</span>
-            <ExternalLink className="h-4 w-4" />
+            <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
           </a>
         </div>
       </section>
 
-      {/* SkyMiles & PNR Linking Playbook */}
-      <section className="editorial-card p-4 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      {/* SkyMiles & Two-Reservation Booking Protocol */}
+      <section className="brochure-section">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-york">
-              Booking Playbook · Zero Hassle
-            </p>
-            <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
+            <p className="brochure-eyebrow">Booking Protocol · Delta.com</p>
+            <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
               SkyMiles &amp; Two-PNR Linking Guide
             </h2>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-york/25 bg-emerald-light/60 px-3 py-2">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-york" />
-            <div className="text-xs leading-tight">
-              <span className="block font-semibold text-slate-600">Nikki&apos;s SkyMiles</span>
-              <span className="font-mono text-sm font-extrabold tracking-wider text-ink">
-                {NIKKI_SKYMILES_MASKED}
-              </span>
-            </div>
+
+          <div className="inline-flex items-center gap-2 border-b border-stone-hairline pb-1 text-xs">
+            <ShieldCheck className="h-4 w-4 text-pine stroke-[1.5]" />
+            <span className="font-light text-graphite">Nikki&apos;s SkyMiles:</span>
+            <span className="font-mono font-medium tracking-wider text-charcoal">
+              {NIKKI_SKYMILES_MASKED}
+            </span>
           </div>
         </div>
 
-        <ol className="mt-4 space-y-3">
+        <ol className="mt-6 divide-y divide-stone-hairline border-t border-stone-hairline">
           {[
             {
               step: '01',
-              title: 'Book 2 Separate Reservations (PNRs) on Delta.com',
-              body: `Pay with the Delta SkyMiles Amex and attach Nikki’s SkyMiles (${NIKKI_SKYMILES_MASKED}). PNR #1 = Nikki & Wathen Round-Trip (IAD ↔ LHR); PNR #2 = Wathen IV One-Way (IAD → LHR) on the exact same outbound flight.`,
+              title: 'Ticket Two Separate Reservations on Delta.com',
+              body: `Book using the Delta SkyMiles Amex with Nikki’s SkyMiles (${NIKKI_SKYMILES_MASKED}). Reservation 1 covers Nikki & Wathen round-trip (IAD ↔ LHR); Reservation 2 covers Wathen IV one-way (IAD → LHR) on the identical outbound flight.`,
             },
             {
               step: '02',
-              title: 'Select Virgin Atlantic Economy Delight Seats',
-              body: 'Up to 34" pitch keeps Wathen (6\'3") and Wathen IV comfortable overnight without paying the $2,693 Premium Economy leap.',
+              title: 'Select Virgin Atlantic Economy Delight Seating',
+              body: 'Provides up to 34" pitch for comfortable overnight rest without the $2,693 jump to full Premium Economy.',
             },
             {
               step: '03',
-              title: 'Message or Call Delta to Link Both PNRs (TCP)',
-              body: 'Right after checkout, open Delta Chat or call to add a “To Complete Party” link between both confirmation codes so seats stay grouped and disruption rebooking keeps all 3 together.',
+              title: 'Request a Reservation Link (TCP) via Delta Messaging',
+              body: 'Immediately after ticketing, message or call Delta to cross-reference both confirmation numbers so seats remain grouped during any schedule adjustments.',
             },
             {
               step: '04',
-              title: 'Backed by Delta’s 24-Hour Risk-Free Cancellation',
-              body: 'Locking before tonight’s 8:00 PM EST cutoff protects the $1,949 fare ahead of the Dec 10 30-day advance cliff—with full 24-hour refund safety if Nikki tweaks dates!',
+              title: 'Protected by Delta’s 24-Hour Risk-Free Cancellation',
+              body: 'Securing fares prior to tonight’s 8:00 PM EST window beats the December 10 advance-purchase increase while retaining a full 24-hour refund grace period.',
             },
           ].map((item) => (
-            <li
-              key={item.step}
-              className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-mist/60 p-3.5"
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink font-mono text-xs font-extrabold text-white">
-                {item.step}
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-sm font-extrabold text-ink">{item.title}</h3>
-                <p className="mt-0.5 text-sm leading-relaxed text-slate-600">{item.body}</p>
+            <li key={item.step} className="grid gap-2 py-4 sm:grid-cols-[56px_1fr]">
+              <span className="font-display text-xl font-light text-pine">{item.step}</span>
+              <div>
+                <h3 className="font-sans text-sm font-medium text-charcoal">{item.title}</h3>
+                <p className="mt-1 text-sm font-light leading-relaxed text-graphite">
+                  {item.body}
+                </p>
               </div>
             </li>
           ))}
         </ol>
 
-        <button
-          type="button"
-          onClick={onOpenShare}
-          className="mt-4 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.99]"
-        >
-          <span>Text My Flight Pick to Wathen (Send the Griswold Plan!)</span>
-        </button>
+        <div className="mt-7">
+          <button
+            type="button"
+            onClick={onOpenShare}
+            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-sm bg-charcoal px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-linen transition hover:bg-pine sm:w-auto"
+          >
+            Share My Selections with Wathen
+          </button>
+        </div>
       </section>
     </div>
   );

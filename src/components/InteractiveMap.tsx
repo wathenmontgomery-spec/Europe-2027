@@ -11,32 +11,32 @@ interface InteractiveMapProps {
 }
 
 const CATEGORY_COLORS: Record<MapLocation['category'], string> = {
-  hotel: '#0F5132',
-  campus: '#9B1C1C',
-  transit: '#111827',
-  landmark: '#B45309',
-  dining: '#7C2D12',
+  hotel: '#1E3A2F',
+  campus: '#7F1D1D',
+  transit: '#1C1F24',
+  landmark: '#4B5563',
+  dining: '#374151',
 };
 
 const CATEGORY_LABELS: Record<MapLocation['category'], string> = {
-  hotel: 'Marriott',
-  campus: 'Campus / Move-In',
-  transit: 'Rail Hub',
+  hotel: 'Accommodation',
+  campus: 'University of Bradford',
+  transit: 'Rail Station',
   landmark: 'Landmark',
-  dining: 'Zero-Oyster Dining',
+  dining: 'Dining',
 };
 
 function createPinIcon(category: MapLocation['category']): L.DivIcon {
   const fill = CATEGORY_COLORS[category];
   return L.divIcon({
     className: 'custom-map-pin',
-    html: `<svg width="28" height="36" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg">
-      <path d="M14 1C6.8 1 1 6.8 1 14c0 9.6 13 21 13 21s13-11.4 13-21C27 6.8 21.2 1 14 1z" fill="${fill}" stroke="#FFFFFF" stroke-width="2.2"/>
-      <circle cx="14" cy="13.5" r="4.8" fill="#FFFFFF"/>
+    html: `<svg width="24" height="32" viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 1C5.9 1 1 5.9 1 12c0 8.2 11 18.5 11 18.5S23 20.2 23 12C23 5.9 18.1 1 12 1z" fill="${fill}" stroke="#FAF9F6" stroke-width="1.8"/>
+      <circle cx="12" cy="11.5" r="3.6" fill="#FAF9F6"/>
     </svg>`,
-    iconSize: [28, 36],
-    iconAnchor: [14, 35],
-    popupAnchor: [0, -32],
+    iconSize: [24, 32],
+    iconAnchor: [12, 31],
+    popupAnchor: [0, -28],
   });
 }
 
@@ -79,7 +79,6 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
   useEffect(() => {
     if (!mapContainerRef.current) return;
 
-    // Initialize Leaflet once
     if (!mapInstanceRef.current) {
       const map = L.map(mapContainerRef.current, {
         scrollWheelZoom: false,
@@ -94,12 +93,8 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         }
       );
 
-      tileLayer.on('tileerror', () => {
-        setTileOffline(true);
-      });
-      tileLayer.on('tileload', () => {
-        setTileOffline(false);
-      });
+      tileLayer.on('tileerror', () => setTileOffline(true));
+      tileLayer.on('tileload', () => setTileOffline(false));
 
       tileLayer.addTo(map);
       mapInstanceRef.current = map;
@@ -107,7 +102,6 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
 
     const map = mapInstanceRef.current;
 
-    // Clear existing markers
     Object.values(markersRef.current).forEach((m) => m.remove());
     markersRef.current = {};
 
@@ -120,22 +114,22 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
 
       const popupHtml = `
         <div style="min-width:210px;max-width:250px;">
-          <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:${badgeColor};margin-bottom:2px;">
+          <div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.14em;color:${badgeColor};margin-bottom:3px;">
             ${CATEGORY_LABELS[loc.category]}
           </div>
-          <div style="font-weight:800;font-size:14px;color:#111827;margin-bottom:4px;">
+          <div style="font-family:Georgia,serif;font-size:16px;color:#1C1F24;margin-bottom:4px;">
             ${loc.name}
           </div>
-          <div style="font-size:12px;color:#475569;margin-bottom:8px;">
+          <div style="font-size:12px;color:#555B65;margin-bottom:10px;font-weight:300;">
             ${loc.subtitle}
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a href="${appleUrl}" target="_blank" rel="noopener noreferrer"
-              style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:8px;background:#111827;color:#FFFFFF;font-size:11px;font-weight:700;text-decoration:none;">
+              style="display:inline-flex;align-items:center;padding:6px 10px;border:1px solid #1C1F24;border-radius:2px;color:#1C1F24;font-size:11px;font-weight:500;text-decoration:none;letter-spacing:0.06em;">
               Apple Maps ↗
             </a>
             <a href="${googleUrl}" target="_blank" rel="noopener noreferrer"
-              style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:8px;background:#0F5132;color:#FFFFFF;font-size:11px;font-weight:700;text-decoration:none;">
+              style="display:inline-flex;align-items:center;padding:6px 10px;background:#1E3A2F;border-radius:2px;color:#FFFFFF;font-size:11px;font-weight:500;text-decoration:none;letter-spacing:0.06em;">
               Google Maps ↗
             </a>
           </div>
@@ -162,7 +156,6 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
       map.fitBounds(bounds.pad(0.18), { maxZoom: 13 });
     }
 
-    // Ensure proper layout inside tabs
     const timer = window.setTimeout(() => {
       map.invalidateSize();
     }, 150);
@@ -192,35 +185,35 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
   };
 
   return (
-    <div className="editorial-card overflow-hidden p-4 sm:p-5">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-emerald-york">
+          <p className="brochure-eyebrow">
             {mode === 'campus'
-              ? 'University of Bradford Campus Map'
-              : 'Interactive Live Pin Map (OpenStreetMap)'}
+              ? 'University of Bradford · Campus Map'
+              : 'Interactive Regional Map'}
           </p>
-          <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
+          <h3 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
             {mode === 'campus'
-              ? 'The Green & Campus Surroundings'
+              ? 'The Green & Surrounding Campus'
               : region === 'yorkshire'
-              ? 'Yorkshire: Leeds & Bradford Pins'
-              : 'London: Marriotts, Sights & Dining'}
+              ? 'Yorkshire — Leeds & Bradford'
+              : 'London — Hotels, Landmarks & Dining'}
           </h3>
         </div>
 
         {mode === 'full' && (
-          <div className="inline-flex rounded-xl border border-slate-200 bg-mist p-1">
+          <div className="inline-flex border-b border-stone-hairline">
             <button
               type="button"
               onClick={() => {
                 setRegion('yorkshire');
                 setSelectedLocId('map-leeds-marriott');
               }}
-              className={`min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs font-extrabold transition ${
+              className={`min-h-[44px] border-b-2 px-4 py-2 text-xs uppercase tracking-[0.14em] transition ${
                 region === 'yorkshire'
-                  ? 'bg-emerald-york text-white shadow-sm'
-                  : 'text-slate-600 hover:text-ink'
+                  ? 'border-pine font-medium text-charcoal'
+                  : 'border-transparent font-light text-graphite hover:text-charcoal'
               }`}
             >
               Yorkshire (8)
@@ -231,10 +224,10 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
                 setRegion('london');
                 setSelectedLocId('map-st-pancras');
               }}
-              className={`min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs font-extrabold transition ${
+              className={`min-h-[44px] border-b-2 px-4 py-2 text-xs uppercase tracking-[0.14em] transition ${
                 region === 'london'
-                  ? 'bg-emerald-york text-white shadow-sm'
-                  : 'text-slate-600 hover:text-ink'
+                  ? 'border-pine font-medium text-charcoal'
+                  : 'border-transparent font-light text-graphite hover:text-charcoal'
               }`}
             >
               London (10)
@@ -244,24 +237,23 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
       </div>
 
       {tileOffline && (
-        <div className="mb-3 flex items-center gap-2 rounded-xl border border-brass-luggage/30 bg-brass-light px-3 py-2 text-xs font-semibold text-brass-dark">
-          <WifiOff className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2 border-l-2 border-charcoal bg-stone-soft px-3.5 py-2.5 text-xs font-light text-charcoal">
+          <WifiOff className="h-4 w-4 shrink-0 stroke-[1.5]" />
           <span>
-            Map tiles paused on offline/ship Wi-Fi — all pins and Apple/Google Maps
-            direction buttons below still work!
+            Map tiles paused while offline—all locations and Apple / Google Maps links
+            below remain available.
           </span>
         </div>
       )}
 
-      {/* Map Viewport */}
       <div
         ref={mapContainerRef}
-        className="h-[290px] w-full overflow-hidden rounded-xl border border-slate-200 sm:h-[340px]"
+        className="h-[300px] w-full overflow-hidden rounded-sm border border-stone-hairline sm:h-[360px]"
         aria-label="Interactive geographical map"
       />
 
-      {/* Quick Tap Pin Chips */}
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      {/* Understated Location Directory Chips */}
+      <div className="flex flex-wrap gap-2">
         {visibleLocations.map((loc) => {
           const isSelected = activeLocation?.id === loc.id;
           return (
@@ -269,40 +261,42 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
               key={loc.id}
               type="button"
               onClick={() => focusLocation(loc)}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition ${
+              className={`inline-flex min-h-[38px] items-center gap-2 rounded-sm border px-3 py-1.5 text-xs transition ${
                 isSelected
-                  ? 'border-ink bg-ink text-white'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-pine bg-pine text-white font-normal'
+                  : 'border-stone-hairline bg-paper text-graphite font-light hover:border-charcoal/40 hover:text-charcoal'
               }`}
             >
               <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full"
-                style={{ backgroundColor: CATEGORY_COLORS[loc.category] }}
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{
+                  backgroundColor: isSelected ? '#FAF9F6' : CATEGORY_COLORS[loc.category],
+                }}
               />
-              <span className="truncate max-w-[180px]">{loc.name}</span>
+              <span className="max-w-[190px] truncate">{loc.name}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Selected Pin Native Maps Bar */}
+      {/* Selected Location Detail Strip */}
       {activeLocation && (
-        <div className="mt-3 rounded-xl border border-slate-200 bg-mist p-3.5">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-york">
-                {CATEGORY_LABELS[activeLocation.category]}
-              </p>
-              <h4 className="text-sm font-extrabold text-ink">{activeLocation.name}</h4>
-              <p className="mt-0.5 text-xs text-slate-600">{activeLocation.subtitle}</p>
-              <p className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500">
-                <MapPin className="h-3.5 w-3.5 shrink-0" />
-                <span>{activeLocation.address}</span>
-              </p>
-            </div>
+        <div className="flex flex-col justify-between gap-4 border-t border-stone-hairline pt-4 sm:flex-row sm:items-end">
+          <div className="space-y-1">
+            <p className="brochure-eyebrow text-pine">
+              {CATEGORY_LABELS[activeLocation.category]}
+            </p>
+            <h4 className="font-display text-xl font-normal text-charcoal">
+              {activeLocation.name}
+            </h4>
+            <p className="text-sm font-light text-graphite">{activeLocation.subtitle}</p>
+            <p className="flex items-center gap-1.5 pt-0.5 text-xs font-light text-stone-muted">
+              <MapPin className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
+              <span>{activeLocation.address}</span>
+            </p>
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5 sm:shrink-0">
             <a
               href={getAppleMapsUrl(
                 activeLocation.name,
@@ -311,10 +305,10 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-ink px-3.5 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-sm border border-charcoal px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-charcoal transition hover:bg-charcoal hover:text-white sm:flex-none"
             >
-              <Navigation className="h-3.5 w-3.5" />
-              <span>Open in Apple Maps</span>
+              <Navigation className="h-3.5 w-3.5 stroke-[1.5]" />
+              <span>Apple Maps</span>
             </a>
             <a
               href={getGoogleMapsUrl(
@@ -325,10 +319,10 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-york px-3.5 py-2 text-xs font-bold text-white transition hover:bg-emerald-dark"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-sm bg-pine px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-white transition hover:bg-pine-dark sm:flex-none"
             >
-              <MapPin className="h-3.5 w-3.5" />
-              <span>Google Maps & Photos</span>
+              <MapPin className="h-3.5 w-3.5 stroke-[1.5]" />
+              <span>Google Maps</span>
             </a>
           </div>
         </div>

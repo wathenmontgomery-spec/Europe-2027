@@ -23,12 +23,12 @@ export default defineConfig({
         'images/british-feast.jpg',
       ],
       manifest: {
-        name: 'Montgomery Family European Vacation — Jan 2027',
-        short_name: 'England 2027',
+        name: 'Montgomery Family — Europe 2027',
+        short_name: 'Europe 2027',
         description:
-          'Operation Drop Off Wathen IV: Yorkshire Move-In & London Getaway (Jan 8–15, 2027)',
-        theme_color: '#0F5132',
-        background_color: '#F4F6F8',
+          'Yorkshire Arrival & London Winter Getaway — January 8–15, 2027',
+        theme_color: '#FAF9F6',
+        background_color: '#FAF9F6',
         display: 'standalone',
         orientation: 'portrait',
         start_url: './',

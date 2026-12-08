@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Train, Car, Plane } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { LONDON_HOTELS, VERIFIED_LINKS } from '../data/tripData';
 import { LondonHotelId } from '../types';
 
@@ -21,359 +21,289 @@ export const TransitCorridorSvg: React.FC<TransitCorridorSvgProps> = ({
     { title: string; mode: string; duration: string; note: string; link?: string; linkText?: string }
   > = {
     'lhr-kx': {
-      title: 'Heathrow (LHR) → London King’s Cross',
-      mode: 'Uber XL or Classic Black Cab',
-      duration: '50–60 mins door-to-door',
-      note: 'After Wathen IV clears the staffed Border Force desk (skip eGates!), roll all 3 bags straight into an Uber XL or black cab directly to King’s Cross concourse.',
+      title: 'London Heathrow (LHR) → King’s Cross Station',
+      mode: 'Uber XL or Licensed Black Cab',
+      duration: '50–60 minutes door-to-door',
+      note: 'After Wathen IV clears the staffed UK Border Force desk, depart Heathrow directly to King’s Cross concourse with all luggage.',
     },
     'kx-leeds': {
-      title: 'London King’s Cross ↔ Leeds Station (LNER Direct)',
+      title: 'King’s Cross ↔ Leeds Station (LNER Direct)',
       mode: 'LNER Azuma High-Speed Rail',
-      duration: '2h 15m nonstop / limited-stop',
-      note: 'Zero roundabout loops! Book Advance tickets by Sun Dec 13 (from £28.60 or First Class legroom). Arrives 5 minutes on foot from Leeds Marriott.',
+      duration: '2 hours 15 minutes',
+      note: 'Effortless intercity rail without a rental car. Reserve Advance tickets by December 13 (from £28.60 or First Class). Arrives five minutes on foot from Leeds Marriott.',
       link: VERIFIED_LINKS.lnerRail,
-      linkText: 'Check LNER Direct Trains',
+      linkText: 'LNER Timetables & Fares',
     },
     'leeds-green': {
-      title: 'Leeds Marriott ↔ The Green (Univ. of Bradford)',
+      title: 'Leeds Marriott ↔ The Green (University of Bradford)',
       mode: 'Local Uber (25m) or Northern Rail (20m)',
-      duration: '20–25 mins each way',
-      note: 'Door-to-door Uber with Wathen IV’s move-in suitcases drops right at De Walden Way (BD7 1BP). Zero car rental needed!',
+      duration: '20–25 minutes each way',
+      note: 'Door-to-door Uber delivers move-in luggage directly to De Walden Way (BD7 1BP) with zero parking concerns.',
     },
     'london-return': {
-      title: `${hotel.shortName} → Heathrow (LHR) Return`,
+      title: `${hotel.shortName} → London Heathrow (LHR)`,
       mode:
         selectedHotel === 'marble-arch'
-          ? '15-min Heathrow Express (Paddington) / Elizabeth Line'
-          : 'Elizabeth Line / Piccadilly Line / Black Cab',
-      duration: selectedHotel === 'marble-arch' ? '25–30 mins total' : '45–60 mins',
-      note: `${hotel.transitPerk} Departure day: ${hotel.airportReturnNote}`,
+          ? 'Heathrow Express via Paddington (15m) or Elizabeth Line'
+          : 'Elizabeth Line · Piccadilly Line · Private Car',
+      duration: selectedHotel === 'marble-arch' ? '25–30 minutes total' : '45–60 minutes',
+      note: `${hotel.transitPerk} Departure morning: ${hotel.airportReturnNote}`,
     },
   };
 
   const current = legDetails[activeLeg];
 
   return (
-    <div className="editorial-card overflow-hidden p-4 sm:p-5">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-emerald-york">
-            Schematic Corridor Map · Tap Any Leg
-          </p>
-          <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
-            Zero-Rental-Car Rail & Uber Spine
+          <p className="brochure-eyebrow">Route Schematic · Offline Ready</p>
+          <h3 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+            Rail &amp; Transfer Corridor
           </h3>
         </div>
-        <span className="rounded-full bg-mist px-2.5 py-1 text-xs font-semibold text-slate-600">
-          Offline SVG Ready
+        <span className="text-xs font-light text-graphite">
+          Select any segment for transit notes
         </span>
       </div>
 
-      {/* Responsive SVG Schematic */}
-      <div className="rounded-xl border border-slate-200 bg-mist/70 p-2 sm:p-4">
+      {/* Minimalist Architectural SVG Corridor */}
+      <div className="border-y border-stone-hairline bg-paper py-4 px-2 sm:px-6">
         <svg
-          viewBox="0 0 720 275"
+          viewBox="0 0 720 265"
           role="img"
-          aria-label="Montgomery Family England Transit Corridor Schematic from Heathrow to King's Cross, Leeds Marriott, The Green at University of Bradford, and London Marriotts"
+          aria-label="England Transit Corridor Schematic from Heathrow to King's Cross, Leeds Marriott, The Green at University of Bradford, and London Marriotts"
           className="h-auto w-full select-none"
         >
-          {/* Decorative background grid */}
-          <defs>
-            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path
-                d="M 24 0 L 0 0 0 24"
-                fill="none"
-                stroke="#CBD5E1"
-                strokeWidth="0.6"
-                opacity="0.45"
-              />
-            </pattern>
-          </defs>
-          <rect width="720" height="275" rx="12" fill="url(#grid)" />
-
-          {/* Main Outbound Spine Line */}
-          {/* Leg 1: LHR -> King's Cross */}
+          {/* Main Outbound Spine */}
           <line
             x1="78"
-            y1="90"
+            y1="88"
             x2="250"
-            y2="90"
-            stroke={activeLeg === 'lhr-kx' ? '#B45309' : '#64748B'}
-            strokeWidth={activeLeg === 'lhr-kx' ? 7 : 5}
-            strokeDasharray="10 6"
+            y2="88"
+            stroke={activeLeg === 'lhr-kx' ? '#1E3A2F' : '#C8C4BA'}
+            strokeWidth={activeLeg === 'lhr-kx' ? 3 : 1.75}
+            strokeDasharray="6 5"
             className="cursor-pointer transition-all"
             onClick={() => setActiveLeg('lhr-kx')}
           />
 
-          {/* Leg 2: King's Cross <-> Leeds (LNER Crimson Rail) */}
           <line
             x1="250"
-            y1="90"
+            y1="88"
             x2="470"
-            y2="90"
-            stroke={activeLeg === 'kx-leeds' ? '#9B1C1C' : '#B91C1C'}
-            strokeWidth={activeLeg === 'kx-leeds' ? 8 : 6}
+            y2="88"
+            stroke={activeLeg === 'kx-leeds' ? '#1E3A2F' : '#8A877E'}
+            strokeWidth={activeLeg === 'kx-leeds' ? 3.5 : 2}
             className="cursor-pointer transition-all"
             onClick={() => setActiveLeg('kx-leeds')}
           />
 
-          {/* Leg 3: Leeds -> The Green Bradford */}
           <line
             x1="470"
-            y1="90"
+            y1="88"
             x2="642"
-            y2="90"
-            stroke={activeLeg === 'leeds-green' ? '#0F5132' : '#166534'}
-            strokeWidth={activeLeg === 'leeds-green' ? 8 : 5}
-            strokeDasharray="8 5"
+            y2="88"
+            stroke={activeLeg === 'leeds-green' ? '#1E3A2F' : '#C8C4BA'}
+            strokeWidth={activeLeg === 'leeds-green' ? 3 : 1.75}
+            strokeDasharray="6 5"
             className="cursor-pointer transition-all"
             onClick={() => setActiveLeg('leeds-green')}
           />
 
-          {/* Return Loop: King's Cross -> London Marriott -> LHR */}
+          {/* London Return Curve */}
           <path
-            d="M 250 105 C 250 198, 250 198, 330 198 L 410 198"
+            d="M 250 100 L 250 194 L 364 194"
             fill="none"
-            stroke={activeLeg === 'london-return' ? '#0F5132' : '#94A3B8'}
-            strokeWidth={activeLeg === 'london-return' ? 6 : 4}
+            stroke={activeLeg === 'london-return' ? '#1E3A2F' : '#D5D1C8'}
+            strokeWidth={activeLeg === 'london-return' ? 2.5 : 1.5}
             className="cursor-pointer"
             onClick={() => setActiveLeg('london-return')}
           />
           <path
-            d="M 250 198 L 118 198 C 78 198, 78 175, 78 106"
+            d="M 250 194 L 78 194 L 78 100"
             fill="none"
-            stroke={activeLeg === 'london-return' ? '#B45309' : '#94A3B8'}
-            strokeWidth={activeLeg === 'london-return' ? 6 : 4}
-            strokeDasharray="8 5"
+            stroke={activeLeg === 'london-return' ? '#1E3A2F' : '#D5D1C8'}
+            strokeWidth={activeLeg === 'london-return' ? 2.5 : 1.5}
+            strokeDasharray="6 5"
             className="cursor-pointer"
             onClick={() => setActiveLeg('london-return')}
           />
 
-          {/* Leg Duration Pills */}
+          {/* Segment Labels */}
           <g className="cursor-pointer" onClick={() => setActiveLeg('lhr-kx')}>
-            <rect
-              x="104"
-              y="44"
-              width="120"
-              height="28"
-              rx="14"
-              fill={activeLeg === 'lhr-kx' ? '#B45309' : '#FFFFFF'}
-              stroke="#B45309"
-              strokeWidth="1.5"
-            />
             <text
               x="164"
               y="62"
               textAnchor="middle"
-              fontSize="11.5"
-              fontWeight="700"
-              fill={activeLeg === 'lhr-kx' ? '#FFFFFF' : '#8C3F06'}
+              fontSize="11"
+              fontWeight={activeLeg === 'lhr-kx' ? '600' : '400'}
+              fill={activeLeg === 'lhr-kx' ? '#1E3A2F' : '#555B65'}
+              letterSpacing="0.06em"
             >
-              Uber XL · 50–60m
+              UBER XL · 50–60M
             </text>
           </g>
 
           <g className="cursor-pointer" onClick={() => setActiveLeg('kx-leeds')}>
-            <rect
-              x="292"
-              y="40"
-              width="136"
-              height="32"
-              rx="16"
-              fill={activeLeg === 'kx-leeds' ? '#9B1C1C' : '#FFFFFF'}
-              stroke="#9B1C1C"
-              strokeWidth="1.8"
-            />
             <text
               x="360"
-              y="60"
+              y="62"
               textAnchor="middle"
-              fontSize="12"
-              fontWeight="800"
-              fill={activeLeg === 'kx-leeds' ? '#FFFFFF' : '#9B1C1C'}
+              fontSize="11.5"
+              fontWeight={activeLeg === 'kx-leeds' ? '600' : '400'}
+              fill={activeLeg === 'kx-leeds' ? '#1E3A2F' : '#1C1F24'}
+              letterSpacing="0.08em"
             >
-              LNER Direct · 2h 15m
+              LNER DIRECT RAIL · 2H 15M
             </text>
           </g>
 
           <g className="cursor-pointer" onClick={() => setActiveLeg('leeds-green')}>
-            <rect
-              x="496"
-              y="44"
-              width="124"
-              height="28"
-              rx="14"
-              fill={activeLeg === 'leeds-green' ? '#0F5132' : '#FFFFFF'}
-              stroke="#0F5132"
-              strokeWidth="1.5"
-            />
             <text
               x="558"
               y="62"
               textAnchor="middle"
-              fontSize="11.5"
-              fontWeight="700"
-              fill={activeLeg === 'leeds-green' ? '#FFFFFF' : '#0F5132'}
-            >
-              Uber 25m / Rail 20m
-            </text>
-          </g>
-
-          {/* Return Pill */}
-          <g className="cursor-pointer" onClick={() => setActiveLeg('london-return')}>
-            <rect
-              x="104"
-              y="214"
-              width="216"
-              height="28"
-              rx="14"
-              fill={activeLeg === 'london-return' ? '#B45309' : '#FFFFFF'}
-              stroke="#B45309"
-              strokeWidth="1.5"
-            />
-            <text
-              x="212"
-              y="232"
-              textAnchor="middle"
               fontSize="11"
-              fontWeight="700"
-              fill={activeLeg === 'london-return' ? '#FFFFFF' : '#8C3F06'}
+              fontWeight={activeLeg === 'leeds-green' ? '600' : '400'}
+              fill={activeLeg === 'leeds-green' ? '#1E3A2F' : '#555B65'}
+              letterSpacing="0.06em"
             >
-              Elizabeth Line / Heathrow Exp → LHR
+              UBER 25M · RAIL 20M
             </text>
           </g>
 
-          {/* Station Nodes */}
-          {/* LHR */}
+          <g className="cursor-pointer" onClick={() => setActiveLeg('london-return')}>
+            <text
+              x="164"
+              y="220"
+              textAnchor="middle"
+              fontSize="10.5"
+              fontWeight={activeLeg === 'london-return' ? '600' : '400'}
+              fill={activeLeg === 'london-return' ? '#1E3A2F' : '#555B65'}
+              letterSpacing="0.06em"
+            >
+              ELIZABETH LINE / HEATHROW EXP
+            </text>
+          </g>
+
+          {/* Nodes */}
           <g className="cursor-pointer" onClick={() => setActiveLeg('lhr-kx')}>
-            <circle cx="78" cy="90" r="15" fill="#111827" stroke="#FFFFFF" strokeWidth="4" />
-            <text x="78" y="94" textAnchor="middle" fontSize="10" fontWeight="800" fill="#FFFFFF">
-              LHR
+            <circle cx="78" cy="88" r="10" fill="#FAF9F6" stroke="#1C1F24" strokeWidth="2" />
+            <circle cx="78" cy="88" r="3.5" fill="#1C1F24" />
+            <text x="78" y="122" textAnchor="middle" fontSize="12.5" fontWeight="500" fill="#1C1F24">
+              Heathrow (LHR)
             </text>
-            <text x="78" y="124" textAnchor="middle" fontSize="12" fontWeight="800" fill="#111827">
-              Heathrow
-            </text>
-            <text x="78" y="139" textAnchor="middle" fontSize="10" fontWeight="600" fill="#9B1C1C">
-              No eGates (W-IV)
+            <text x="78" y="138" textAnchor="middle" fontSize="10" fill="#7F1D1D">
+              Staffed Border Desk
             </text>
           </g>
 
-          {/* King's Cross */}
           <g className="cursor-pointer" onClick={() => setActiveLeg('kx-leeds')}>
-            <circle cx="250" cy="90" r="15" fill="#9B1C1C" stroke="#FFFFFF" strokeWidth="4" />
-            <text x="250" y="94" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#FFFFFF">
-              KGX
-            </text>
-            <text x="250" y="124" textAnchor="middle" fontSize="12" fontWeight="800" fill="#111827">
+            <circle cx="250" cy="88" r="10" fill="#FAF9F6" stroke="#1E3A2F" strokeWidth="2.2" />
+            <circle cx="250" cy="88" r="3.5" fill="#1E3A2F" />
+            <text x="250" y="122" textAnchor="middle" fontSize="12.5" fontWeight="500" fill="#1C1F24">
               King’s Cross
             </text>
-            <text x="250" y="139" textAnchor="middle" fontSize="10" fontWeight="600" fill="#475569">
+            <text x="250" y="138" textAnchor="middle" fontSize="10" fill="#555B65">
               London Rail Hub
             </text>
           </g>
 
-          {/* Leeds Marriott */}
           <g className="cursor-pointer" onClick={() => setActiveLeg('kx-leeds')}>
-            <circle cx="470" cy="90" r="15" fill="#0F5132" stroke="#FFFFFF" strokeWidth="4" />
-            <text x="470" y="94" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#FFFFFF">
-              LDS
-            </text>
-            <text x="470" y="124" textAnchor="middle" fontSize="12" fontWeight="800" fill="#111827">
+            <circle cx="470" cy="88" r="10" fill="#FAF9F6" stroke="#1E3A2F" strokeWidth="2.2" />
+            <circle cx="470" cy="88" r="3.5" fill="#1E3A2F" />
+            <text x="470" y="122" textAnchor="middle" fontSize="12.5" fontWeight="500" fill="#1C1F24">
               Leeds Marriott
             </text>
-            <text x="470" y="139" textAnchor="middle" fontSize="10" fontWeight="600" fill="#475569">
+            <text x="470" y="138" textAnchor="middle" fontSize="10" fill="#555B65">
               Jan 9–12 Base
             </text>
           </g>
 
-          {/* The Green Bradford */}
           <g className="cursor-pointer" onClick={() => setActiveLeg('leeds-green')}>
-            <circle cx="642" cy="90" r="16" fill="#0F5132" stroke="#F5D08A" strokeWidth="4" />
-            <text x="642" y="94" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#FFFFFF">
-              BD7
-            </text>
-            <text x="642" y="124" textAnchor="middle" fontSize="12" fontWeight="800" fill="#0F5132">
+            <circle cx="642" cy="88" r="11" fill="#1E3A2F" stroke="#FAF9F6" strokeWidth="2.5" />
+            <text x="642" y="122" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#1E3A2F">
               The Green
             </text>
-            <text x="642" y="139" textAnchor="middle" fontSize="10" fontWeight="600" fill="#475569">
+            <text x="642" y="138" textAnchor="middle" fontSize="10" fill="#555B65">
               Univ. of Bradford
             </text>
           </g>
 
-          {/* London Marriott Selected Callout Box */}
+          {/* Selected London Hotel Callout */}
           <g className="cursor-pointer" onClick={() => setActiveLeg('london-return')}>
             <rect
-              x="362"
-              y="174"
-              width="318"
+              x="364"
+              y="164"
+              width="314"
               height="68"
-              rx="12"
-              fill="#FFFFFF"
-              stroke={activeLeg === 'london-return' ? '#0F5132' : '#CBD5E1'}
-              strokeWidth={activeLeg === 'london-return' ? 2.5 : 1.5}
+              rx="2"
+              fill="#FAF9F6"
+              stroke={activeLeg === 'london-return' ? '#1E3A2F' : '#E6E3DC'}
+              strokeWidth={activeLeg === 'london-return' ? 1.5 : 1}
             />
-            <text x="380" y="196" fontSize="10.5" fontWeight="800" fill="#0F5132">
-              TUE JAN 12 – FRI JAN 15 · NIKKI’S PICK
+            <text x="382" y="186" fontSize="9.5" fontWeight="500" fill="#555B65" letterSpacing="0.14em">
+              JAN 12–15 · SELECTED LONDON STAY
             </text>
-            <text x="380" y="215" fontSize="13" fontWeight="800" fill="#111827">
-              {hotel.shortName}
+            <text x="382" y="206" fontSize="14" fontFamily="Georgia, serif" fill="#1C1F24">
+              {hotel.name}
             </text>
-            <text x="380" y="232" fontSize="10.5" fontWeight="600" fill="#64748B">
+            <text x="382" y="222" fontSize="10.5" fill="#1E3A2F">
               {hotel.neighborhood} · {hotel.stampText}
             </text>
           </g>
         </svg>
       </div>
 
-      {/* Tap Leg Selector Buttons for Mobile Clarity */}
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {/* Minimal Tab-Style Segment Selector */}
+      <div className="flex flex-wrap gap-x-6 gap-y-2 border-b border-stone-hairline pb-2">
         {(
           [
-            { id: 'lhr-kx', label: 'LHR → KGX', icon: Car },
-            { id: 'kx-leeds', label: 'LNER Rail', icon: Train },
-            { id: 'leeds-green', label: 'Leeds → Green', icon: Car },
-            { id: 'london-return', label: 'London → LHR', icon: Plane },
+            { id: 'lhr-kx', label: '01 · Heathrow → King’s Cross' },
+            { id: 'kx-leeds', label: '02 · LNER Rail' },
+            { id: 'leeds-green', label: '03 · Leeds → Bradford' },
+            { id: 'london-return', label: '04 · London → Heathrow' },
           ] as const
         ).map((item) => {
-          const Icon = item.icon;
           const active = activeLeg === item.id;
           return (
             <button
               key={item.id}
               type="button"
               onClick={() => setActiveLeg(item.id)}
-              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+              className={`min-h-[44px] border-b-2 pb-1 text-xs tracking-[0.06em] transition ${
                 active
-                  ? 'border-emerald-york bg-emerald-york text-white'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-pine font-medium text-charcoal'
+                  : 'border-transparent font-light text-graphite hover:text-charcoal'
               }`}
             >
-              <Icon className="h-3.5 w-3.5 shrink-0" />
-              <span>{item.label}</span>
+              {item.label}
             </button>
           );
         })}
       </div>
 
-      {/* Active Leg Detail */}
-      <div className="mt-3 rounded-xl border border-slate-200/80 bg-mist p-3.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h4 className="text-sm font-extrabold text-ink">{current.title}</h4>
-          <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-emerald-york shadow-sm">
-            {current.duration}
-          </span>
+      {/* Selected Leg Editorial Copy */}
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+        <div className="space-y-1">
+          <h4 className="font-display text-xl font-normal text-charcoal">{current.title}</h4>
+          <p className="text-xs uppercase tracking-[0.14em] text-pine">
+            {current.mode} · {current.duration}
+          </p>
+          <p className="max-w-2xl pt-1 text-sm font-light leading-relaxed text-graphite">
+            {current.note}
+          </p>
         </div>
-        <p className="mt-0.5 text-xs font-semibold text-brass-luggage">{current.mode}</p>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{current.note}</p>
         {current.link && (
           <a
             href={current.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2.5 inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-crimson-rail px-3.5 py-2 text-xs font-bold text-white transition hover:bg-crimson-dark"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-sm border border-charcoal px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:bg-charcoal hover:text-white"
           >
             <span>{current.linkText}</span>
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
           </a>
         )}
       </div>

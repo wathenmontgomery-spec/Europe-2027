@@ -31,7 +31,7 @@ export function buildShareSummary(selections: TripSelections): string {
   const paymentLine =
     selections.londonPaymentPref === 'points'
       ? `Bonvoy Points (~${ptsPerNight.toLocaleString()} pts/nt · ${cpp.toFixed(2)}¢/pt)`
-      : `Pay Cash ($${tier.cashPerNight}/nt · ${tier.label})`;
+      : `Cash Rate ($${tier.cashPerNight}/nt · ${tier.label})`;
 
   const track =
     LONDON_TRACKS.find((t) => t.id === selections.londonTrack) ?? LONDON_TRACKS[0];
@@ -45,44 +45,44 @@ export function buildShareSummary(selections: TripSelections): string {
   ).length;
 
   const lines: string[] = [
-    '🇬🇧 MONTGOMERY FAMILY EUROPEAN VACATION — MY PICKS!',
-    'Operation Drop Off Wathen IV (Jan 8–15, 2027)',
+    'EUROPE 2027 — YORKSHIRE & LONDON SELECTIONS',
+    'Montgomery Family · January 8–15, 2027',
     '',
-    `✈️ FLIGHTS: ${flightDateLabel}`,
-    `   Seating: ${seatingLabel}`,
-    `   Est. Total (2 RT + Wathen IV 1-Way): $${pricing.total.toLocaleString()}${pricing.estimated ? ' (verify live)' : ''}`,
-    `   SkyMiles on File: ${NIKKI_SKYMILES_MASKED}`,
+    `Flights: ${flightDateLabel}`,
+    `Cabin: ${seatingLabel}`,
+    `Estimated Airfare (2 RT + Wathen IV 1-Way): $${pricing.total.toLocaleString()}${
+      pricing.estimated ? ' (verify live)' : ''
+    }`,
+    `SkyMiles on File: ${NIKKI_SKYMILES_MASKED}`,
     '',
-    '🏨 HOTELS:',
-    '   Leeds (Jan 9–12): Leeds Marriott Hotel (Cash)',
-    `   London (Jan 12–15): ${hotel.name}`,
-    `   London Payment Pref: ${paymentLine}`,
+    'Accommodations:',
+    '• Leeds (Jan 9–12): Leeds Marriott Hotel (Cash)',
+    `• London (Jan 12–15): ${hotel.name}`,
+    `• London Preference: ${paymentLine}`,
     '',
-    `🎡 LONDON TRACK: Track ${track.number} — ${track.name}`,
+    `London Itinerary: Track ${track.number} — ${track.name}`,
     '',
-    `🍽️ DINING FAVORITES (Zero Oysters): ${
-      favNames.length > 0 ? favNames.join(', ') : 'Open to Wathen’s picks!'
+    `Dining Preferences (Zero Oysters): ${
+      favNames.length > 0 ? favNames.join(', ') : 'Open to recommendations'
     }`,
     '',
-    `✅ DEADLINES LOCKED IN: ${completedCount}/${DECISION_DEADLINES.length}`,
+    `Milestones Confirmed: ${completedCount}/${DECISION_DEADLINES.length}`,
   ];
 
   if (selections.nikkiNote.trim()) {
-    lines.push('', `💌 NOTE FROM NIKKI: ${selections.nikkiNote.trim()}`);
+    lines.push('', `Note: ${selections.nikkiNote.trim()}`);
   }
 
-  lines.push('', '— Sent via the Griswold Trip Planner PWA');
   return lines.join('\n');
 }
 
 export function getSmsHref(summary: string): string {
-  // iOS Safari supports sms:&body=... cleanly without pre-filling a phone number
   return `sms:&body=${encodeURIComponent(summary)}`;
 }
 
 export function getMailtoHref(summary: string): string {
   const subject = encodeURIComponent(
-    'My Picks: Montgomery Family European Vacation (Jan 2027)'
+    'Europe 2027 — Yorkshire & London Selections'
   );
   return `mailto:?subject=${subject}&body=${encodeURIComponent(summary)}`;
 }

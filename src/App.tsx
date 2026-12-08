@@ -19,7 +19,7 @@ import { HotelsTab } from './components/tabs/HotelsTab';
 import { ExploreTab } from './components/tabs/ExploreTab';
 import { DecideTab } from './components/tabs/DecideTab';
 
-const STORAGE_KEY = 'montgomery-england-2027-v1';
+const STORAGE_KEY = 'montgomery-europe-2027-v1';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('flights');
@@ -125,8 +125,8 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-mist text-ink">
-      {/* Pinned Live EST Urgency Countdown Banner */}
+    <div className="min-h-screen bg-linen text-charcoal">
+      {/* Quiet Pinned EST Milestone Header */}
       <UrgencyBanner
         nowMs={nowMs}
         completedDeadlines={selections.completedDeadlines}
@@ -134,15 +134,15 @@ export const App: React.FC = () => {
         onOpenShare={navigateToShare}
       />
 
-      {/* Desktop Top Navigation */}
+      {/* Desktop Brochure Masthead Navigation */}
       <DesktopNav
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         remainingDeadlines={remainingDeadlines}
       />
 
-      {/* Main Content Container */}
-      <main className="mx-auto max-w-4xl px-3.5 pb-36 pt-4 sm:px-6 sm:pt-6 md:pb-16">
+      {/* Open Editorial Brochure Canvas */}
+      <main className="mx-auto max-w-4xl px-5 pb-36 pt-6 sm:px-8 sm:pt-10 md:pb-20">
         {activeTab === 'flights' && (
           <FlightsTab
             selections={selections}
@@ -193,19 +193,17 @@ export const App: React.FC = () => {
           />
         )}
 
-        {/* Editorial Footer */}
-        <footer className="mt-8 border-t border-slate-200/90 pt-5 text-center text-xs text-slate-500">
-          <p className="font-editorial text-base italic text-slate-600">
-            Montgomery Family European Vacation · Jan 8–15, 2027
+        <footer className="mt-10 border-t border-stone-hairline pt-6 text-center">
+          <p className="font-editorial text-lg font-light italic text-graphite">
+            Montgomery Family · Yorkshire &amp; London · January 8–15, 2027
           </p>
-          <p className="mt-1">
-            All countdowns anchored to EST (America/New_York) · Offline PWA Ready ·
-            Zero-PII Build
+          <p className="mt-1 text-[11px] font-light uppercase tracking-[0.18em] text-stone-muted">
+            EST Timers (America/New_York) · Offline PWA · Privacy Protected
           </p>
         </footer>
       </main>
 
-      {/* Mobile Sticky Bottom Navigation + One-Tap Share Strip */}
+      {/* Mobile Bottom Navigation & Sticky Share Strip */}
       <BottomNav
         activeTab={activeTab}
         onSelectTab={setActiveTab}

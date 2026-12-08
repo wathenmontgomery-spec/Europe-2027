@@ -24,7 +24,7 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
   children,
 }) => {
   return (
-    <figure className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-ink shadow-card">
+    <figure className="relative overflow-hidden rounded-sm bg-charcoal">
       <div className={`relative w-full overflow-hidden ${aspectClass}`}>
         <picture>
           <source srcSet={`./images/${slug}.webp`} type="image/webp" />
@@ -37,16 +37,16 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
             className="h-full w-full object-cover object-center"
           />
         </picture>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
         {(eyebrow || caption || children) && (
-          <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-6">
+          <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-8">
             {eyebrow && (
-              <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-amber-200">
+              <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.24em] text-white/80 sm:text-[11px]">
                 {eyebrow}
               </p>
             )}
             {caption && (
-              <figcaption className="font-display text-xl font-bold leading-snug sm:text-2xl">
+              <figcaption className="font-display text-2xl font-light leading-tight tracking-tight text-white sm:text-4xl">
                 {caption}
               </figcaption>
             )}

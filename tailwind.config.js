@@ -4,26 +4,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        mist: '#F4F6F8',
-        ink: '#111827',
-        emerald: {
-          york: '#0F5132',
-          light: '#E6F2EC',
-          dark: '#0A3B24',
+        linen: '#FAF9F6',
+        paper: '#FFFFFF',
+        stone: {
+          hairline: '#E6E3DC',
+          soft: '#F2EFE9',
+          muted: '#8A877E',
         },
-        crimson: {
-          rail: '#9B1C1C',
-          light: '#FDECEC',
-          dark: '#7A1515',
+        charcoal: '#1C1F24',
+        graphite: '#555B65',
+        pine: {
+          DEFAULT: '#1E3A2F',
+          dark: '#142921',
+          tint: '#EFF4F1',
         },
-        brass: {
-          luggage: '#B45309',
-          light: '#FEF3E2',
-          dark: '#8C3F06',
+        bordeaux: {
+          DEFAULT: '#7F1D1D',
+          tint: '#FBF2F2',
         },
       },
       fontFamily: {
-        display: ['"Fraunces"', 'Georgia', 'serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: [
           '"Plus Jakarta Sans"',
@@ -34,18 +35,14 @@ export default {
           'sans-serif',
         ],
       },
-      boxShadow: {
-        card: '0 2px 10px rgba(17, 24, 39, 0.05), 0 1px 2px rgba(17, 24, 39, 0.04)',
-        elevated: '0 8px 28px rgba(17, 24, 39, 0.10)',
-      },
       keyframes: {
-        urgentPulse: {
-          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
-          '50%': { opacity: '0.88', transform: 'scale(1.02)' },
+        subtlePulse: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.68' },
         },
       },
       animation: {
-        'urgent-pulse': 'urgentPulse 1.6s ease-in-out infinite',
+        'subtle-pulse': 'subtlePulse 2s ease-in-out infinite',
       },
     },
   },

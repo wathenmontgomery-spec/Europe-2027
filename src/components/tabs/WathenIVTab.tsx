@@ -1,15 +1,9 @@
 import React from 'react';
 import {
-  AlertOctagon,
-  BedDouble,
   Check,
   ExternalLink,
-  GraduationCap,
   MapPin,
   Navigation,
-  PoundSterling,
-  ShieldAlert,
-  Wallet,
 } from 'lucide-react';
 import {
   DECISION_DEADLINES,
@@ -42,42 +36,33 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
   const pct = Math.round((completedCount / WATHEN_CHECKLIST.length) * 100);
 
   return (
-    <div className="space-y-5">
-      {/* Student Header Hero */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-york via-emerald-dark to-ink p-5 text-white shadow-elevated sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-amber-200">
-              <GraduationCap className="h-3.5 w-3.5" />
-              <span>Wathen IV Move-In Mode · Standalone Student Hub</span>
-            </div>
-            <h1 className="mt-2.5 font-display text-2xl font-bold leading-tight sm:text-3xl">
-              Dean College → University of Bradford
-            </h1>
-            <p className="mt-1 text-sm text-emerald-100 sm:text-base">
-              ISEP Exchange · Spring Term · Official Arrival:{' '}
-              <strong className="text-white">Monday, January 11, 2027</strong>
+    <div>
+      {/* Student Dossier Header */}
+      <section className="pb-8 border-b border-stone-hairline">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="brochure-eyebrow text-pine">
+              Wathen IV Move-In Dossier · ISEP Exchange
             </p>
-            <p className="mt-0.5 text-xs text-emerald-200/90">
-              Last Date of ISEP Benefits: <strong>May 31, 2027</strong> (17 Weeks)
+            <h1 className="mt-2 font-display text-4xl font-light leading-tight text-charcoal sm:text-5xl">
+              University of Bradford
+            </h1>
+            <p className="mt-2 font-editorial text-xl font-light italic text-graphite">
+              Dean College Spring Term · Official Arrival Monday, January 11, 2027
+            </p>
+            <p className="mt-1 text-xs font-light uppercase tracking-[0.16em] text-stone-muted">
+              ISEP Benefits Active Through May 31, 2027 · Seventeen Weeks
             </p>
           </div>
-          <PassportStamp
-            label="BRADFORD '27"
-            sublabel="ISEP EXCHANGE"
-            tone="brass"
-            rotate="right"
-            className="bg-white/95"
-          />
+          <PassportStamp label="Spring Term 2027" tone="emerald" />
         </div>
 
-        {/* Two Key Student Timers */}
-        <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-          <div className="rounded-xl bg-white/10 p-3 backdrop-blur-sm">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-amber-200">
-              ISEP Health Insurance &amp; Dec Modules
+        <div className="mt-7 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          <div className="py-4 sm:pr-6">
+            <p className="brochure-eyebrow">ISEP Health Insurance &amp; Dec Modules</p>
+            <p className="mt-1 mb-2.5 text-xs font-light text-graphite">
+              {isepDeadline.deadlineDisplay}
             </p>
-            <p className="mb-1.5 text-xs text-white/85">{isepDeadline.deadlineDisplay}</p>
             <CountdownChip
               isoTimestamp={isepDeadline.isoTimestamp}
               nowMs={nowMs}
@@ -85,11 +70,11 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
               compact
             />
           </div>
-          <div className="rounded-xl bg-white/10 p-3 backdrop-blur-sm">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-amber-200">
-              UK ETA (£16 GBP · All 3 Travelers)
+          <div className="py-4 sm:pl-6">
+            <p className="brochure-eyebrow">UK Electronic Travel Authorisation</p>
+            <p className="mt-1 mb-2.5 text-xs font-light text-graphite">
+              {etaDeadline.deadlineDisplay} · £16 GBP per traveler
             </p>
-            <p className="mb-1.5 text-xs text-white/85">{etaDeadline.deadlineDisplay}</p>
             <CountdownChip
               isoTimestamp={etaDeadline.isoTimestamp}
               nowMs={nowMs}
@@ -100,169 +85,140 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
         </div>
       </section>
 
-      {/* CRIMSON BORDER SURVIVAL CARD */}
-      <section className="overflow-hidden rounded-2xl border-2 border-crimson-rail bg-white shadow-card">
-        <div className="bg-crimson-rail px-4 py-3.5 text-white sm:px-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <AlertOctagon className="h-5 w-5 shrink-0 text-amber-200" />
-              <h2 className="font-display text-lg font-bold sm:text-xl">
-                Heathrow Border Survival Protocol
-              </h2>
-            </div>
-            <PassportStamp
-              label="NO eGATES"
-              sublabel="HUMAN OFFICER"
-              tone="crimson"
-              rotate="left"
-              className="bg-white"
-            />
+      {/* Border Entry Protocol — Understated Bordeaux Hairline */}
+      <section className="brochure-section">
+        <div className="border-l-2 border-bordeaux pl-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="brochure-eyebrow text-bordeaux">
+              Mandatory Immigration Protocol · Heathrow Arrival
+            </p>
+            <PassportStamp label="Skip eGates" sublabel="Staffed Desk Only" tone="crimson" />
           </div>
-          <p className="mt-1.5 font-editorial text-lg italic leading-snug text-rose-100">
-            “Don&apos;t Pull a Griswold at Customs: Wathen IV Must Skip the eGates &amp; See a
-            Human Border Officer!”
+          <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+            UK Border Entry Requirements
+          </h2>
+          <p className="mt-1 font-editorial text-lg font-light italic text-graphite">
+            Wathen IV must present printed exchange documents to a staffed UK Border Force
+            officer rather than passing through automated eGates.
           </p>
         </div>
 
-        <div className="space-y-3 p-4 sm:p-5">
-          <div className="flex items-start gap-3 rounded-xl border border-crimson-rail/20 bg-crimson-light/45 p-3.5">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-crimson-rail text-xs font-extrabold text-white">
-              1
-            </span>
-            <div className="min-w-0 flex-1">
-              <h3 className="text-sm font-extrabold text-ink">
-                Apply for UK ETA (£16 GBP, Valid 2 Years)
+        <ol className="mt-6 divide-y divide-stone-hairline border-t border-stone-hairline">
+          <li className="grid gap-3 py-4 sm:grid-cols-[56px_1fr]">
+            <span className="font-display text-xl font-light text-bordeaux">01</span>
+            <div className="space-y-2">
+              <h3 className="font-sans text-sm font-medium text-charcoal">
+                Apply for the UK ETA (£16 GBP, valid two years)
               </h3>
-              <p className="mt-0.5 text-sm text-slate-700">
-                Submit via the official GOV.UK ETA portal by <strong>Fri, Dec 18</strong> to
-                beat Christmas UKVI backlogs (~3 working days).
+              <p className="text-sm font-light leading-relaxed text-graphite">
+                Submit through the official GOV.UK portal by December 18 to stay ahead of
+                holiday processing queues (typically three working days).
               </p>
               <a
                 href={VERIFIED_LINKS.ukEta}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-crimson-rail px-3.5 py-2 text-xs font-bold text-white transition hover:bg-crimson-dark"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-bordeaux/50 px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-bordeaux transition hover:bg-bordeaux hover:text-white"
               >
-                <span>Open GOV.UK ETA Application</span>
-                <ExternalLink className="h-3.5 w-3.5" />
+                <span>Open GOV.UK ETA Portal</span>
+                <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
               </a>
             </div>
-          </div>
+          </li>
 
-          <div className="flex items-start gap-3 rounded-xl border border-crimson-rail/20 bg-crimson-light/45 p-3.5">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-crimson-rail text-xs font-extrabold text-white">
-              2
-            </span>
+          <li className="grid gap-3 py-4 sm:grid-cols-[56px_1fr]">
+            <span className="font-display text-xl font-light text-bordeaux">02</span>
             <div>
-              <h3 className="text-sm font-extrabold text-ink">
-                DO NOT Use Heathrow Automated eGates
+              <h3 className="font-sans text-sm font-medium text-charcoal">
+                Bypass Heathrow Automated eGates
               </h3>
-              <p className="mt-0.5 text-sm text-slate-700">
-                Even though US passports normally qualify for eGates, ISEP exchange students
-                entering for a single semester <strong>must see a staffed UK Border Force officer</strong>{' '}
-                and show a <strong>printed ISEP contract + University of Bradford acceptance letter</strong>{' '}
-                (keep in carry-on backpack!).
+              <p className="mt-1 text-sm font-light leading-relaxed text-graphite">
+                Queue for a staffed UK Border Force officer with physical printed copies of
+                the ISEP contract and University of Bradford acceptance letter packed in
+                hand luggage.
               </p>
             </div>
-          </div>
+          </li>
 
-          <div className="flex items-start gap-3 rounded-xl border border-emerald-york/25 bg-emerald-light/45 p-3.5">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-york text-xs font-extrabold text-white">
-              3
-            </span>
+          <li className="grid gap-3 py-4 sm:grid-cols-[56px_1fr]">
+            <span className="font-display text-xl font-light text-pine">03</span>
             <div>
-              <h3 className="text-sm font-extrabold text-ink">
-                Never Route Through Ireland (Compliant ✓)
+              <h3 className="font-sans text-sm font-medium text-charcoal">
+                Direct UK Entry Only — Never Route via Ireland
               </h3>
-              <p className="mt-0.5 text-sm text-slate-700">
-                Entering via Dublin/Ireland bypasses UK immigration stamps. Flying nonstop{' '}
-                <strong>IAD → LHR</strong> directly into Heathrow keeps Wathen IV 100%
-                immigration-compliant!
+              <p className="mt-1 text-sm font-light leading-relaxed text-graphite">
+                Flying nonstop from Dulles directly into London Heathrow avoids Common Travel
+                Area complications and keeps single-semester exchange entry fully compliant.
               </p>
             </div>
-          </div>
-        </div>
+          </li>
+        </ol>
       </section>
 
-      {/* THE GREEN HOUSING CARD */}
-      <section className="editorial-card p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      {/* The Green Residence */}
+      <section className="brochure-section">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-york">
-              On-Campus Student Village · 2–5 Min Walk to Class
+            <p className="brochure-eyebrow text-pine">
+              On-Campus Residence · Two to Five Minutes to Lectures
             </p>
-            <h2 className="font-display text-xl font-bold text-ink">
+            <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
               The Green — University of Bradford
             </h2>
-            <p className="mt-0.5 flex items-center gap-1 text-sm font-medium text-slate-600">
-              <MapPin className="h-4 w-4 shrink-0 text-emerald-york" />
-              <span>De Walden Way, Bradford BD7 1BP, UK</span>
+            <p className="mt-1 flex items-center gap-1.5 text-sm font-light text-graphite">
+              <MapPin className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
+              <span>De Walden Way, Bradford BD7 1BP, United Kingdom</span>
             </p>
           </div>
-          <PassportStamp label="APPROVED" sublabel="BEDDING INCLUDED" tone="emerald" rotate="right" />
+          <PassportStamp label="Bedding Included" tone="emerald" />
         </div>
 
-        {/* Griswold Packing Win */}
-        <div className="mt-3 rounded-xl border border-emerald-york/25 bg-emerald-light/55 p-3.5">
-          <div className="flex items-start gap-2.5">
-            <BedDouble className="mt-0.5 h-5 w-5 shrink-0 text-emerald-york" />
-            <div>
-              <p className="font-editorial text-lg font-semibold italic leading-snug text-emerald-dark">
-                “More Room in the Suitcases: The Green Includes Sheets, Duvet, Pillows &amp;
-                Towels!”
-              </p>
-              <p className="mt-1 text-sm text-slate-700">
-                Leave bulky bedding at home—your <strong>Classic Ensuite</strong> (private
-                shower + shared kitchen) comes with a complimentary arrival bedding pack.
-              </p>
-            </div>
-          </div>
-        </div>
+        <p className="mt-5 border-l border-pine pl-5 font-editorial text-lg font-light italic text-charcoal">
+          A complimentary arrival bedding pack—sheets, duvet, pillows, and towels—is
+          provided on check-in, leaving valuable suitcase space free for clothing and
+          essentials.
+        </p>
 
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl bg-mist p-3.5">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-              Room Setup
+        <div className="mt-6 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          <div className="py-4 sm:pr-6">
+            <p className="brochure-eyebrow">Accommodation Type</p>
+            <p className="mt-1.5 text-base font-normal text-charcoal">
+              Classic Ensuite · Private Shower &amp; Shared Kitchen
             </p>
-            <p className="mt-1 text-sm font-bold text-ink">
-              Classic Ensuite · Private Bath + Shared Kitchen
-            </p>
-            <p className="mt-1 text-xs text-slate-600">
-              2–5 minute walk to University of Bradford Richmond Building &amp; campus gym.
+            <p className="mt-1 text-sm font-light text-graphite">
+              Modern eco-village residence two to five minutes on foot from the Richmond
+              Building and campus sports center.
             </p>
           </div>
-          <div className="rounded-xl border border-brass-luggage/30 bg-brass-light/60 p-3.5">
-            <p className="flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-brass-dark">
-              <ShieldAlert className="h-3.5 w-3.5" />
-              <span>£50 GBP Refundable Deposit ONLY</span>
+          <div className="py-4 sm:pl-6">
+            <p className="brochure-eyebrow text-bordeaux">Housing Billing Note</p>
+            <p className="mt-1.5 text-base font-normal text-charcoal">
+              £50 GBP Refundable Deposit Only
             </p>
-            <p className="mt-1 text-sm font-bold text-ink">
-              ISEP Exchange Already Covers Housing!
-            </p>
-            <p className="mt-1 text-xs text-slate-700">
-              Only pay the £50 refundable key/damage deposit. Flag any stray accommodation
-              invoice directly to ISEP immediately.
+            <p className="mt-1 text-sm font-light text-graphite">
+              ISEP Exchange covers full spring housing. If any accommodation invoice arrives
+              from the university, forward it straight to ISEP before paying.
             </p>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap gap-2.5">
           <a
             href={VERIFIED_LINKS.theGreen}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-york px-3.5 py-2 text-xs font-bold text-white transition hover:bg-emerald-dark"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-pine px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white transition hover:bg-pine-dark"
           >
             <span>The Green Official Page</span>
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
           </a>
           <a
             href={getAppleMapsUrl('The Green University of Bradford', 53.7908, -1.7689)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-ink px-3.5 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-charcoal px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:bg-charcoal hover:text-white"
           >
-            <Navigation className="h-3.5 w-3.5" />
+            <Navigation className="h-3.5 w-3.5 stroke-[1.5]" />
             <span>Apple Maps</span>
           </a>
           <a
@@ -274,163 +230,128 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition hover:bg-slate-50"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-stone-hairline bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:border-charcoal"
           >
-            <MapPin className="h-3.5 w-3.5" />
+            <MapPin className="h-3.5 w-3.5 stroke-[1.5]" />
             <span>Google Maps</span>
           </a>
         </div>
       </section>
 
-      {/* £1,140 GBP MEAL STIPEND TRACKER */}
-      <section className="editorial-card p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-2">
+      {/* £1,140 GBP Meal Stipend Timeline */}
+      <section className="brochure-section">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-brass-luggage">
-              ISEP Dining Stipend Cashflow
-            </p>
-            <h2 className="font-display text-xl font-bold text-ink">
+            <p className="brochure-eyebrow">ISEP Meal Allowance</p>
+            <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
               £1,140 GBP Meal Stipend Timeline
             </h2>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-light px-3 py-1 text-sm font-extrabold text-emerald-york">
-            <PoundSterling className="h-4 w-4" />
-            <span>£67/wk × 17 wks</span>
-          </span>
+          <span className="text-sm font-normal text-pine">£67 / week × 17 weeks</span>
         </div>
 
-        {/* 17-Week Visual Timeline */}
-        <div className="mt-4">
-          <div className="grid grid-cols-17 gap-1 overflow-hidden rounded-xl bg-mist p-2">
-            <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-lg border border-brass-luggage/40 bg-brass-light p-2.5">
-                <p className="text-[11px] font-extrabold uppercase text-brass-dark">
-                  Weeks 1–2
-                </p>
-                <p className="mt-0.5 text-xs font-bold text-ink">US Card Buffer</p>
-                <p className="mt-0.5 text-[11px] text-slate-600">
-                  Open UK bank account at Welcome &amp; Induction
-                </p>
-              </div>
-              <div className="rounded-lg border-2 border-emerald-york bg-emerald-light p-2.5">
-                <p className="text-[11px] font-extrabold uppercase text-emerald-york">
-                  Weeks 2–3 ★
-                </p>
-                <p className="mt-0.5 text-xs font-extrabold text-emerald-dark">
-                  £1,140 Lump Sum
-                </p>
-                <p className="mt-0.5 text-[11px] text-slate-700">
-                  Full term stipend lands in one transfer!
-                </p>
-              </div>
-              <div className="rounded-lg border border-slate-200 bg-white p-2.5">
-                <p className="text-[11px] font-extrabold uppercase text-slate-500">
-                  Weeks 4–17
-                </p>
-                <p className="mt-0.5 text-xs font-bold text-ink">£67/wk Budget</p>
-                <p className="mt-0.5 text-[11px] text-slate-600">
-                  Stretch through May 31 end of benefits
-                </p>
-              </div>
-            </div>
+        <div className="mt-6 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="p-4">
+            <p className="brochure-eyebrow">Weeks 1 – 2</p>
+            <p className="mt-1 font-display text-xl text-charcoal">US Card Buffer</p>
+            <p className="mt-1 text-xs font-light leading-relaxed text-graphite">
+              Bring a no-foreign-transaction-fee US card and open a UK bank account during
+              Welcome &amp; Induction.
+            </p>
           </div>
-        </div>
-
-        <div className="mt-3 flex items-start gap-2.5 rounded-xl bg-mist p-3.5 text-sm text-slate-700">
-          <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-brass-luggage" />
-          <p>
-            <strong>Action Reminder:</strong> Pack a no-foreign-fee US debit/credit card to
-            cover groceries &amp; meals during <strong>Weeks 1–3</strong> until the{' '}
-            <strong>£1,140 GBP lump sum</strong> deposits into your newly opened UK bank
-            account.
-          </p>
+          <div className="bg-pine-tint/55 p-4">
+            <p className="brochure-eyebrow text-pine">Weeks 2 – 3 · Disbursement</p>
+            <p className="mt-1 font-display text-xl text-pine">£1,140 Lump Sum</p>
+            <p className="mt-1 text-xs font-light leading-relaxed text-charcoal">
+              Full semester stipend transfers in a single payment into Wathen IV&apos;s UK
+              account.
+            </p>
+          </div>
+          <div className="p-4">
+            <p className="brochure-eyebrow">Weeks 4 – 17</p>
+            <p className="mt-1 font-display text-xl text-charcoal">£67 Weekly Pace</p>
+            <p className="mt-1 text-xs font-light leading-relaxed text-graphite">
+              Covers groceries and dining through the May 31 conclusion of ISEP benefits.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* CAMPUS MAP */}
-      <InteractiveMap mode="campus" />
+      {/* Campus Map */}
+      <section className="brochure-section">
+        <InteractiveMap mode="campus" />
+      </section>
 
-      {/* WATHEN IV INTERACTIVE MOVE-IN CHECKLIST */}
-      <section className="editorial-card p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Move-In Checklist */}
+      <section className="brochure-section">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-york">
-              Saved Automatically on Your iPhone
-            </p>
-            <h2 className="font-display text-xl font-bold text-ink">
+            <p className="brochure-eyebrow">Saved Locally on Device</p>
+            <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
               Wathen IV&apos;s Move-In Checklist
             </h2>
           </div>
-          <span className="rounded-full bg-emerald-york px-3 py-1 text-xs font-extrabold text-white">
+          <span className="text-xs uppercase tracking-[0.16em] text-pine">
             {completedCount}/{WATHEN_CHECKLIST.length} Ready ({pct}%)
           </span>
         </div>
 
-        {/* Progress Bar */}
-        <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+        <div className="mt-4 h-[2px] w-full bg-stone-hairline">
           <div
-            className="h-full rounded-full bg-emerald-york transition-all duration-300"
+            className="h-full bg-pine transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
 
-        <div className="mt-4 space-y-2.5">
+        <div className="mt-4 divide-y divide-stone-hairline border-b border-stone-hairline">
           {WATHEN_CHECKLIST.map((item) => {
             const done = Boolean(selections.wathenChecklist[item.id]);
             return (
-              <div
-                key={item.id}
-                className={`flex items-start gap-3 rounded-xl border p-3.5 transition ${
-                  done
-                    ? 'border-emerald-york/30 bg-emerald-light/35'
-                    : item.critical
-                    ? 'border-crimson-rail/25 bg-white'
-                    : 'border-slate-200 bg-white'
-                }`}
-              >
+              <div key={item.id} className="flex items-start gap-4 py-4">
                 <button
                   type="button"
                   role="checkbox"
                   aria-checked={done}
                   onClick={() => onToggleWathenItem(item.id)}
-                  className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 transition ${
-                    done
-                      ? 'border-emerald-york bg-emerald-york text-white'
-                      : 'border-slate-300 bg-mist text-transparent hover:border-emerald-york'
-                  }`}
                   aria-label={`Mark ${item.title} complete`}
+                  className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border transition ${
+                    done
+                      ? 'border-pine bg-pine text-white'
+                      : 'border-stone-hairline bg-paper text-transparent hover:border-pine'
+                  }`}
                 >
-                  <Check className="h-5 w-5 stroke-[2.8]" />
+                  <Check className="h-4 w-4 stroke-[2]" />
                 </button>
+
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3
-                      className={`text-sm font-extrabold text-ink ${
-                        done ? 'line-through opacity-60' : ''
+                      className={`font-sans text-sm font-medium text-charcoal ${
+                        done ? 'line-through opacity-50' : ''
                       }`}
                     >
                       {item.title}
                     </h3>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${
-                        item.critical && !done
-                          ? 'bg-crimson-light text-crimson-rail'
-                          : 'bg-mist text-slate-600'
+                      className={`text-[10px] uppercase tracking-[0.16em] ${
+                        item.critical && !done ? 'text-bordeaux' : 'text-stone-muted'
                       }`}
                     >
                       {item.timing}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{item.detail}</p>
+                  <p className="mt-1 text-sm font-light leading-relaxed text-graphite">
+                    {item.detail}
+                  </p>
                   {item.linkUrl && (
                     <a
                       href={item.linkUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-mist px-3 py-1.5 text-xs font-bold text-emerald-york hover:bg-emerald-light"
+                      className="mt-2 inline-flex min-h-[38px] items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-pine underline underline-offset-4 hover:text-pine-dark"
                     >
                       <span>{item.linkLabel}</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3 w-3 stroke-[1.5]" />
                     </a>
                   )}
                 </div>

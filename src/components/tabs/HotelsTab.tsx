@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Building2,
-  Calculator,
   Check,
-  Coins,
   ExternalLink,
   MapPin,
   Minus,
@@ -86,27 +83,25 @@ export const HotelsTab: React.FC<HotelsTabProps> = ({
   };
 
   return (
-    <div className="space-y-5">
-      {/* Editorial Photo */}
-      <EditorialImage
-        slug="st-pancras-dusk"
-        alt="St. Pancras Renaissance London Victorian Gothic red-brick exterior illuminated at dusk"
-        eyebrow="Marriott Bonvoy Strategy · Jan 9–15, 2027"
-        caption="Leeds Cash Base + Nikki's London Marriott Finale"
-        aspectClass="aspect-[16/9] sm:aspect-[16/8]"
-      />
+    <div>
+      {/* Editorial Hero */}
+      <section className="pb-8 border-b border-stone-hairline">
+        <EditorialImage
+          slug="st-pancras-dusk"
+          alt="St. Pancras Renaissance London Victorian Gothic red-brick exterior illuminated at dusk"
+          eyebrow="Marriott Bonvoy Portfolio · January 9–15, 2027"
+          caption="Accommodations in Yorkshire & London"
+          aspectClass="aspect-[16/9] sm:aspect-[16/8]"
+        />
 
-      {/* Hotel Decision Countdown Strip */}
-      <div className="editorial-card p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <span className="rounded bg-brass-light px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-brass-dark">
-              {hotelDeadline.priorityLabel} · Due {hotelDeadline.deadlineDisplay}
-            </span>
-            <h2 className="mt-1 font-display text-lg font-bold text-ink">
-              {hotelDeadline.title}
-            </h2>
-            <p className="mt-0.5 text-sm text-slate-600">{hotelDeadline.whyItMatters}</p>
+        <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="max-w-xl">
+            <p className="brochure-eyebrow">
+              {hotelDeadline.priorityLabel} · {hotelDeadline.deadlineDisplay}
+            </p>
+            <p className="mt-1.5 text-sm font-light leading-relaxed text-graphite">
+              {hotelDeadline.whyItMatters}
+            </p>
           </div>
           <CountdownChip
             isoTimestamp={hotelDeadline.isoTimestamp}
@@ -114,73 +109,72 @@ export const HotelsTab: React.FC<HotelsTabProps> = ({
             completed={Boolean(selections.completedDeadlines[hotelDeadline.id])}
           />
         </div>
-      </div>
+      </section>
 
-      {/* LEEDS BASE CARD */}
-      <section className="editorial-card p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      {/* Part I: Leeds Marriott Base */}
+      <section className="brochure-section">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-york">
-              Leg 1 · Yorkshire Move-In Base (Pay Cash)
+            <p className="brochure-eyebrow text-pine">
+              Chapter I · Yorkshire Base · Pay Cash
             </p>
-            <h2 className="font-display text-xl font-bold text-ink">
+            <h2 className="mt-1 font-display text-3xl font-light text-charcoal">
               {LEEDS_HOTEL.name}
             </h2>
-            <p className="text-sm font-semibold text-slate-600">{LEEDS_HOTEL.dates}</p>
+            <p className="mt-0.5 font-editorial text-lg font-light italic text-graphite">
+              {LEEDS_HOTEL.dates}
+            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <PassportStamp label="LEEDS BOUND" tone="emerald" rotate="left" />
-            <PassportStamp label="PAY CASH" tone="brass" rotate="right" />
-          </div>
+          <PassportStamp label="Pay Cash" tone="ink" />
         </div>
 
-        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-          <div className="rounded-xl bg-mist p-3.5">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Sat–Mon (3 Adults · Family Room)
-            </p>
-            <p className="mt-0.5 font-display text-2xl font-bold text-ink">
+        <div className="mt-6 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          <div className="p-5">
+            <p className="brochure-eyebrow">Sat–Mon · Three Adults (Family Room)</p>
+            <p className="mt-1.5 font-display text-3xl font-light text-charcoal">
               {LEEDS_HOTEL.familyRoomRate}
             </p>
-            <p className="text-xs text-slate-600">2 Double Beds — Mom, Dad &amp; Wathen IV</p>
-          </div>
-          <div className="rounded-xl bg-mist p-3.5">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Mon Night (2 Adults After Drop-Off)
+            <p className="mt-1 text-xs font-light text-graphite">
+              Two double beds — ideal base for Mom, Dad, and Wathen IV.
             </p>
-            <p className="mt-0.5 font-display text-2xl font-bold text-emerald-york">
+          </div>
+          <div className="p-5">
+            <p className="brochure-eyebrow">Mon Night · Two Adults</p>
+            <p className="mt-1.5 font-display text-3xl font-light text-pine">
               {LEEDS_HOTEL.twoAdultRate}
             </p>
-            <p className="text-xs text-slate-600">Save Bonvoy points for pricey London!</p>
+            <p className="mt-1 text-xs font-light text-graphite">
+              Cash rates in Leeds preserve Marriott Bonvoy points for London.
+            </p>
           </div>
         </div>
 
-        <ul className="mt-3.5 space-y-1.5 text-sm text-slate-700">
+        <ul className="mt-5 grid gap-2 text-sm font-light text-graphite sm:grid-cols-2 sm:gap-x-8">
           {LEEDS_HOTEL.highlights.map((item) => (
-            <li key={item} className="flex items-start gap-2">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-york" />
+            <li key={item} className="flex items-start gap-2.5">
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-pine" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-wrap gap-2.5">
           <a
             href={LEEDS_HOTEL.marriottUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-york px-3.5 py-2 text-xs font-bold text-white transition hover:bg-emerald-dark"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-pine px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white transition hover:bg-pine-dark"
           >
-            <span>View on Marriott.com</span>
-            <ExternalLink className="h-3.5 w-3.5" />
+            <span>Marriott.com</span>
+            <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
           </a>
           <a
             href={getAppleMapsUrl(LEEDS_HOTEL.name, LEEDS_HOTEL.lat, LEEDS_HOTEL.lng)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-ink px-3.5 py-2 text-xs font-bold text-white"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-charcoal px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:bg-charcoal hover:text-white"
           >
-            <Navigation className="h-3.5 w-3.5" />
+            <Navigation className="h-3.5 w-3.5 stroke-[1.5]" />
             <span>Apple Maps</span>
           </a>
           <a
@@ -192,33 +186,30 @@ export const HotelsTab: React.FC<HotelsTabProps> = ({
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-stone-hairline bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:border-charcoal"
           >
-            <MapPin className="h-3.5 w-3.5" />
+            <MapPin className="h-3.5 w-3.5 stroke-[1.5]" />
             <span>Google Maps</span>
           </a>
         </div>
       </section>
 
-      {/* NIKKI'S LONDON CHOICE (3 TAPPABLE RADIO CARDS) */}
-      <section className="editorial-card p-4 sm:p-5">
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-brass-luggage">
-              Leg 2 · Tue, Jan 12 – Fri, Jan 15 (3 Nights)
-            </p>
-            <h2 className="font-display text-xl font-bold text-ink">
-              Nikki&apos;s London Marriott Picker
-            </h2>
-            <p className="text-sm text-slate-600">
-              Tap your favorite London home base — updates your map, timeline &amp; text
-              summary!
-            </p>
-          </div>
-          <Building2 className="h-5 w-5 shrink-0 text-emerald-york" />
+      {/* Part II: Nikki's London Choice */}
+      <section className="brochure-section">
+        <div>
+          <p className="brochure-eyebrow text-pine">
+            Chapter II · Tuesday, Jan 12 – Friday, Jan 15 · Three Nights
+          </p>
+          <h2 className="mt-1 font-display text-3xl font-light text-charcoal">
+            London Hotel Selection
+          </h2>
+          <p className="mt-1 text-sm font-light text-graphite">
+            Select a preferred London address—your choice automatically updates the route
+            map, itinerary, and share summary.
+          </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="mt-6 divide-y divide-stone-hairline border-y border-stone-hairline">
           {LONDON_HOTELS.map((hotel, idx) => {
             const selected = selections.londonHotel === hotel.id;
             return (
@@ -238,67 +229,66 @@ export const HotelsTab: React.FC<HotelsTabProps> = ({
                     setCalcTarget('london');
                   }
                 }}
-                className={`cursor-pointer rounded-2xl border-2 p-4 transition ${
+                className={`cursor-pointer py-6 transition ${
                   selected
-                    ? 'border-emerald-york bg-emerald-light/40 shadow-sm'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
+                    ? 'border-l-2 border-l-pine bg-paper px-5'
+                    : 'px-2 hover:bg-paper/60 sm:px-5'
                 }`}
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-ink px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                        Option {idx + 1}
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-pine">
+                        Option 0{idx + 1}
                       </span>
-                      <span className="text-xs font-bold text-slate-500">
+                      <span className="text-xs font-light text-stone-muted">
                         {hotel.neighborhood}
                       </span>
                     </div>
-                    <h3 className="mt-1 font-display text-lg font-bold text-ink">
+                    <h3 className="mt-1 font-display text-2xl font-normal text-charcoal">
                       {hotel.name}
                     </h3>
-                    <p className="mt-0.5 text-sm font-extrabold text-emerald-york">
+                    <p className="mt-1 text-sm font-normal text-pine">
                       {hotel.priceSummary}
                     </p>
                   </div>
 
                   <div className="flex flex-col items-end gap-2">
                     <span
-                      className={`flex h-7 w-7 items-center justify-center rounded-full border-2 ${
+                      className={`flex h-6 w-6 items-center justify-center rounded-full border ${
                         selected
-                          ? 'border-emerald-york bg-emerald-york text-white'
-                          : 'border-slate-300 bg-white'
+                          ? 'border-pine bg-pine text-white'
+                          : 'border-stone-muted bg-paper'
                       }`}
                     >
-                      {selected && <Check className="h-4 w-4 stroke-[2.8]" />}
+                      {selected && <Check className="h-3.5 w-3.5 stroke-[2]" />}
                     </span>
                     <PassportStamp
                       label={hotel.stampText}
                       tone={selected ? 'emerald' : 'ink'}
-                      rotate={idx % 2 === 0 ? 'right' : 'left'}
                     />
                   </div>
                 </div>
 
-                <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                <ul className="mt-4 space-y-1.5 text-sm font-light text-graphite">
                   {hotel.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-york" />
+                    <li key={h} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-stone-muted" />
                       <span>{h}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-3.5 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-4 text-xs">
                   <a
                     href={hotel.marriottUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink hover:bg-slate-50"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 font-medium uppercase tracking-[0.14em] text-charcoal underline underline-offset-4 hover:text-pine"
                   >
-                    <span>Marriott Details</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>Property Overview</span>
+                    <ExternalLink className="h-3 w-3 stroke-[1.5]" />
                   </a>
                   <a
                     href={getGoogleMapsUrl(
@@ -310,10 +300,10 @@ export const HotelsTab: React.FC<HotelsTabProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-slate-200 bg-mist px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-200/70"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 font-normal uppercase tracking-[0.14em] text-graphite underline underline-offset-4 hover:text-charcoal"
                   >
-                    <MapPin className="h-3.5 w-3.5" />
-                    <span>Photos &amp; Map</span>
+                    <span>Photos &amp; Location</span>
+                    <ExternalLink className="h-3 w-3 stroke-[1.5]" />
                   </a>
                 </div>
               </div>
@@ -322,36 +312,34 @@ export const HotelsTab: React.FC<HotelsTabProps> = ({
         </div>
       </section>
 
-      {/* INTERACTIVE BONVOY CASH-VS-POINTS CALCULATOR */}
-      <section className="editorial-card p-4 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      {/* Part III: Bonvoy Cash vs. Points Calculator */}
+      <section className="brochure-section">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-york">
-              <Calculator className="h-3.5 w-3.5" />
-              <span>NerdWallet 0.70¢/pt Benchmark Tool</span>
+            <p className="brochure-eyebrow">
+              Valuation Tool · 0.70¢ / pt NerdWallet Benchmark
             </p>
-            <h2 className="font-display text-xl font-bold text-ink">
-              Bonvoy Cash vs. Points Calculator
+            <h2 className="mt-1 font-display text-3xl font-light text-charcoal">
+              Bonvoy Cash vs. Points
             </h2>
           </div>
           <PassportStamp
-            label={pointsWin ? 'POINTS WIN' : 'PAY CASH'}
-            sublabel={`${cpp.toFixed(2)}¢ / PT`}
-            tone={pointsWin ? 'emerald' : 'brass'}
-            rotate="right"
+            label={pointsWin ? 'Points Win' : 'Pay Cash'}
+            sublabel={`${cpp.toFixed(2)}¢ / pt`}
+            tone={pointsWin ? 'emerald' : 'ink'}
             size="md"
           />
         </div>
 
-        {/* Target Switcher */}
-        <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-mist p-1">
+        {/* Minimal Property Tab Strip */}
+        <div className="mt-5 flex border-b border-stone-hairline">
           <button
             type="button"
             onClick={() => setCalcTarget('london')}
-            className={`min-h-[44px] rounded-lg px-3 py-2 text-xs font-extrabold transition ${
+            className={`min-h-[44px] border-b-2 px-4 py-2 text-xs uppercase tracking-[0.14em] transition ${
               calcTarget === 'london'
-                ? 'bg-emerald-york text-white shadow-sm'
-                : 'text-slate-600 hover:text-ink'
+                ? 'border-pine font-medium text-charcoal'
+                : 'border-transparent font-light text-graphite hover:text-charcoal'
             }`}
           >
             London: {selectedLondon.shortName}
@@ -359,191 +347,188 @@ export const HotelsTab: React.FC<HotelsTabProps> = ({
           <button
             type="button"
             onClick={() => setCalcTarget('leeds')}
-            className={`min-h-[44px] rounded-lg px-3 py-2 text-xs font-extrabold transition ${
+            className={`min-h-[44px] border-b-2 px-4 py-2 text-xs uppercase tracking-[0.14em] transition ${
               calcTarget === 'leeds'
-                ? 'bg-emerald-york text-white shadow-sm'
-                : 'text-slate-600 hover:text-ink'
+                ? 'border-pine font-medium text-charcoal'
+                : 'border-transparent font-light text-graphite hover:text-charcoal'
             }`}
           >
-            Leeds Marriott (Cash Check)
+            Leeds Marriott
           </button>
         </div>
 
-        {/* Room Tier Picker for London */}
         {calcTarget === 'london' && (
-          <div className="mt-4">
-            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-              Room Cash Rate Tier ({selectedLondon.shortName})
-            </p>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {selectedLondon.tiers.map((tier) => {
-                const isSelectedTier = selectedTier.id === tier.id;
-                return (
-                  <button
-                    key={tier.id}
-                    type="button"
-                    onClick={() => onChangeLondonTier(selectedLondon.id, tier.id)}
-                    className={`min-h-[54px] rounded-xl border-2 px-3.5 py-2.5 text-left transition ${
-                      isSelectedTier
-                        ? 'border-emerald-york bg-emerald-light/45'
-                        : 'border-slate-200 bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-ink">{tier.label}</span>
-                      <span className="text-sm font-extrabold text-emerald-york">
-                        ${tier.cashPerNight}/nt
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-slate-600">{tier.note}</p>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {selectedLondon.tiers.map((tier) => {
+              const isSelectedTier = selectedTier.id === tier.id;
+              return (
+                <button
+                  key={tier.id}
+                  type="button"
+                  onClick={() => onChangeLondonTier(selectedLondon.id, tier.id)}
+                  className={`min-h-[60px] rounded-sm border px-4 py-3 text-left transition ${
+                    isSelectedTier
+                      ? 'border-pine bg-paper'
+                      : 'border-stone-hairline bg-transparent hover:bg-paper/60'
+                  }`}
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-xs font-medium uppercase tracking-[0.12em] text-charcoal">
+                      {tier.label}
+                    </span>
+                    <span className="font-display text-xl text-pine">
+                      ${tier.cashPerNight}/nt
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs font-light text-graphite">{tier.note}</p>
+                </button>
+              );
+            })}
           </div>
         )}
 
-        {/* Live Marriott Points Input */}
-        <div className="mt-4 rounded-xl border border-slate-200 bg-mist p-4">
-          <label
-            htmlFor="bonvoy-points-input"
-            className="block text-xs font-extrabold uppercase tracking-wider text-slate-600"
-          >
-            Live Marriott Quote (Bonvoy Points Per Night)
-          </label>
-          <div className="mt-2 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => adjustPoints(-5000)}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-ink shadow-sm hover:bg-slate-50 active:scale-95"
-              aria-label="Decrease points by 5,000"
+        {/* Points Quote Input */}
+        <div className="mt-6 grid gap-6 border-y border-stone-hairline bg-paper p-5 sm:grid-cols-2 sm:items-center">
+          <div>
+            <label
+              htmlFor="bonvoy-points-input"
+              className="brochure-eyebrow block"
             >
-              <Minus className="h-5 w-5" />
-            </button>
-            <input
-              id="bonvoy-points-input"
-              type="number"
-              inputMode="numeric"
-              min={5000}
-              max={200000}
-              step={1000}
-              value={activePointsPerNight}
-              onChange={(e) => {
-                const val = Number(e.target.value);
-                if (!Number.isNaN(val) && val >= 0) {
-                  if (calcTarget === 'london') {
-                    onChangeLondonPoints(selectedLondon.id, val);
-                  } else {
-                    onChangeLeedsPoints(val);
+              Live Marriott Points Quote (Per Night)
+            </label>
+            <div className="mt-2.5 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => adjustPoints(-5000)}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-stone-hairline bg-linen text-charcoal hover:border-charcoal"
+                aria-label="Decrease points by 5,000"
+              >
+                <Minus className="h-4 w-4 stroke-[1.5]" />
+              </button>
+              <input
+                id="bonvoy-points-input"
+                type="number"
+                inputMode="numeric"
+                min={5000}
+                max={200000}
+                step={1000}
+                value={activePointsPerNight}
+                onChange={(e) => {
+                  const val = Number(e.target.value);
+                  if (!Number.isNaN(val) && val >= 0) {
+                    if (calcTarget === 'london') {
+                      onChangeLondonPoints(selectedLondon.id, val);
+                    } else {
+                      onChangeLeedsPoints(val);
+                    }
                   }
-                }
-              }}
-              className="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-center font-mono text-lg font-extrabold text-ink focus:border-emerald-york focus:outline-none focus:ring-2 focus:ring-emerald-york/20"
-            />
-            <button
-              type="button"
-              onClick={() => adjustPoints(5000)}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-ink shadow-sm hover:bg-slate-50 active:scale-95"
-              aria-label="Increase points by 5,000"
-            >
-              <Plus className="h-5 w-5" />
-            </button>
+                }}
+                className="h-11 w-full rounded-sm border border-stone-hairline bg-linen px-3 text-center font-mono text-base font-normal text-charcoal focus:border-pine focus:bg-paper focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => adjustPoints(5000)}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-stone-hairline bg-linen text-charcoal hover:border-charcoal"
+                aria-label="Increase points by 5,000"
+              >
+                <Plus className="h-4 w-4 stroke-[1.5]" />
+              </button>
+            </div>
           </div>
 
-          {/* Calculated Valuation Readout */}
-          <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-xl bg-white p-2.5 shadow-sm">
-              <p className="text-[10px] font-bold uppercase text-slate-500">3-Nt Cash</p>
-              <p className="mt-0.5 text-base font-extrabold text-ink">
+          <div className="grid grid-cols-3 divide-x divide-stone-hairline text-center">
+            <div className="px-2">
+              <p className="text-[10px] uppercase tracking-[0.14em] text-stone-muted">
+                3-Nt Cash
+              </p>
+              <p className="mt-1 font-display text-2xl font-light text-charcoal">
                 ${total3NightCash.toLocaleString()}
               </p>
             </div>
-            <div className="rounded-xl bg-white p-2.5 shadow-sm">
-              <p className="text-[10px] font-bold uppercase text-slate-500">3-Nt Points</p>
-              <p className="mt-0.5 text-base font-extrabold text-ink">
-                {(total3NightPoints / 1000).toFixed(0)}k pts
+            <div className="px-2">
+              <p className="text-[10px] uppercase tracking-[0.14em] text-stone-muted">
+                3-Nt Points
+              </p>
+              <p className="mt-1 font-display text-2xl font-light text-charcoal">
+                {(total3NightPoints / 1000).toFixed(0)}k
               </p>
             </div>
-            <div
-              className={`rounded-xl p-2.5 shadow-sm ${
-                pointsWin
-                  ? 'bg-emerald-york text-white'
-                  : 'bg-brass-luggage text-white'
-              }`}
-            >
-              <p className="text-[10px] font-bold uppercase text-white/85">Value</p>
-              <p className="mt-0.5 text-base font-extrabold timer-nums">
-                {cpp.toFixed(2)}¢/pt
+            <div className="px-2">
+              <p className="text-[10px] uppercase tracking-[0.14em] text-stone-muted">
+                Value
               </p>
-            </div>
-          </div>
-
-          {/* Visual Benchmark Bar */}
-          <div className="mt-4">
-            <div className="mb-1 flex justify-between text-[11px] font-bold text-slate-600">
-              <span>0.0¢</span>
-              <span className="text-emerald-york">Benchmark: 0.70¢/pt</span>
-              <span>1.2¢+</span>
-            </div>
-            <div className="relative h-3 w-full overflow-hidden rounded-full bg-slate-200">
-              <div
-                className={`h-full rounded-full transition-all duration-300 ${
-                  pointsWin ? 'bg-emerald-york' : 'bg-brass-luggage'
+              <p
+                className={`mt-1 font-display text-2xl font-normal timer-nums ${
+                  pointsWin ? 'text-pine' : 'text-charcoal'
                 }`}
-                style={{ width: `${gaugePct}%` }}
-              />
-              {/* 0.70 marker at ~58.3% */}
-              <div
-                className="absolute inset-y-0 w-0.5 bg-ink"
-                style={{ left: '58.3%' }}
-                title="0.70¢/pt NerdWallet Benchmark"
-              />
+              >
+                {cpp.toFixed(2)}¢
+              </p>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-700">
-              {pointsWin ? (
-                <>
-                  <strong className="text-emerald-york">POINTS WIN!</strong> At{' '}
-                  <strong>{cpp.toFixed(2)}¢/pt</strong>, redeeming Bonvoy points beats
-                  NerdWallet&apos;s 0.70¢/pt baseline and saves{' '}
-                  <strong>${total3NightCash.toLocaleString()}</strong> cash!
-                </>
-              ) : (
-                <>
-                  <strong className="text-brass-dark">PAY CASH!</strong> At{' '}
-                  <strong>{cpp.toFixed(2)}¢/pt</strong>, cash gives better value than burning
-                  Bonvoy points below 0.70¢/pt—bank those points for a higher-value London
-                  redemption.
-                </>
-              )}
-            </p>
           </div>
         </div>
 
-        {/* Save Nikki's Preference for London Payment */}
-        <div className="mt-4">
-          <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-600">
-            <Coins className="h-3.5 w-3.5 text-brass-luggage" />
-            <span>Nikki&apos;s Saved Preference for London (Jan 12–15):</span>
+        {/* Hairline Benchmark Gauge */}
+        <div className="mt-5">
+          <div className="mb-1.5 flex justify-between text-[11px] font-light text-graphite">
+            <span>0.0¢</span>
+            <span className="font-normal text-pine">0.70¢ / pt Benchmark</span>
+            <span>1.2¢+</span>
+          </div>
+          <div className="relative h-1.5 w-full bg-stone-hairline">
+            <div
+              className={`h-full transition-all duration-300 ${
+                pointsWin ? 'bg-pine' : 'bg-charcoal'
+              }`}
+              style={{ width: `${gaugePct}%` }}
+            />
+            <div
+              className="absolute -top-1 h-3.5 w-[1.5px] bg-charcoal"
+              style={{ left: '58.3%' }}
+              title="0.70¢/pt Benchmark"
+            />
+          </div>
+          <p className="mt-3 text-sm font-light leading-relaxed text-graphite">
+            {pointsWin ? (
+              <>
+                <span className="font-medium text-pine">Points Win.</span> At{' '}
+                {cpp.toFixed(2)}¢ per point, redeeming Bonvoy points exceeds the 0.70¢
+                benchmark and saves ${total3NightCash.toLocaleString()} in cash.
+              </>
+            ) : (
+              <>
+                <span className="font-medium text-charcoal">Pay Cash.</span> At{' '}
+                {cpp.toFixed(2)}¢ per point, cash delivers stronger value—retain your Bonvoy
+                balance for a higher-value redemption.
+              </>
+            )}
           </p>
-          <div className="grid grid-cols-2 gap-2.5">
+        </div>
+
+        {/* Nikki's Saved Preference */}
+        <div className="mt-6">
+          <p className="brochure-eyebrow mb-3">
+            Saved Preference for London (Jan 12–15)
+          </p>
+          <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => onChangePaymentPref('points')}
-              className={`min-h-[48px] rounded-xl border-2 px-3 py-2 text-sm font-extrabold transition ${
+              className={`min-h-[46px] rounded-sm border px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] transition ${
                 selections.londonPaymentPref === 'points'
-                  ? 'border-emerald-york bg-emerald-york text-white'
-                  : 'border-slate-200 bg-white text-ink hover:bg-slate-50'
+                  ? 'border-pine bg-pine text-white'
+                  : 'border-stone-hairline bg-paper text-charcoal hover:border-charcoal'
               }`}
             >
-              Redeem Bonvoy Points
+              Use Bonvoy Points
             </button>
             <button
               type="button"
               onClick={() => onChangePaymentPref('cash')}
-              className={`min-h-[48px] rounded-xl border-2 px-3 py-2 text-sm font-extrabold transition ${
+              className={`min-h-[46px] rounded-sm border px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] transition ${
                 selections.londonPaymentPref === 'cash'
-                  ? 'border-emerald-york bg-emerald-york text-white'
-                  : 'border-slate-200 bg-white text-ink hover:bg-slate-50'
+                  ? 'border-pine bg-pine text-white'
+                  : 'border-stone-hairline bg-paper text-charcoal hover:border-charcoal'
               }`}
             >
               Pay Cash Rate

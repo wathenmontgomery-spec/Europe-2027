@@ -1,7 +1,6 @@
 import React from 'react';
-import { Clock, AlertTriangle } from 'lucide-react';
+import { Check, Clock } from 'lucide-react';
 import { computeCountdown } from '../hooks/useEstCountdown';
-import { PassportStamp } from './PassportStamp';
 
 interface CountdownChipProps {
   isoTimestamp: string;
@@ -17,31 +16,42 @@ export const CountdownChip: React.FC<CountdownChipProps> = ({
   compact = false,
 }) => {
   if (completed) {
-    return <PassportStamp label="Locked In ✓" tone="emerald" rotate="left" size="sm" />;
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-sm border border-pine/30 bg-pine-tint px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-pine">
+        <Check className="h-3 w-3 stroke-[2]" />
+        <span>Confirmed</span>
+      </span>
+    );
   }
 
   const cd = computeCountdown(isoTimestamp, nowMs);
 
-  const badgeStyle =
+  const toneClasses =
     cd.urgency === 'crimson' || cd.urgency === 'past'
-      ? 'bg-crimson-rail text-white animate-urgent-pulse shadow-sm'
+      ? 'border-bordeaux/40 bg-bordeaux-tint text-bordeaux animate-subtle-pulse'
       : cd.urgency === 'amber'
-      ? 'bg-brass-luggage text-white shadow-sm'
-      : 'bg-emerald-york text-white shadow-sm';
+      ? 'border-charcoal/25 bg-stone-soft text-charcoal'
+      : 'border-stone-hairline bg-paper text-graphite';
+
+  const dotClasses =
+    cd.urgency === 'crimson' || cd.urgency === 'past'
+      ? 'bg-bordeaux'
+      : cd.urgency === 'amber'
+      ? 'bg-charcoal'
+      : 'bg-pine';
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full font-bold timer-nums ${badgeStyle} ${
-        compact ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-xs sm:text-sm'
+      className={`inline-flex items-center gap-2 rounded-sm border font-normal timer-nums ${toneClasses} ${
+        compact ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-xs sm:text-[13px]'
       }`}
       aria-live="off"
     >
-      {cd.urgency === 'crimson' || cd.urgency === 'past' ? (
-        <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      ) : (
-        <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      )}
-      <span>{cd.isPast ? 'PAST DUE · LOCK ASAP' : cd.formatted}</span>
+      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotClasses}`} />
+      <Clock className="h-3.5 w-3.5 shrink-0 opacity-60 stroke-[1.5]" aria-hidden="true" />
+      <span className="tracking-wide">
+        {cd.isPast ? 'Deadline Passed' : cd.formatted}
+      </span>
     </span>
   );
 };

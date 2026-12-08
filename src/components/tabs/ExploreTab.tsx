@@ -1,25 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import {
-  CalendarDays,
-  Check,
-  Compass,
-  Heart,
-  MapPin,
-  Navigation,
-  Sparkles,
-  UtensilsCrossed,
-} from 'lucide-react';
+import { Check, Heart, MapPin, Navigation } from 'lucide-react';
 import {
   DECISION_DEADLINES,
   LONDON_HOTELS,
   LONDON_TRACKS,
   RESTAURANTS,
 } from '../../data/tripData';
-import {
-  CityFilter,
-  LondonTrackId,
-  TripSelections,
-} from '../../types';
+import { CityFilter, LondonTrackId, TripSelections } from '../../types';
 import { getAppleMapsUrl, getGoogleMapsUrl } from '../../utils/mapLinks';
 import { CountdownChip } from '../CountdownChip';
 import { EditorialImage } from '../EditorialImage';
@@ -79,132 +66,118 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
   const dynamicTimeline = [
     {
       date: 'Fri, Jan 8',
-      badge: isFriOutbound ? 'Departure Night' : 'Home Prep Day',
-      location: isFriOutbound ? 'IAD → LHR Overnight' : 'Virginia Home',
+      badge: isFriOutbound ? 'Departure Evening' : 'Preparation',
+      location: isFriOutbound ? 'IAD → LHR Overnight' : 'Virginia',
       title: isFriOutbound
-        ? `Wheels Up! Nonstop IAD → LHR (${seatingText})`
-        : 'Final Packing Day (Sat Departure Selected)',
+        ? `Overnight Nonstop IAD → LHR · ${seatingText}`
+        : 'Final Preparation (Saturday Departure Selected)',
       detail: isFriOutbound
-        ? '6:00 PM EST nonstop flight to London Heathrow. Keep Wathen IV’s printed ISEP contract & acceptance letter in his carry-on!'
-        : 'Note: Switching to Fri Jan 8 saves $610 and adds a full Leeds recovery day before Monday move-in.',
+        ? '6:00 PM EST departure to London Heathrow. Keep Wathen IV’s printed ISEP contract and University of Bradford acceptance letter in carry-on luggage.'
+        : 'Note: Departing Friday Jan 8 reduces airfare by $610 and adds a calm Yorkshire recovery day ahead of Monday move-in.',
     },
     {
       date: 'Sat, Jan 9',
-      badge: isFriOutbound ? 'Yorkshire Arrival' : 'Departure Night',
+      badge: isFriOutbound ? 'Yorkshire Arrival' : 'Departure Evening',
       location: isFriOutbound ? 'Heathrow → King’s Cross → Leeds' : 'IAD → LHR Overnight',
       title: isFriOutbound
-        ? 'Skip Heathrow eGates → LNER High-Speed Rail → Leeds Marriott'
-        : `Evening Nonstop IAD → LHR (${seatingText})`,
+        ? 'Staffed UK Border Arrival · LNER High-Speed Rail to Leeds'
+        : `Overnight Nonstop IAD → LHR · ${seatingText}`,
       detail: isFriOutbound
-        ? 'Wathen IV sees a staffed Border Force officer → Uber XL (50–60m) to King’s Cross → Direct LNER Azuma (2h 15m) to Leeds Marriott. Easy jet-lag dinner at Gino D’Acampo downstairs!'
-        : 'Overnight flight to Heathrow. Tighter turnaround Sunday morning straight up to Leeds.',
+        ? 'Wathen IV clears the staffed Border Force desk → Uber XL (50–60m) to King’s Cross → direct 2h 15m LNER Azuma to Leeds Marriott. Relaxed first dinner at Gino D’Acampo onsite.'
+        : 'Overnight transatlantic crossing to Heathrow with Sunday morning rail transfer directly to Leeds.',
     },
     {
       date: 'Sun, Jan 10',
-      badge: 'Yorkshire Exploration',
-      location: 'Leeds, Bradford & Saltaire',
+      badge: 'Yorkshire',
+      location: 'Leeds · Saltaire · Bradford',
       title: isFriOutbound
-        ? 'Leeds Morning Workout, Saltaire Heritage Walk & Bradford Preview'
-        : 'Land LHR → Skip eGates → LNER Direct to Leeds Marriott',
+        ? 'Morning Fitness, Saltaire Heritage Walk & Bradford Preview'
+        : 'Heathrow Arrival · LNER Direct to Leeds Marriott',
       detail: isFriOutbound
-        ? `Peloton/weights at Leeds Marriott, quick 25-min Uber to scout The Green & Bradford, stroll UNESCO Saltaire Village, and celebratory family dinner${
+        ? `Peloton and weights at Leeds Marriott, brief Uber preview of The Green and Bradford, afternoon stroll through UNESCO Saltaire Village, and dinner${
             yorkshireFavs.length > 0
-              ? ` (Nikki’s stars: ${yorkshireFavs.map((f) => f.name).join(', ')})`
-              : ' (My Peshawar or Flat Iron Leeds)'
+              ? ` (${yorkshireFavs.map((f) => f.name).join(', ')})`
+              : ' at My Peshawar or Flat Iron Leeds'
           }.`
-        : 'Clear staffed Heathrow Border Force desk → Uber XL to King’s Cross → LNER to Leeds Marriott → rest up for Monday move-in.',
+        : 'Clear staffed Heathrow Border Force desk, travel via Uber XL to King’s Cross, and take LNER direct to Leeds Marriott ahead of Monday arrival.',
     },
     {
       date: 'Mon, Jan 11',
-      badge: 'MISSION DAY ★',
-      location: 'The Green · Univ. of Bradford',
-      title: 'Official ISEP Move-In Day at The Green (BD7 1BP)',
+      badge: 'Official ISEP Arrival',
+      location: 'The Green · University of Bradford',
+      title: 'University of Bradford Move-In Day (De Walden Way, BD7 1BP)',
       detail:
-        '25-min Uber from Leeds Marriott directly to De Walden Way. Grab Wathen IV’s Classic Ensuite key (bedding included! £50 refundable deposit only), stock his kitchen essentials, attend Welcome & Induction kickoff, and share a proud send-off meal at MyLahore or My Peshawar!',
+        '25-minute Uber from Leeds Marriott directly to The Green. Collect Classic Ensuite keys (bedding pack included; £50 refundable deposit only), settle room essentials, attend Welcome & Induction, and share a celebratory farewell dinner in Bradford.',
     },
     {
       date: 'Tue, Jan 12',
-      badge: 'London Finale Begins',
+      badge: 'London Begins',
       location: `Leeds → ${selectedHotel.shortName}`,
-      title: `LNER Direct South to London · Check In at ${selectedHotel.shortName}`,
-      detail: `Morning hugs & coffee with Wathen IV → 2h 15m LNER Azuma back to King’s Cross. ${selectedHotel.transitPerk} Evening toast for Nikki & Wathen!`,
+      title: `LNER Direct South to London · Check-In at ${selectedHotel.shortName}`,
+      detail: `Morning coffee with Wathen IV followed by the 2h 15m LNER Azuma south to King’s Cross. ${selectedHotel.transitPerk}`,
     },
     {
       date: 'Wed, Jan 13',
-      badge: `Track ${selectedTrack.number} · Day 1`,
+      badge: `Track ${selectedTrack.number} · Day One`,
       location: 'Central London',
       title: selectedTrack.name,
       detail: `${selectedTrack.wedPlan}${
         londonFavs.length > 0
-          ? ` Dinner pick from Nikki’s favorites: ${londonFavs[0].name}.`
+          ? ` Highlighted dining selection: ${londonFavs[0].name}.`
           : ''
       }`,
     },
     {
       date: 'Thu, Jan 14',
-      badge: `Track ${selectedTrack.number} · Day 2`,
+      badge: `Track ${selectedTrack.number} · Day Two`,
       location: 'Central London',
-      title: `London Finale & Farewell Feast`,
+      title: 'London Finale & Farewell Dinner',
       detail: `${selectedTrack.thuPlan}${
         londonFavs.length > 1
-          ? ` Farewell feast pick: ${londonFavs[1].name}.`
+          ? ` Farewell dinner selection: ${londonFavs[1].name}.`
           : londonFavs.length === 1
-          ? ` Farewell feast pick: ${londonFavs[0].name}.`
-          : ' Book Blacklock Covent Garden or Brother Marcus by Dec 22!'
+          ? ` Farewell dinner selection: ${londonFavs[0].name}.`
+          : ' Consider Blacklock Covent Garden or Brother Marcus (reserve by Dec 22).'
       }`,
     },
     {
       date: 'Fri, Jan 15',
-      badge: 'Homebound',
+      badge: 'Return Flight',
       location: `${selectedHotel.shortName} → LHR → IAD`,
-      title: 'Airport Transfer & Nonstop Flight Home to Dulles',
-      detail: `${selectedHotel.airportReturnNote} Nonstop LHR → IAD with mission accomplished and Wathen IV settled in Yorkshire!`,
+      title: 'Airport Transfer & Nonstop Return to Dulles',
+      detail: `${selectedHotel.airportReturnNote} Nonstop return flight from London Heathrow to Washington Dulles.`,
     },
   ];
 
   return (
-    <div className="space-y-5">
-      {/* Editorial Header */}
-      <EditorialImage
-        slug="yorkshire-station"
-        alt="Crimson and white LNER Azuma high-speed train beneath historic Yorkshire Victorian glass station roof"
-        eyebrow="Rail, Maps, London Tracks & Zero-Oyster Dining"
-        caption="Zero Roundabout Loops: High-Speed Rail & Curated London"
-        aspectClass="aspect-[16/9] sm:aspect-[16/8]"
-      />
+    <div>
+      {/* Editorial Hero & Subtle In-Page Navigation */}
+      <section className="pb-8 border-b border-stone-hairline">
+        <EditorialImage
+          slug="yorkshire-station"
+          alt="LNER Azuma high-speed train beneath a historic Yorkshire Victorian glass railway canopy"
+          eyebrow="Rail, Regional Maps, Curated London & Dining"
+          caption="Seamless Rail & Curated Days"
+          aspectClass="aspect-[16/9] sm:aspect-[16/8]"
+        />
 
-      {/* Quick Anchor Bar */}
-      <div className="grid grid-cols-4 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-card">
-        {[
-          { href: '#explore-maps', label: 'Maps' },
-          { href: '#explore-tracks', label: 'Tracks' },
-          { href: '#explore-dining', label: 'Dining' },
-          { href: '#explore-timeline', label: 'Timeline' },
-        ].map((anchor) => (
-          <a
-            key={anchor.href}
-            href={anchor.href}
-            className="flex min-h-[42px] items-center justify-center rounded-xl bg-mist px-2 text-xs font-extrabold text-ink transition hover:bg-emerald-york hover:text-white"
-          >
-            {anchor.label}
-          </a>
-        ))}
-      </div>
-
-      {/* Griswold Rail Quote + Rail Deadline */}
-      <div className="editorial-card border-l-4 border-l-crimson-rail p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-crimson-rail">
-              LNER High-Speed Rail Strategy
-            </p>
-            <p className="mt-1 font-editorial text-xl font-semibold italic leading-snug text-ink">
-              “Zero Lambeth Bridge Roundabout Loops — Direct LNER High-Speed Rail &amp;
-              Local Ubers.”
-            </p>
-            <p className="mt-1 text-xs text-slate-600">
-              {railDeadline.whyItMatters}
-            </p>
+        {/* Editorial Chapter Jump Links */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-b border-stone-hairline pb-4">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            {[
+              { href: '#explore-maps', label: '01 · Maps' },
+              { href: '#explore-tracks', label: '02 · London Tracks' },
+              { href: '#explore-dining', label: '03 · Dining' },
+              { href: '#explore-timeline', label: '04 · Day-by-Day' },
+            ].map((anchor) => (
+              <a
+                key={anchor.href}
+                href={anchor.href}
+                className="inline-flex min-h-[40px] items-center text-xs uppercase tracking-[0.16em] text-graphite transition hover:text-pine"
+              >
+                {anchor.label}
+              </a>
+            ))}
           </div>
           <CountdownChip
             isoTimestamp={railDeadline.isoTimestamp}
@@ -213,27 +186,30 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
             compact
           />
         </div>
-      </div>
 
-      {/* DUAL INTERACTIVE MAPS */}
-      <div id="explore-maps" className="scroll-mt-24 space-y-5">
+        <p className="mt-5 border-l border-pine pl-5 font-editorial text-lg font-light italic text-charcoal">
+          Direct LNER high-speed rail between King’s Cross and Leeds paired with local Ubers
+          eliminates rental cars and roundabout driving throughout the week.
+        </p>
+      </section>
+
+      {/* Dual Maps */}
+      <section id="explore-maps" className="brochure-section scroll-mt-24 space-y-12">
         <TransitCorridorSvg selectedHotel={selections.londonHotel} />
-        <InteractiveMap mode="full" initialRegion="yorkshire" />
-      </div>
+        <div className="border-t border-stone-hairline pt-10">
+          <InteractiveMap mode="full" initialRegion="yorkshire" />
+        </div>
+      </section>
 
-      {/* NIKKI'S 3 LONDON GETAWAY TRACKS */}
-      <section
-        id="explore-tracks"
-        className="editorial-card scroll-mt-24 p-4 sm:p-5"
-      >
-        <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+      {/* Nikki's 3 London Getaway Tracks */}
+      <section id="explore-tracks" className="brochure-section scroll-mt-24">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-york">
-              <Compass className="h-3.5 w-3.5" />
-              <span>Tue Jan 12 – Fri Jan 15 · Pick Your Vibe</span>
+            <p className="brochure-eyebrow text-pine">
+              Tuesday, Jan 12 – Friday, Jan 15 · Curated Pacing
             </p>
-            <h2 className="font-display text-xl font-bold text-ink">
-              Nikki&apos;s 3 London Getaway Tracks
+            <h2 className="mt-1 font-display text-3xl font-light text-charcoal">
+              Three London Itineraries
             </h2>
           </div>
           <CountdownChip
@@ -244,7 +220,7 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
           />
         </div>
 
-        <div className="space-y-3">
+        <div className="mt-6 divide-y divide-stone-hairline border-y border-stone-hairline">
           {LONDON_TRACKS.map((track) => {
             const active = selections.londonTrack === track.id;
             return (
@@ -260,51 +236,50 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
                     onSelectTrack(track.id);
                   }
                 }}
-                className={`cursor-pointer rounded-2xl border-2 p-4 transition ${
+                className={`cursor-pointer py-6 transition ${
                   active
-                    ? 'border-emerald-york bg-emerald-light/40 shadow-sm'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
+                    ? 'border-l-2 border-l-pine bg-paper px-5'
+                    : 'px-2 hover:bg-paper/60 sm:px-5'
                 }`}
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span
-                      className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
-                        active
-                          ? 'bg-emerald-york text-white'
-                          : 'bg-mist text-slate-600'
-                      }`}
-                    >
-                      Track {track.number}
-                      {active ? ' · Selected for Timeline ✓' : ''}
+                    <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-pine">
+                      Track 0{track.number}
+                      {active ? ' · Active in Itinerary' : ''}
                     </span>
-                    <h3 className="mt-1 font-display text-lg font-bold text-ink">
+                    <h3 className="mt-1 font-display text-2xl font-normal text-charcoal">
                       {track.name}
                     </h3>
-                    <p className="text-sm font-medium text-slate-600">{track.vibe}</p>
+                    <p className="mt-1 font-editorial text-lg font-light italic text-graphite">
+                      {track.vibe}
+                    </p>
                   </div>
                   <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 ${
+                    className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
                       active
-                        ? 'border-emerald-york bg-emerald-york text-white'
-                        : 'border-slate-300 bg-white'
+                        ? 'border-pine bg-pine text-white'
+                        : 'border-stone-muted bg-paper'
                     }`}
                   >
-                    {active && <Check className="h-4 w-4 stroke-[2.8]" />}
+                    {active && <Check className="h-3.5 w-3.5 stroke-[2]" />}
                   </span>
                 </div>
 
-                <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                <ul className="mt-4 space-y-1.5 text-sm font-light text-graphite">
                   {track.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brass-luggage" />
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-pine" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <p className="mt-3 rounded-xl bg-white/80 px-3 py-2 text-xs font-semibold text-slate-700">
-                  <strong>Tip:</strong> {track.proTip}
+                <p className="mt-4 text-xs font-light text-stone-muted">
+                  <span className="font-medium uppercase tracking-[0.12em] text-charcoal">
+                    Note:{' '}
+                  </span>
+                  {track.proTip}
                 </p>
               </div>
             );
@@ -312,224 +287,195 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
         </div>
       </section>
 
-      {/* ZERO-OYSTER PROTEIN-FORWARD DINING GUIDE */}
-      <section
-        id="explore-dining"
-        className="scroll-mt-24 space-y-4"
-      >
+      {/* Curated Dining Guide (Zero Oysters, Protein-Forward) */}
+      <section id="explore-dining" className="brochure-section scroll-mt-24 space-y-6">
         <EditorialImage
           slug="british-feast"
           alt="Seared dry-aged British steak, roasted chops, Yorkshire puddings, greens and rich gravy by candlelight"
-          eyebrow="Curated Family Dining · Tap Hearts to Favorite"
-          caption="100% Zero-Oyster · Protein-Forward Eats"
+          eyebrow="Bradford · Leeds · London · Twelve Selected Tables"
+          caption="Protein-Forward Dining · Strictly Zero Oysters"
           aspectClass="aspect-[16/9] sm:aspect-[16/8]"
         />
 
-        <div className="editorial-card p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-york">
-                <UtensilsCrossed className="h-3.5 w-3.5" />
-                <span>Bradford · Leeds · London (12 Vetted Spots)</span>
-              </p>
-              <h2 className="font-display text-xl font-bold text-ink">
-                Tap Hearts to Add to Your Share Picks
-              </h2>
-            </div>
-            <PassportStamp label="ZERO OYSTERS" tone="emerald" rotate="right" />
+        <div className="flex flex-wrap items-baseline justify-between gap-3 pt-2">
+          <div>
+            <p className="brochure-eyebrow text-pine">Curated Table List</p>
+            <h2 className="mt-1 font-display text-3xl font-light text-charcoal">
+              Favorite Restaurants to Save
+            </h2>
           </div>
+          <PassportStamp label="Zero Oysters" tone="emerald" />
+        </div>
 
-          {/* Filter Pills */}
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {(
-              [
-                { id: 'all', label: `All (${RESTAURANTS.length})` },
-                { id: 'Bradford', label: 'Bradford (4)' },
-                { id: 'Leeds', label: 'Leeds (4)' },
-                { id: 'London', label: 'London (4)' },
-                {
-                  id: 'favorites',
-                  label: `Favorites (${selections.favoriteRestaurants.length})`,
-                },
-              ] as const
-            ).map((pill) => {
-              const active = cityFilter === pill.id;
+        {/* Minimal Underline Filter Tabs */}
+        <div className="flex flex-wrap gap-x-5 gap-y-1 border-b border-stone-hairline">
+          {(
+            [
+              { id: 'all', label: `All (${RESTAURANTS.length})` },
+              { id: 'Bradford', label: 'Bradford' },
+              { id: 'Leeds', label: 'Leeds' },
+              { id: 'London', label: 'London' },
+              {
+                id: 'favorites',
+                label: `Saved (${selections.favoriteRestaurants.length})`,
+              },
+            ] as const
+          ).map((pill) => {
+            const active = cityFilter === pill.id;
+            return (
+              <button
+                key={pill.id}
+                type="button"
+                onClick={() => setCityFilter(pill.id)}
+                className={`min-h-[44px] border-b-2 px-1 py-2 text-xs uppercase tracking-[0.15em] transition ${
+                  active
+                    ? 'border-pine font-medium text-charcoal'
+                    : 'border-transparent font-light text-graphite hover:text-charcoal'
+                }`}
+              >
+                {pill.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {filteredRestaurants.length === 0 ? (
+          <p className="py-8 text-center text-sm font-light text-graphite">
+            No restaurants saved yet—tap the heart beside any table to add it to your
+            summary.
+          </p>
+        ) : (
+          <div className="grid divide-y divide-stone-hairline border-b border-stone-hairline sm:grid-cols-2 sm:gap-x-10">
+            {filteredRestaurants.map((rest) => {
+              const isFav = selections.favoriteRestaurants.includes(rest.id);
               return (
-                <button
-                  key={pill.id}
-                  type="button"
-                  onClick={() => setCityFilter(pill.id)}
-                  className={`min-h-[42px] rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
-                    active
-                      ? 'bg-emerald-york text-white shadow-sm'
-                      : 'border border-slate-200 bg-mist text-slate-700 hover:bg-slate-200/70'
-                  }`}
+                <article
+                  key={rest.id}
+                  className="flex flex-col justify-between py-5"
                 >
-                  {pill.label}
-                </button>
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-stone-muted">
+                          {rest.city} · {rest.rating} ★
+                        </p>
+                        <h3 className="mt-1 font-display text-2xl font-normal text-charcoal">
+                          {rest.name}
+                        </h3>
+                        <p className="text-xs font-normal tracking-wide text-pine">
+                          {rest.cuisine}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => onToggleFavoriteRestaurant(rest.id)}
+                        aria-pressed={isFav}
+                        aria-label={
+                          isFav
+                            ? `Remove ${rest.name} from favorites`
+                            : `Add ${rest.name} to favorites`
+                        }
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border transition ${
+                          isFav
+                            ? 'border-pine bg-pine text-white'
+                            : 'border-stone-hairline bg-paper text-graphite hover:border-charcoal hover:text-charcoal'
+                        }`}
+                      >
+                        <Heart
+                          className={`h-4 w-4 stroke-[1.6] ${isFav ? 'fill-current' : ''}`}
+                        />
+                      </button>
+                    </div>
+
+                    <p className="mt-2.5 text-sm font-light leading-relaxed text-graphite">
+                      {rest.proteinHighlight}
+                    </p>
+                    <p className="mt-1.5 text-xs font-light italic text-stone-muted">
+                      {rest.bookingTip}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex gap-4 text-xs">
+                    <a
+                      href={getAppleMapsUrl(rest.name, rest.lat, rest.lng)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 uppercase tracking-[0.12em] text-charcoal underline underline-offset-4 hover:text-pine"
+                    >
+                      <Navigation className="h-3 w-3 stroke-[1.5]" />
+                      <span>Apple Maps</span>
+                    </a>
+                    <a
+                      href={getGoogleMapsUrl(
+                        rest.name,
+                        rest.address,
+                        rest.lat,
+                        rest.lng
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 uppercase tracking-[0.12em] text-graphite underline underline-offset-4 hover:text-charcoal"
+                    >
+                      <MapPin className="h-3 w-3 stroke-[1.5]" />
+                      <span>Google Photos</span>
+                    </a>
+                  </div>
+                </article>
               );
             })}
           </div>
-
-          {/* Restaurant Cards */}
-          {filteredRestaurants.length === 0 ? (
-            <p className="mt-4 rounded-xl bg-mist p-4 text-center text-sm text-slate-600">
-              No favorites starred yet — tap the heart on any restaurant to save it!
-            </p>
-          ) : (
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {filteredRestaurants.map((rest) => {
-                const isFav = selections.favoriteRestaurants.includes(rest.id);
-                return (
-                  <article
-                    key={rest.id}
-                    className={`flex flex-col justify-between rounded-2xl border p-4 transition ${
-                      isFav
-                        ? 'border-crimson-rail/35 bg-crimson-light/20'
-                        : 'border-slate-200 bg-white'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="rounded bg-ink px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                              {rest.city}
-                            </span>
-                            <span className="rounded bg-brass-light px-2 py-0.5 text-[11px] font-extrabold text-brass-dark">
-                              {rest.rating}
-                            </span>
-                          </div>
-                          <h3 className="mt-1.5 font-display text-base font-bold text-ink">
-                            {rest.name}
-                          </h3>
-                          <p className="text-xs font-semibold text-emerald-york">
-                            {rest.cuisine}
-                          </p>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => onToggleFavoriteRestaurant(rest.id)}
-                          aria-pressed={isFav}
-                          aria-label={
-                            isFav
-                              ? `Remove ${rest.name} from favorites`
-                              : `Add ${rest.name} to favorites`
-                          }
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition active:scale-95 ${
-                            isFav
-                              ? 'border-crimson-rail bg-crimson-rail text-white shadow-sm'
-                              : 'border-slate-200 bg-mist text-slate-500 hover:text-crimson-rail'
-                          }`}
-                        >
-                          <Heart
-                            className={`h-5 w-5 ${isFav ? 'fill-current' : ''}`}
-                          />
-                        </button>
-                      </div>
-
-                      <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                        {rest.proteinHighlight}
-                      </p>
-                      <p className="mt-1.5 text-xs text-slate-500">{rest.bookingTip}</p>
-                    </div>
-
-                    <div className="mt-3 flex gap-2 pt-2 border-t border-slate-100">
-                      <a
-                        href={getAppleMapsUrl(rest.name, rest.lat, rest.lng)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1 rounded-lg bg-mist px-2.5 text-xs font-bold text-ink hover:bg-slate-200"
-                      >
-                        <Navigation className="h-3.5 w-3.5" />
-                        <span>Apple Maps</span>
-                      </a>
-                      <a
-                        href={getGoogleMapsUrl(
-                          rest.name,
-                          rest.address,
-                          rest.lat,
-                          rest.lng
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-light px-2.5 text-xs font-bold text-emerald-york hover:bg-emerald-york hover:text-white"
-                      >
-                        <MapPin className="h-3.5 w-3.5" />
-                        <span>Google Photos</span>
-                      </a>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </div>
+        )}
       </section>
 
-      {/* DYNAMIC MASTER TIMELINE (FRI JAN 8 - FRI JAN 15) */}
-      <section
-        id="explore-timeline"
-        className="editorial-card scroll-mt-24 p-4 sm:p-6"
-      >
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
+      {/* Dynamic Master Itinerary */}
+      <section id="explore-timeline" className="brochure-section scroll-mt-24">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-york">
-              <CalendarDays className="h-3.5 w-3.5" />
-              <span>Auto-Synced With Your Live Selections</span>
+            <p className="brochure-eyebrow text-pine">
+              Synchronized With Your Active Selections
             </p>
-            <h2 className="font-display text-xl font-bold text-ink">
-              Master Itinerary · Jan 8–15, 2027
+            <h2 className="mt-1 font-display text-3xl font-light text-charcoal">
+              Day-by-Day Itinerary · January 8–15
             </h2>
-            <p className="mt-0.5 text-xs text-slate-600">
-              Showing:{' '}
-              <strong>
-                {isFriOutbound ? 'Fri Jan 8 Flight' : 'Sat Jan 9 Flight'}
-              </strong>{' '}
-              · <strong>{selectedHotel.shortName}</strong> ·{' '}
-              <strong>Track {selectedTrack.number}</strong>
+            <p className="mt-1 text-xs font-light uppercase tracking-[0.14em] text-graphite">
+              {isFriOutbound ? 'Fri Jan 8 Crossing' : 'Sat Jan 9 Crossing'} ·{' '}
+              {selectedHotel.shortName} · Track 0{selectedTrack.number}
             </p>
           </div>
-          <PassportStamp label="LIVE ITINERARY" tone="ink" rotate="left" />
         </div>
 
-        <ol className="relative space-y-4 border-l-2 border-emerald-york/30 pl-5">
+        <ol className="mt-6 divide-y divide-stone-hairline border-y border-stone-hairline">
           {dynamicTimeline.map((day) => {
             const isMoveIn = day.date === 'Mon, Jan 11';
             return (
-              <li key={day.date} className="relative">
-                <span
-                  className={`absolute -left-[27px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-white shadow ${
-                    isMoveIn ? 'bg-crimson-rail' : 'bg-emerald-york'
-                  }`}
-                />
-                <div
-                  className={`rounded-xl border p-3.5 ${
-                    isMoveIn
-                      ? 'border-crimson-rail/35 bg-crimson-light/30'
-                      : 'border-slate-200/80 bg-mist/60'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="font-display text-base font-bold text-ink">
-                      {day.date}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
-                        isMoveIn
-                          ? 'bg-crimson-rail text-white'
-                          : 'bg-white text-emerald-york shadow-sm'
-                      }`}
-                    >
-                      {day.badge}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-xs font-bold text-brass-luggage">
+              <li
+                key={day.date}
+                className={`grid gap-2 py-5 sm:grid-cols-[150px_1fr] sm:gap-6 ${
+                  isMoveIn ? 'bg-pine-tint/45 px-4 -mx-4' : ''
+                }`}
+              >
+                <div>
+                  <p className="font-display text-2xl font-normal text-charcoal">
+                    {day.date}
+                  </p>
+                  <p
+                    className={`mt-0.5 text-[10px] font-medium uppercase tracking-[0.18em] ${
+                      isMoveIn ? 'text-pine' : 'text-stone-muted'
+                    }`}
+                  >
+                    {day.badge}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-pine">
                     {day.location}
                   </p>
-                  <h3 className="mt-1 text-sm font-extrabold text-ink">{day.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-700">
+                  <h3 className="mt-0.5 font-display text-xl font-normal text-charcoal">
+                    {day.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm font-light leading-relaxed text-graphite">
                     {day.detail}
                   </p>
                 </div>
