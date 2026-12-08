@@ -33,12 +33,12 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
     id: 'flights',
     priorityNumber: 1,
     priorityLabel: 'Priority 01 · Urgent',
-    title: 'Confirm Transatlantic Flights (Fri Jan 8 vs. Sat Jan 9)',
-    shortTitle: 'Confirm Flights (IAD → LHR)',
-    deadlineDisplay: 'Tue, Dec 8, 2026 · 8:00 PM EST',
-    isoTimestamp: '2026-12-08T20:00:00-05:00',
+    title: 'Confirm Transatlantic Flights (Fri Jan 8 + Wathen IV Round-Trip)',
+    shortTitle: 'Confirm Flights (IAD ↔ LHR)',
+    deadlineDisplay: 'Wed, Dec 9, 2026 · 6:00 AM EST',
+    isoTimestamp: '2026-12-09T06:00:00-05:00',
     whyItMatters:
-      'Precedes the Dec 10 30-day advance-purchase fare increase and secures the $1,949 two-ticket nonstop fare ($1,091 below earlier quote).',
+      'Hard 6:00 AM EST cutoff ahead of the 30-day advance-purchase cliff (aim to ticket the evening of Dec 8). Secures the $1,949 two-ticket nonstop fare plus Wathen IV’s Main Cabin Classic round-trip.',
     targetTab: 'flights',
     actionUrl: VERIFIED_LINKS.googleFlights,
     actionLabel: 'Google Flights',
@@ -799,9 +799,41 @@ export const WATHEN_CHECKLIST: WathenChecklistItem[] = [
   },
 ];
 
+export const WATHEN_RETURN_OPTIONS = [
+  {
+    id: 'jun-1',
+    label: 'Direct Return',
+    dateLabel: 'Mon, May 31 – Tue, Jun 1, 2027',
+    extraDays: '0 extra days',
+    note: 'Fly home right as ISEP benefits & The Green housing conclude on May 31.',
+  },
+  {
+    id: 'jun-7',
+    label: '+1 Week Extension',
+    dateLabel: 'Mon, Jun 7, 2027',
+    extraDays: '+7 days post-term',
+    note: 'Ideal for a week in Edinburgh, the Scottish Highlands, or London before flying home.',
+  },
+  {
+    id: 'jun-14',
+    label: '+2 Weeks Extension',
+    dateLabel: 'Mon, Jun 14, 2027',
+    extraDays: '+14 days post-term',
+    note: 'Comfortable pace for two or three European cities by rail or budget flight before LHR → IAD.',
+  },
+  {
+    id: 'jun-21',
+    label: '+3 Weeks Extension',
+    dateLabel: 'Mon, Jun 21, 2027',
+    extraDays: '+21 days post-term',
+    note: 'Extended early-summer Europe trip—still safely ahead of the ~July 8 six-month UK visitor limit.',
+  },
+] as const;
+
 export const DEFAULT_SELECTIONS: TripSelections = {
   flightDate: 'fri-jan-8',
   seatingTier: 'econ-delight',
+  wathenReturn: 'jun-7',
   londonHotel: 'st-pancras',
   londonPaymentPref: 'points',
   londonPointsInput: {

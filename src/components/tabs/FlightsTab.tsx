@@ -5,8 +5,14 @@ import {
   FLIGHT_PRICING,
   NIKKI_SKYMILES_MASKED,
   VERIFIED_LINKS,
+  WATHEN_RETURN_OPTIONS,
 } from '../../data/tripData';
-import { FlightDateOption, SeatingOption, TripSelections } from '../../types';
+import {
+  FlightDateOption,
+  SeatingOption,
+  TripSelections,
+  WathenReturnOption,
+} from '../../types';
 import { CountdownChip } from '../CountdownChip';
 import { EditorialImage } from '../EditorialImage';
 import { PassportStamp } from '../PassportStamp';
@@ -16,6 +22,7 @@ interface FlightsTabProps {
   nowMs: number;
   onChangeFlightDate: (date: FlightDateOption) => void;
   onChangeSeating: (seating: SeatingOption) => void;
+  onChangeWathenReturn: (ret: WathenReturnOption) => void;
   onToggleDeadline: (id: string) => void;
   onOpenShare: () => void;
 }
@@ -25,6 +32,7 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
   nowMs,
   onChangeFlightDate,
   onChangeSeating,
+  onChangeWathenReturn,
   onToggleDeadline,
   onOpenShare,
 }) => {
@@ -33,6 +41,9 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
   const pricing =
     FLIGHT_PRICING.matrix[selections.flightDate][selections.seatingTier];
   const isFriRecommended = selections.flightDate === 'fri-jan-8';
+  const selectedReturn =
+    WATHEN_RETURN_OPTIONS.find((r) => r.id === selections.wathenReturn) ??
+    WATHEN_RETURN_OPTIONS[0];
 
   return (
     <div>
@@ -146,10 +157,10 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
                 </span>
               </div>
               <p className="mt-3 text-sm font-light text-graphite">
-                Two round-trip fares at{' '}
-                <span className="font-medium text-charcoal">$1,949</span> plus Wathen IV
-                one-way at <span className="font-medium text-charcoal">$544</span>. Adds a
-                calm Sunday in Yorkshire before Monday campus arrival.
+                Nikki &amp; Wathen two round-trips at{' '}
+                <span className="font-medium text-charcoal">$1,949</span>, paired with
+                Wathen IV&apos;s Main Cabin Classic round-trip. Adds a calm Sunday in
+                Yorkshire before Monday campus arrival.
               </p>
             </button>
 
@@ -185,10 +196,10 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
                 </span>
               </div>
               <p className="mt-3 text-sm font-light text-graphite">
-                Two round-trip fares at{' '}
-                <span className="font-medium text-charcoal">$2,559</span> plus Wathen IV
-                one-way at <span className="font-medium text-charcoal">$544</span>. Arrives
-                Sunday morning with a tighter turnaround into Monday arrival.
+                Nikki &amp; Wathen two round-trips at{' '}
+                <span className="font-medium text-charcoal">$2,559</span>, paired with
+                Wathen IV&apos;s Main Cabin Classic round-trip. Arrives Sunday morning with
+                a tighter turnaround into Monday arrival.
               </p>
             </button>
           </div>
@@ -276,6 +287,68 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             </button>
           </div>
         </div>
+
+        {/* 03 · Wathen IV Round-Trip Return & Post-Semester Extension */}
+        <div>
+          <p className="brochure-eyebrow text-pine">
+            03 · Wathen IV Round-Trip Return (Delta Main Cabin Classic · $0 Change Fee)
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+            Post-Semester Travel Extension
+          </h2>
+          <p className="mt-1 text-sm font-light leading-relaxed text-graphite">
+            Booking Wathen IV a round-trip ticket satisfies Heathrow Border Force &amp;
+            Dulles check-in proof of return instantly—and often costs less than two
+            one-ways. ISEP housing ends{' '}
+            <span className="font-normal text-charcoal">May 31, 2027</span>; his 6-month UK
+            visitor stay allows returning anytime in June (with $0 Delta change fees if
+            plans evolve).
+          </p>
+
+          <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            {WATHEN_RETURN_OPTIONS.map((opt, idx) => {
+              const active = selections.wathenReturn === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onChangeWathenReturn(opt.id)}
+                  aria-pressed={active}
+                  className={`flex min-h-[112px] flex-col justify-between p-4 text-left transition ${
+                    idx >= 2 ? 'sm:border-t sm:border-stone-hairline' : ''
+                  } ${
+                    active
+                      ? 'bg-paper ring-1 ring-inset ring-pine/30'
+                      : 'bg-transparent hover:bg-paper/60'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-pine">
+                        {opt.label} · {opt.extraDays}
+                      </span>
+                      <p className="mt-1 font-display text-xl font-normal text-charcoal">
+                        {opt.dateLabel}
+                      </p>
+                    </div>
+                    <span
+                      className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                        active
+                          ? 'border-pine bg-pine text-white'
+                          : 'border-stone-muted'
+                      }`}
+                    >
+                      {active && <Check className="h-3 w-3 stroke-[2.2]" />}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs font-light leading-relaxed text-graphite">
+                    {opt.note}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       {/* Live Fare Ledger (Open Architectural Grid, No Heavy Card Box) */}
@@ -316,22 +389,24 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
           </div>
 
           <div className="p-5">
-            <p className="brochure-eyebrow">Wathen IV (1-Way Nonstop)</p>
-            <p className="mt-2 font-display text-4xl font-light text-charcoal">
-              ${pricing.wathenOneWay.toLocaleString()}
+            <p className="brochure-eyebrow">Wathen IV (Round-Trip · PNR #2)</p>
+            <p className="mt-2 font-display text-3xl font-light text-charcoal">
+              Main Cabin Classic
             </p>
             <p className="mt-1 text-xs font-light text-graphite">
-              Direct IAD → LHR (avoids Ireland transit)
+              Outbound {isFriRecommended ? 'Jan 8' : 'Jan 9'} → Return{' '}
+              <span className="font-normal text-charcoal">{selectedReturn.dateLabel}</span>{' '}
+              ($0 change fee · check live fare on Delta.com; prior 1-way ref $544)
             </p>
           </div>
 
           <div className="bg-pine-tint/55 p-5">
-            <p className="brochure-eyebrow text-pine">Combined Family Airfare</p>
+            <p className="brochure-eyebrow text-pine">Nikki &amp; Wathen 2-RT Base</p>
             <p className="mt-2 font-display text-4xl font-normal text-pine">
-              ${pricing.total.toLocaleString()}
+              ${pricing.twoRT.toLocaleString()}
             </p>
             <p className="mt-1 text-xs font-light text-pine">
-              {isFriRecommended ? 'Fri, Jan 8 — Fri, Jan 15' : 'Sat, Jan 9 — Fri, Jan 15'}
+              + Wathen IV Main Cabin Classic RT ({selectedReturn.label})
             </p>
           </div>
         </div>
@@ -343,16 +418,16 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
         {/* Quiet 3-Option Reference Strip */}
         <div className="mt-6 grid gap-4 border-t border-stone-hairline pt-5 text-xs sm:grid-cols-3">
           <div>
-            <p className="font-medium text-charcoal">Fri Jan 8 · Economy Delight</p>
-            <p className="mt-0.5 font-light text-pine">$1,949 + $544 = $2,493 (−$1,091)</p>
+            <p className="font-medium text-charcoal">Fri Jan 8 · Economy Delight (2 RT)</p>
+            <p className="mt-0.5 font-light text-pine">$1,949 (−$1,091 vs. prior quote)</p>
           </div>
           <div>
-            <p className="font-medium text-charcoal">Sat Jan 9 · Economy Delight</p>
-            <p className="mt-0.5 font-light text-graphite">$2,559 + $544 = $3,103 (−$481)</p>
+            <p className="font-medium text-charcoal">Sat Jan 9 · Economy Delight (2 RT)</p>
+            <p className="mt-0.5 font-light text-graphite">$2,559 (−$481 vs. prior quote)</p>
           </div>
           <div>
-            <p className="font-medium text-charcoal">Fri Jan 8 · Premium Economy</p>
-            <p className="mt-0.5 font-light text-graphite">$4,642 + $544 = $5,186</p>
+            <p className="font-medium text-charcoal">Fri Jan 8 · Premium Economy (2 RT)</p>
+            <p className="mt-0.5 font-light text-graphite">$4,642 (38&quot; dedicated cabin)</p>
           </div>
         </div>
 
@@ -401,8 +476,8 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
           {[
             {
               step: '01',
-              title: 'Ticket Two Separate Reservations on Delta.com',
-              body: `Book using the Delta SkyMiles Amex with Nikki’s SkyMiles (${NIKKI_SKYMILES_MASKED}). Reservation 1 covers Nikki & Wathen round-trip (IAD ↔ LHR); Reservation 2 covers Wathen IV one-way (IAD → LHR) on the identical outbound flight.`,
+              title: 'Ticket Two Separate Round-Trip Reservations on Delta.com',
+              body: `Book using the Delta SkyMiles Amex with Nikki’s SkyMiles (${NIKKI_SKYMILES_MASKED}). Reservation 1 covers Nikki & Wathen round-trip (Jan 8–15); Reservation 2 covers Wathen IV as a Delta Main Cabin Classic round-trip (same outbound Jan 8 flight, returning ${selectedReturn.dateLabel} with $0 change fee—avoid Main Basic).`,
             },
             {
               step: '02',
@@ -417,7 +492,7 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             {
               step: '04',
               title: 'Protected by Delta’s 24-Hour Risk-Free Cancellation',
-              body: 'Securing fares prior to tonight’s 8:00 PM EST window beats the December 10 advance-purchase increase while retaining a full 24-hour refund grace period.',
+              body: 'Target evening of Dec 8 ahead of the Wed, Dec 9 · 6:00 AM EST hard cutoff—retaining a full 24-hour refund grace period if Wathen IV adjusts his June return preference.',
             },
           ].map((item) => (
             <li key={item.step} className="grid gap-2 py-4 sm:grid-cols-[56px_1fr]">

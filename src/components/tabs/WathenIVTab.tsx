@@ -9,8 +9,9 @@ import {
   DECISION_DEADLINES,
   VERIFIED_LINKS,
   WATHEN_CHECKLIST,
+  WATHEN_RETURN_OPTIONS,
 } from '../../data/tripData';
-import { TripSelections } from '../../types';
+import { TripSelections, WathenReturnOption } from '../../types';
 import { getAppleMapsUrl, getGoogleMapsUrl } from '../../utils/mapLinks';
 import { CountdownChip } from '../CountdownChip';
 import { InteractiveMap } from '../InteractiveMap';
@@ -20,12 +21,14 @@ interface WathenIVTabProps {
   selections: TripSelections;
   nowMs: number;
   onToggleWathenItem: (id: string) => void;
+  onChangeWathenReturn: (ret: WathenReturnOption) => void;
 }
 
 export const WathenIVTab: React.FC<WathenIVTabProps> = ({
   selections,
   nowMs,
   onToggleWathenItem,
+  onChangeWathenReturn,
 }) => {
   const isepDeadline = DECISION_DEADLINES.find((d) => d.id === 'isep-insurance')!;
   const etaDeadline = DECISION_DEADLINES.find((d) => d.id === 'uk-etas')!;
@@ -136,8 +139,11 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
               </h3>
               <p className="mt-1 text-sm font-light leading-relaxed text-graphite">
                 Queue for a staffed UK Border Force officer with physical printed copies of
-                the ISEP contract and University of Bradford acceptance letter packed in
-                hand luggage.
+                the ISEP contract, University of Bradford acceptance letter, and your{' '}
+                <span className="font-normal text-charcoal">
+                  confirmed round-trip return flight itinerary
+                </span>{' '}
+                packed in hand luggage.
               </p>
             </div>
           </li>
@@ -155,6 +161,68 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
             </div>
           </li>
         </ol>
+      </section>
+
+      {/* Post-Semester Europe Extension Prompt for Wathen IV */}
+      <section className="brochure-section">
+        <p className="brochure-eyebrow text-pine">
+          End of Semester · Flexible Return Flight ($0 Delta Change Fee)
+        </p>
+        <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+          How Long Would You Like to Stay After May 31?
+        </h2>
+        <p className="mt-1.5 text-sm font-light leading-relaxed text-graphite">
+          We are booking your flight as a{' '}
+          <span className="font-normal text-charcoal">
+            Delta Main Cabin Classic round-trip
+          </span>{' '}
+          for effortless Heathrow border entry. Your ISEP housing at The Green finishes{' '}
+          <span className="font-normal text-charcoal">May 31, 2027</span>, and your
+          six-month UK visitor window runs into early July—tap how much extra time you would
+          like to explore the UK or Europe before flying home:
+        </p>
+
+        <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          {WATHEN_RETURN_OPTIONS.map((opt, idx) => {
+            const active = selections.wathenReturn === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => onChangeWathenReturn(opt.id)}
+                aria-pressed={active}
+                className={`flex min-h-[104px] flex-col justify-between p-4 text-left transition ${
+                  idx >= 2 ? 'sm:border-t sm:border-stone-hairline' : ''
+                } ${
+                  active
+                    ? 'bg-paper ring-1 ring-inset ring-pine/30'
+                    : 'bg-transparent hover:bg-paper/60'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-pine">
+                      {opt.label} · {opt.extraDays}
+                    </span>
+                    <p className="mt-1 font-display text-xl font-normal text-charcoal">
+                      {opt.dateLabel}
+                    </p>
+                  </div>
+                  <span
+                    className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                      active ? 'border-pine bg-pine text-white' : 'border-stone-muted'
+                    }`}
+                  >
+                    {active && <Check className="h-3 w-3 stroke-[2.2]" />}
+                  </span>
+                </div>
+                <p className="mt-2 text-xs font-light leading-relaxed text-graphite">
+                  {opt.note}
+                </p>
+              </button>
+            );
+          })}
+        </div>
       </section>
 
       {/* The Green Residence */}

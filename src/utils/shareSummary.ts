@@ -5,6 +5,7 @@ import {
   LONDON_TRACKS,
   NIKKI_SKYMILES_MASKED,
   RESTAURANTS,
+  WATHEN_RETURN_OPTIONS,
 } from '../data/tripData';
 import { TripSelections } from '../types';
 
@@ -20,6 +21,9 @@ export function buildShareSummary(selections: TripSelections): string {
       : 'Full Premium Economy (38" pitch)';
 
   const pricing = FLIGHT_PRICING.matrix[selections.flightDate][selections.seatingTier];
+  const wathenReturn =
+    WATHEN_RETURN_OPTIONS.find((r) => r.id === selections.wathenReturn) ??
+    WATHEN_RETURN_OPTIONS[0];
 
   const hotel =
     LONDON_HOTELS.find((h) => h.id === selections.londonHotel) ?? LONDON_HOTELS[0];
@@ -48,11 +52,9 @@ export function buildShareSummary(selections: TripSelections): string {
     'EUROPE 2027 — YORKSHIRE & LONDON SELECTIONS',
     'Montgomery Family · January 8–15, 2027',
     '',
-    `Flights: ${flightDateLabel}`,
+    `Flights (Nikki & Wathen): ${flightDateLabel} · $${pricing.twoRT.toLocaleString()} (2 RT)`,
     `Cabin: ${seatingLabel}`,
-    `Estimated Airfare (2 RT + Wathen IV 1-Way): $${pricing.total.toLocaleString()}${
-      pricing.estimated ? ' (verify live)' : ''
-    }`,
+    `Wathen IV Round-Trip (Main Cabin Classic, $0 change fee): Outbound Jan 8 → Return ${wathenReturn.dateLabel} (${wathenReturn.label})`,
     `SkyMiles on File: ${NIKKI_SKYMILES_MASKED}`,
     '',
     'Accommodations:',

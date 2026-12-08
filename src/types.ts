@@ -2,6 +2,7 @@ export type TabId = 'flights' | 'wathen' | 'hotels' | 'explore' | 'decide';
 
 export type FlightDateOption = 'fri-jan-8' | 'sat-jan-9';
 export type SeatingOption = 'econ-delight' | 'premium-econ';
+export type WathenReturnOption = 'jun-1' | 'jun-7' | 'jun-14' | 'jun-21';
 export type LondonHotelId = 'st-pancras' | 'county-hall' | 'marble-arch';
 export type PaymentPreference = 'cash' | 'points';
 export type LondonTrackId = 'track-1' | 'track-2' | 'track-3';
@@ -96,6 +97,7 @@ export interface WathenChecklistItem {
 export interface TripSelections {
   flightDate: FlightDateOption;
   seatingTier: SeatingOption;
+  wathenReturn: WathenReturnOption;
   londonHotel: LondonHotelId;
   londonPaymentPref: PaymentPreference;
   londonPointsInput: Record<LondonHotelId, number>;

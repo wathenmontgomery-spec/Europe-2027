@@ -10,6 +10,7 @@ import {
   SeatingOption,
   TabId,
   TripSelections,
+  WathenReturnOption,
 } from './types';
 import { BottomNav, DesktopNav } from './components/BottomNav';
 import { UrgencyBanner } from './components/UrgencyBanner';
@@ -50,6 +51,10 @@ export const App: React.FC = () => {
 
   const handleChangeSeating = (seatingTier: SeatingOption) => {
     setSelections((prev) => ({ ...prev, seatingTier }));
+  };
+
+  const handleChangeWathenReturn = (wathenReturn: WathenReturnOption) => {
+    setSelections((prev) => ({ ...prev, wathenReturn }));
   };
 
   const handleSelectLondonHotel = (londonHotel: LondonHotelId) => {
@@ -149,6 +154,7 @@ export const App: React.FC = () => {
             nowMs={nowMs}
             onChangeFlightDate={handleChangeFlightDate}
             onChangeSeating={handleChangeSeating}
+            onChangeWathenReturn={handleChangeWathenReturn}
             onToggleDeadline={handleToggleDeadline}
             onOpenShare={navigateToShare}
           />
@@ -159,6 +165,7 @@ export const App: React.FC = () => {
             selections={selections}
             nowMs={nowMs}
             onToggleWathenItem={handleToggleWathenItem}
+            onChangeWathenReturn={handleChangeWathenReturn}
           />
         )}
 
