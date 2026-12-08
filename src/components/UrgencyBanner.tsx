@@ -28,7 +28,7 @@ export const UrgencyBanner: React.FC<UrgencyBannerProps> = ({
             <Check className="h-4 w-4 shrink-0 text-emerald-300 stroke-[1.75]" />
             <div className="min-w-0">
               <p className="truncate text-xs font-medium tracking-wide sm:text-sm">
-                All Seven Trip Milestones Confirmed
+                All {DECISION_DEADLINES.length} Trip Milestones Confirmed
               </p>
               <p className="text-[11px] font-light text-linen/65">
                 EST Reference · {estClock}

@@ -29,6 +29,8 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
 }) => {
   const isepDeadline = DECISION_DEADLINES.find((d) => d.id === 'isep-insurance')!;
   const etaDeadline = DECISION_DEADLINES.find((d) => d.id === 'uk-etas')!;
+  const unlockDeadline = DECISION_DEADLINES.find((d) => d.id === 'verizon-unlock')!;
+  const esimDeadline = DECISION_DEADLINES.find((d) => d.id === 'uk-esim-setup')!;
 
   const completedCount = WATHEN_CHECKLIST.filter(
     (item) => selections.wathenChecklist[item.id]
@@ -334,74 +336,189 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
           </div>
         </div>
 
-        {/* Verizon Wireless Subsection */}
+        {/* Verizon Wireless & Step-by-Step Dual-eSIM Subsection */}
         <div>
           <p className="brochure-eyebrow text-pine">
-            Mobile Strategy · Verizon Wireless &amp; UK eSIM
+            Mobile Strategy · Verizon Wireless &amp; Dual-eSIM Guide
           </p>
           <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
-            Dual-eSIM Setup for a Five-Month Semester
+            iPhone Dual-eSIM Setup for a Five-Month Semester
           </h2>
           <p className="mt-2 border-l border-pine pl-5 font-editorial text-lg font-light italic text-graphite">
-            Avoid relying on Verizon roaming for five straight months: Verizon&apos;s Primary
-            Use Policy flags accounts with &gt;50% international usage over any 60-day
-            window, and US plans do not provide a UK +44 number.
+            Verizon does not offer a standalone temporary European eSIM. Relying solely on
+            Verizon roaming for five months risks its 60-day (&gt;50% international usage)
+            Primary Use Policy and provides no UK +44 phone number—pairing your Verizon
+            line with a UK eSIM solves both for ~$65 total.
           </p>
 
-          <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            <div className="p-5">
-              <p className="brochure-eyebrow text-pine">
-                Optimal Setup · Wathen IV (5 Months)
+          {/* Dual-eSIM Live Deadlines */}
+          <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="py-4 sm:pr-6">
+              <p className="brochure-eyebrow">
+                Step 1 Cutoff · Verify Unlock &amp; Wi-Fi Calling
               </p>
-              <p className="mt-1.5 font-display text-xl text-charcoal">
-                Verizon Wi-Fi Calling + UK eSIM (~£10/mo)
+              <p className="mt-1 mb-2.5 text-xs font-light text-graphite">
+                {unlockDeadline.deadlineDisplay}
               </p>
-              <ul className="mt-2.5 space-y-1.5 text-sm font-light text-graphite">
-                <li>
-                  • Keep Verizon on your lowest base plan, enable{' '}
-                  <span className="font-normal text-charcoal">Wi-Fi Calling</span> in the
-                  US, and turn Data Roaming OFF before takeoff.
-                </li>
-                <li>
-                  • Add a no-contract{' '}
-                  <span className="font-normal text-charcoal">giffgaff UK eSIM</span>{' '}
-                  (£10/mo for ~15 GB 5G, unlimited UK calls/texts, 5 GB EU roaming, and a
-                  real +44 UK number).
-                </li>
-                <li>
-                  • Total 5-month cost: ~$65 vs. $500+ on Verizon&apos;s $100/mo add-on,
-                  with US iMessage &amp; bank 2FA codes working seamlessly over Wi-Fi Calling.
-                </li>
-              </ul>
+              <CountdownChip
+                isoTimestamp={unlockDeadline.isoTimestamp}
+                nowMs={nowMs}
+                completed={Boolean(selections.completedDeadlines[unlockDeadline.id])}
+                compact
+              />
             </div>
-
-            <div className="p-5">
-              <p className="brochure-eyebrow">Mom &amp; Dad (7 Days) · Unlock Timing</p>
-              <p className="mt-1.5 font-display text-xl text-charcoal">
-                Key Verizon Milestones
+            <div className="py-4 sm:pl-6">
+              <p className="brochure-eyebrow">
+                Step 2 Cutoff · Install UK eSIM &amp; Jan Verizon Plan
               </p>
-              <ul className="mt-2.5 space-y-1.5 text-sm font-light text-graphite">
-                <li>
-                  • <span className="font-normal text-charcoal">By Dec 18:</span> Check
-                  Wathen IV&apos;s iPhone (Settings → General → About → Carrier Lock) for
-                  &ldquo;No SIM Restrictions.&rdquo; Phones bought on/after Jan 27, 2026
-                  remain locked until paid off.
-                </li>
-                <li>
-                  • <span className="font-normal text-charcoal">Jan 2–5:</span> Install
-                  Wathen IV&apos;s giffgaff UK eSIM. For Nikki &amp; Wathen&apos;s 7-day
-                  trip, switch both lines to{' '}
-                  <span className="font-normal text-charcoal">Unlimited Ultimate</span> for
-                  one billing cycle (typically far less than 7 × $12/day TravelPass).
-                </li>
-                <li>
-                  • <span className="font-normal text-charcoal">Jan 8 at Dulles Gate:</span>{' '}
-                  Switch Wathen IV&apos;s Verizon Data Roaming OFF and set Cellular Data to
-                  the UK eSIM.
-                </li>
-              </ul>
+              <p className="mt-1 mb-2.5 text-xs font-light text-graphite">
+                {esimDeadline.deadlineDisplay}
+              </p>
+              <CountdownChip
+                isoTimestamp={esimDeadline.isoTimestamp}
+                nowMs={nowMs}
+                completed={Boolean(selections.completedDeadlines[esimDeadline.id])}
+                compact
+              />
             </div>
           </div>
+
+          {/* Step-by-Step Dual-eSIM Instructions */}
+          <ol className="mt-6 divide-y divide-stone-hairline border-b border-stone-hairline">
+            <li className="grid gap-2 py-4 sm:grid-cols-[56px_1fr]">
+              <span className="font-display text-xl font-light text-pine">01</span>
+              <div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-sans text-sm font-medium text-charcoal">
+                    Confirm Carrier Unlock &amp; Enable Verizon Wi-Fi Calling
+                  </h3>
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-bordeaux">
+                    By Fri, Dec 18, 2026
+                  </span>
+                </div>
+                <p className="mt-1 text-sm font-light leading-relaxed text-graphite">
+                  On Wathen IV&apos;s iPhone, open{' '}
+                  <span className="font-normal text-charcoal">
+                    Settings → General → About → Carrier Lock
+                  </span>{' '}
+                  and verify it reads{' '}
+                  <span className="font-normal text-charcoal">No SIM Restrictions</span>{' '}
+                  (Verizon devices purchased on or after Jan 27, 2026 stay locked until paid
+                  off in full). While still on Verizon in the US, enable{' '}
+                  <span className="font-normal text-charcoal">
+                    Settings → Cellular → Verizon → Wi-Fi Calling → ON
+                  </span>{' '}
+                  on all three family phones.
+                </p>
+              </div>
+            </li>
+
+            <li className="grid gap-2 py-4 sm:grid-cols-[56px_1fr]">
+              <span className="font-display text-xl font-light text-pine">02</span>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-sans text-sm font-medium text-charcoal">
+                    Install Wathen IV&apos;s UK eSIM &amp; Set Mom/Dad&apos;s 7-Day Plan
+                  </h3>
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-pine">
+                    Jan 2 – Jan 5, 2027
+                  </span>
+                </div>
+                <p className="text-sm font-light leading-relaxed text-graphite">
+                  Install a no-contract{' '}
+                  <span className="font-normal text-charcoal">
+                    giffgaff Monthly Rolling eSIM
+                  </span>{' '}
+                  (£10/mo ≈ $13/mo for ~15 GB 5G data, unlimited UK calls/texts, 5 GB EU
+                  roaming, and an instant UK +44 number—no UK credit check). Label the two
+                  iPhone lines{' '}
+                  <span className="font-normal text-charcoal">US Verizon</span> and{' '}
+                  <span className="font-normal text-charcoal">UK giffgaff</span>. Keep
+                  Wathen IV on your lowest US Verizon base plan; for Nikki &amp; Wathen&apos;s
+                  7-day stay, switch both lines to{' '}
+                  <span className="font-normal text-charcoal">
+                    Verizon Unlimited Ultimate
+                  </span>{' '}
+                  for the January billing cycle (then revert after Jan 15).
+                </p>
+                <a
+                  href={VERIFIED_LINKS.giffgaff}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-charcoal px-4 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:bg-charcoal hover:text-white"
+                >
+                  <span>View giffgaff Rolling Plans</span>
+                  <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
+                </a>
+              </div>
+            </li>
+
+            <li className="grid gap-2 py-4 sm:grid-cols-[56px_1fr]">
+              <span className="font-display text-xl font-light text-pine">03</span>
+              <div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-sans text-sm font-medium text-charcoal">
+                    Configure Exact iPhone Dual-eSIM Settings Before Boarding
+                  </h3>
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
+                    Fri, Jan 8 · Dulles Gate
+                  </span>
+                </div>
+                <ul className="mt-1.5 space-y-1 text-sm font-light text-graphite">
+                  <li>
+                    • <span className="font-normal text-charcoal">Cellular Data:</span> Set
+                    to <span className="font-normal text-charcoal">UK giffgaff</span> and
+                    turn{' '}
+                    <span className="font-normal text-charcoal">
+                      Allow Cellular Data Switching → OFF
+                    </span>{' '}
+                    (prevents accidental $12/day TravelPass triggers).
+                  </li>
+                  <li>
+                    • <span className="font-normal text-charcoal">US Verizon line:</span>{' '}
+                    Turn On This Line → ON ·{' '}
+                    <span className="font-normal text-charcoal">Data Roaming → OFF</span> ·
+                    Wi-Fi Calling → ON.
+                  </li>
+                  <li>
+                    • <span className="font-normal text-charcoal">UK giffgaff line:</span>{' '}
+                    Turn On This Line → ON ·{' '}
+                    <span className="font-normal text-charcoal">Data Roaming → ON</span>{' '}
+                    (enables UK + 5 GB EU roaming).
+                  </li>
+                  <li>
+                    •{' '}
+                    <span className="font-normal text-charcoal">
+                      iMessage &amp; FaceTime:
+                    </span>{' '}
+                    Keep the US Verizon number &amp; Apple ID checked under Send &amp;
+                    Receive so family chats stay seamless.
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li className="grid gap-2 py-4 sm:grid-cols-[56px_1fr]">
+              <span className="font-display text-xl font-light text-pine">04</span>
+              <div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-sans text-sm font-medium text-charcoal">
+                    Landing at Heathrow &amp; Returning Home in May
+                  </h3>
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
+                    Jan 9 – May 31, 2027
+                  </span>
+                </div>
+                <p className="mt-1 text-sm font-light leading-relaxed text-graphite">
+                  Upon landing at LHR, UK giffgaff connects to UK 5G immediately while the US
+                  Verizon line routes iMessage and US bank 2FA codes over Wi-Fi Calling / UK
+                  cellular data for $0 roaming fees. Before flying home in late May, cancel
+                  the rolling giffgaff plan in the app with zero penalty and switch Cellular
+                  Data back to US Verizon.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 

@@ -25,6 +25,7 @@ export const VERIFIED_LINKS = {
   theGreen: 'https://www.bradford.ac.uk/accommodation/the-green',
   ukEta: 'https://www.gov.uk/electronic-travel-authorisation',
   lnerRail: 'https://www.lner.co.uk/routes/london-kings-cross-to-leeds-trains/',
+  giffgaff: 'https://www.giffgaff.com/sim-only-deals/monthly-rolling',
 } as const;
 
 export const DECISION_DEADLINES: DecisionDeadline[] = [
@@ -99,9 +100,21 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
     actionLabel: 'GOV.UK ETA',
   },
   {
-    id: 'london-bookings',
+    id: 'verizon-unlock',
     priorityNumber: 6,
-    priorityLabel: 'Priority 06 · Reservations',
+    priorityLabel: 'Priority 06 · Mobile Prep',
+    title: 'Verify Verizon Carrier Unlock & Enable Wi-Fi Calling',
+    shortTitle: 'Verify Verizon Unlock & Wi-Fi Call',
+    deadlineDisplay: 'Fri, Dec 18, 2026 · 5:00 PM EST',
+    isoTimestamp: '2026-12-18T17:00:00-05:00',
+    whyItMatters:
+      'Confirm Wathen IV’s iPhone shows "No SIM Restrictions" (phones bought on/after Jan 27, 2026 stay locked until paid off) and enable Wi-Fi Calling while still on Verizon’s US network.',
+    targetTab: 'wathen',
+  },
+  {
+    id: 'london-bookings',
+    priorityNumber: 7,
+    priorityLabel: 'Priority 07 · Reservations',
     title: 'Book Sky Garden Timed Entry, West End Theatre & Dinner Tables',
     shortTitle: 'Sky Garden, Theatre & Dining',
     deadlineDisplay: 'Tue, Dec 22, 2026 · 12:00 PM EST',
@@ -111,14 +124,29 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
     targetTab: 'explore',
   },
   {
+    id: 'uk-esim-setup',
+    priorityNumber: 8,
+    priorityLabel: 'Priority 08 · Dual-eSIM',
+    title: 'Install Wathen IV’s UK eSIM (giffgaff) & Switch Mom/Dad to Unlimited Ultimate',
+    shortTitle: 'Install UK eSIM & Verizon Jan Plan',
+    deadlineDisplay: 'Tue, Jan 5, 2027 · 8:00 PM EST',
+    isoTimestamp: '2027-01-05T20:00:00-05:00',
+    whyItMatters:
+      'Activates Wathen IV’s £10/mo UK +44 eSIM ahead of Heathrow arrival and switches Mom & Dad to Unlimited Ultimate for the single Jan 8–15 billing cycle.',
+    targetTab: 'wathen',
+    actionUrl: VERIFIED_LINKS.giffgaff,
+    actionLabel: 'giffgaff Plans',
+  },
+  {
     id: 'wheels-up',
-    priorityNumber: 7,
-    priorityLabel: 'Priority 07 · Departure',
-    title: 'Departure: IAD → LHR Overnight Nonstop',
+    priorityNumber: 9,
+    priorityLabel: 'Priority 09 · Departure',
+    title: 'Departure: IAD → LHR Nonstop (Switch Wathen IV Dual-eSIM at Gate)',
     shortTitle: 'Departure: IAD → LHR',
     deadlineDisplay: 'Fri, Jan 8, 2027 · 6:00 PM EST',
     isoTimestamp: '2027-01-08T18:00:00-05:00',
-    whyItMatters: 'Evening departure from Dulles International to London Heathrow.',
+    whyItMatters:
+      'Evening departure from Dulles to London Heathrow—set Verizon Data Roaming OFF and Cellular Data to UK giffgaff before takeoff.',
     targetTab: 'flights',
   },
 ];
