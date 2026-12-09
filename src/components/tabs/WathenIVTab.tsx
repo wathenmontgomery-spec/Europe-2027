@@ -166,20 +166,17 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
       {/* Post-Semester Europe Extension Prompt for Wathen IV */}
       <section className="brochure-section">
         <p className="brochure-eyebrow text-pine">
-          End of Semester · Flexible Return Flight ($0 Delta Change Fee)
+          Confirmed Return · DL 5983 · Mon, Jun 7, 2027 (5:10 PM LHR → 8:40 PM IAD)
         </p>
         <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
-          How Long Would You Like to Stay After May 31?
+          One Extra Week Booked After May 31 ($0 Change Fee)
         </h2>
         <p className="mt-1.5 text-sm font-light leading-relaxed text-graphite">
-          We are booking your flight as a{' '}
-          <span className="font-normal text-charcoal">
-            Delta Main Cabin Classic round-trip
-          </span>{' '}
-          for effortless Heathrow border entry. Your ISEP housing at The Green finishes{' '}
-          <span className="font-normal text-charcoal">May 31, 2027</span>, and your
-          six-month UK visitor window runs into early July—tap how much extra time you would
-          like to explore the UK or Europe before flying home:
+          Your confirmed ticket (PNR ••••IH · Economy Classic) flies home{' '}
+          <span className="font-normal text-charcoal">Monday, June 7, 2027</span>—giving you
+          a full bonus week after ISEP housing at The Green finishes on May 31. Because
+          Economy Classic carries a $0 Delta change fee, you can adjust to another June
+          return later if you want more time in the UK or Europe:
         </p>
 
         <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">

@@ -1,6 +1,6 @@
 import {
+  CONFIRMED_FLIGHTS,
   DECISION_DEADLINES,
-  FLIGHT_PRICING,
   LONDON_HOTELS,
   LONDON_TRACKS,
   NIKKI_SKYMILES_MASKED,
@@ -10,20 +10,9 @@ import {
 import { TripSelections } from '../types';
 
 export function buildShareSummary(selections: TripSelections): string {
-  const flightDateLabel =
-    selections.flightDate === 'fri-jan-8'
-      ? 'Fri, Jan 8 → Fri, Jan 15 (Recommended · Save $610)'
-      : 'Sat, Jan 9 → Fri, Jan 15';
-
-  const seatingLabel =
-    selections.seatingTier === 'econ-delight'
-      ? 'Economy + Virgin Atlantic Economy Delight (34" pitch)'
-      : 'Full Premium Economy (38" pitch)';
-
-  const pricing = FLIGHT_PRICING.matrix[selections.flightDate][selections.seatingTier];
   const wathenReturn =
     WATHEN_RETURN_OPTIONS.find((r) => r.id === selections.wathenReturn) ??
-    WATHEN_RETURN_OPTIONS[0];
+    WATHEN_RETURN_OPTIONS[1];
 
   const hotel =
     LONDON_HOTELS.find((h) => h.id === selections.londonHotel) ?? LONDON_HOTELS[0];
@@ -52,10 +41,11 @@ export function buildShareSummary(selections: TripSelections): string {
     'EUROPE 2027 — YORKSHIRE & LONDON SELECTIONS',
     'Montgomery Family · January 8–15, 2027',
     '',
-    `Flights (Nikki & Wathen): ${flightDateLabel} · $${pricing.twoRT.toLocaleString()} (2 RT)`,
-    `Cabin: ${seatingLabel}`,
-    `Wathen IV Round-Trip (Main Cabin Classic, $0 change fee): Outbound Jan 8 → Return ${wathenReturn.dateLabel} (${wathenReturn.label})`,
-    `SkyMiles on File: ${NIKKI_SKYMILES_MASKED}`,
+    `Confirmed Flights: DL 5982 (IAD 7:30 PM → LHR 7:55 AM) · Economy Classic (V)`,
+    `• Nikki & Wathen III (PNR ${CONFIRMED_FLIGHTS.parentsReservation.maskedPnr}): Jan 8–15 · DL 5983 (2:00 PM → 5:40 PM) · $${CONFIRMED_FLIGHTS.parentsReservation.subtotal.toLocaleString()}`,
+    `• Wathen IV (PNR ${CONFIRMED_FLIGHTS.wathenIVReservation.maskedPnr}): Jan 8 – Jun 7 · DL 5983 (5:10 PM → 8:40 PM) · $${CONFIRMED_FLIGHTS.wathenIVReservation.total.toLocaleString()} (${wathenReturn.label})`,
+    `• Combined Airfare Paid: $${CONFIRMED_FLIGHTS.combinedTotal.toLocaleString()} (1 free 50 lb checked bag each · $0 change fee)`,
+    `• Nikki SkyMiles: ${NIKKI_SKYMILES_MASKED} (still add free SkyMiles for Wathen III & IV)`,
     '',
     'Accommodations:',
     '• Leeds (Jan 9–12): Leeds Marriott Hotel (Cash)',

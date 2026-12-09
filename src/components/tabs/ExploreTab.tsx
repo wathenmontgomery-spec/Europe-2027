@@ -57,49 +57,33 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
       r.city === 'London' && selections.favoriteRestaurants.includes(r.id)
   );
 
-  const isFriOutbound = selections.flightDate === 'fri-jan-8';
-  const seatingText =
-    selections.seatingTier === 'econ-delight'
-      ? 'Economy Delight (34" pitch)'
-      : 'Full Premium Economy (38" pitch)';
-
   const dynamicTimeline = [
     {
       date: 'Fri, Jan 8',
-      badge: isFriOutbound ? 'Departure Evening' : 'Preparation',
-      location: isFriOutbound ? 'IAD → LHR Overnight' : 'Virginia',
-      title: isFriOutbound
-        ? `Overnight Nonstop IAD → LHR · ${seatingText}`
-        : 'Final Preparation (Saturday Departure Selected)',
-      detail: isFriOutbound
-        ? '6:00 PM EST departure to London Heathrow. Keep Wathen IV’s printed ISEP contract and University of Bradford acceptance letter in carry-on luggage.'
-        : 'Note: Departing Friday Jan 8 reduces airfare by $610 and adds a calm Yorkshire recovery day ahead of Monday move-in.',
+      badge: 'Confirmed · DL 5982',
+      location: 'IAD → LHR Overnight (Virgin Atlantic VS 22)',
+      title: 'Depart Washington Dulles 7:30 PM EST · Nonstop to Heathrow',
+      detail:
+        'Economy Classic (V) — 1 free carry-on + 1 free 50 lb checked bag per traveler (150 lbs total family allowance). Keep Wathen IV’s printed ISEP contract, Bradford acceptance letter, and Jun 7 return flight receipt in carry-on luggage. Toggle Verizon Data Roaming OFF before takeoff.',
     },
     {
       date: 'Sat, Jan 9',
-      badge: isFriOutbound ? 'Yorkshire Arrival' : 'Departure Evening',
-      location: isFriOutbound ? 'Heathrow → King’s Cross → Leeds' : 'IAD → LHR Overnight',
-      title: isFriOutbound
-        ? 'Staffed UK Border Arrival · LNER High-Speed Rail to Leeds'
-        : `Overnight Nonstop IAD → LHR · ${seatingText}`,
-      detail: isFriOutbound
-        ? 'Wathen IV clears the staffed Border Force desk → Uber XL (50–60m) to King’s Cross → direct 2h 15m LNER Azuma to Leeds Marriott. Relaxed first dinner at Gino D’Acampo onsite.'
-        : 'Overnight transatlantic crossing to Heathrow with Sunday morning rail transfer directly to Leeds.',
+      badge: 'Arrive 7:55 AM GMT',
+      location: 'Heathrow T3 → King’s Cross → Leeds Marriott',
+      title: 'Staffed UK Border Arrival · ~11:03 / 11:33 AM LNER Azuma to Leeds',
+      detail:
+        'Land LHR Terminal 3 at 7:55 AM → Wathen IV clears staffed UK Border Force desk (skip eGates) by ~9:15 AM → Uber XL (50–60m) to King’s Cross → target 11:03 AM or 11:33 AM LNER Direct to Leeds (arriving ~1:16–1:46 PM). Easy first-night dinner at Gino D’Acampo onsite.',
     },
     {
       date: 'Sun, Jan 10',
       badge: 'Yorkshire',
       location: 'Leeds · Saltaire · Bradford',
-      title: isFriOutbound
-        ? 'Morning Fitness, Saltaire Heritage Walk & Bradford Preview'
-        : 'Heathrow Arrival · LNER Direct to Leeds Marriott',
-      detail: isFriOutbound
-        ? `Peloton and weights at Leeds Marriott, brief Uber preview of The Green and Bradford, afternoon stroll through UNESCO Saltaire Village, and dinner${
-            yorkshireFavs.length > 0
-              ? ` (${yorkshireFavs.map((f) => f.name).join(', ')})`
-              : ' at My Peshawar or Flat Iron Leeds'
-          }.`
-        : 'Clear staffed Heathrow Border Force desk, travel via Uber XL to King’s Cross, and take LNER direct to Leeds Marriott ahead of Monday arrival.',
+      title: 'Morning Fitness, Saltaire Heritage Walk & Bradford Preview',
+      detail: `Peloton and weights at Leeds Marriott, brief Uber preview of The Green and Bradford, afternoon stroll through UNESCO Saltaire Village, and dinner${
+        yorkshireFavs.length > 0
+          ? ` (${yorkshireFavs.map((f) => f.name).join(', ')})`
+          : ' at My Peshawar or Flat Iron Leeds'
+      }.`,
     },
     {
       date: 'Mon, Jan 11',
@@ -142,10 +126,10 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
     },
     {
       date: 'Fri, Jan 15',
-      badge: 'Return Flight',
-      location: `${selectedHotel.shortName} → LHR → IAD`,
-      title: 'Airport Transfer & Nonstop Return to Dulles',
-      detail: `${selectedHotel.airportReturnNote} Nonstop return flight from London Heathrow to Washington Dulles.`,
+      badge: 'Confirmed · DL 5983',
+      location: `${selectedHotel.shortName} → LHR T3 (2:00 PM) → IAD (5:40 PM)`,
+      title: 'Relaxed Morning · Depart Heathrow 2:00 PM GMT → Arrive Dulles 5:40 PM EST',
+      detail: `Unhurried London breakfast—depart hotel ~10:15–10:45 AM. ${selectedHotel.airportReturnNote} Nonstop DL 5983 / Virgin Atlantic VS 21 home to Dulles.`,
     },
   ];
 
@@ -439,8 +423,8 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
               Day-by-Day Itinerary · January 8–15
             </h2>
             <p className="mt-1 text-xs font-light uppercase tracking-[0.14em] text-graphite">
-              {isFriOutbound ? 'Fri Jan 8 Crossing' : 'Sat Jan 9 Crossing'} ·{' '}
-              {selectedHotel.shortName} · Track 0{selectedTrack.number}
+              DL 5982 / 5983 Confirmed · {selectedHotel.shortName} · Track 0
+              {selectedTrack.number}
             </p>
           </div>
         </div>
