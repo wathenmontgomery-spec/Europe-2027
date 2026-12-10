@@ -5,6 +5,7 @@ import {
   DECISION_DEADLINES,
   NIKKI_SKYMILES_MASKED,
   VERIFIED_LINKS,
+  WATHEN_III_SKYMILES_MASKED,
   WATHEN_RETURN_OPTIONS,
 } from '../../data/tripData';
 import {
@@ -16,6 +17,7 @@ import {
 import { CountdownChip } from '../CountdownChip';
 import { EditorialImage } from '../EditorialImage';
 import { PassportStamp } from '../PassportStamp';
+import { SeatMapVisual } from '../SeatMapVisual';
 
 interface FlightsTabProps {
   selections: TripSelections;
@@ -173,14 +175,14 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
-                Current Seats &amp; Baggage
+                Confirmed Seats &amp; Baggage
               </p>
-              <p className="mt-1 text-sm font-medium text-charcoal">
+              <p className="mt-1 text-sm font-medium text-pine">
                 {CONFIRMED_FLIGHTS.outbound.currentSeats}
               </p>
               <p className="mt-0.5 text-xs font-light text-graphite">
-                44E &amp; 44F are both middle seats in the 2-4-2 center block—swap to a
-                2-seat window pair (A-C or H-K) + across-aisle D/G for zero middle seats.
+                Entire 3-seat Row 61 taper secured (zero strangers) · 1 free 50 lb checked
+                bag + carry-on each.
               </p>
             </div>
           </div>
@@ -215,10 +217,11 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             </p>
             <p className="pt-1 text-xs font-light text-stone-muted">
               $1,224.69 per ticket ($315 base + $627 carrier surcharges + $282.69 taxes).
-              Nikki SkyMiles {NIKKI_SKYMILES_MASKED} attached ·{' '}
-              <span className="font-medium text-bordeaux">
-                Wathen III SkyMiles missing
-              </span>
+              SkyMiles attached: Nikki{' '}
+              <span className="font-mono text-charcoal">{NIKKI_SKYMILES_MASKED}</span> ·
+              Wathen III{' '}
+              <span className="font-mono text-charcoal">{WATHEN_III_SKYMILES_MASKED}</span>{' '}
+              ✓
             </p>
           </div>
 
@@ -288,6 +291,11 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
         </div>
       </section>
 
+      {/* Architectural Confirmed Cabin Seating Visual */}
+      <section className="brochure-section">
+        <SeatMapVisual />
+      </section>
+
       {/* Why It Priced Higher & 5 Immediate Optimizations */}
       <section className="brochure-section">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
@@ -299,11 +307,19 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
               Five Actions to Maximize Value Now
             </h2>
           </div>
-          <div className="inline-flex items-center gap-2 border-b border-stone-hairline pb-1 text-xs">
-            <ShieldCheck className="h-4 w-4 text-pine stroke-[1.5]" />
-            <span className="font-light text-graphite">Nikki SkyMiles:</span>
-            <span className="font-mono font-medium tracking-wider text-charcoal">
-              {NIKKI_SKYMILES_MASKED}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-stone-hairline pb-1 text-xs">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-4 w-4 text-pine stroke-[1.5]" />
+              <span className="font-light text-graphite">Nikki:</span>
+              <span className="font-mono font-medium tracking-wider text-charcoal">
+                {NIKKI_SKYMILES_MASKED}
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="font-light text-graphite">Wathen III:</span>
+              <span className="font-mono font-medium tracking-wider text-charcoal">
+                {WATHEN_III_SKYMILES_MASKED}
+              </span>
             </span>
           </div>
         </div>
@@ -327,13 +343,13 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             },
             {
               step: '02',
-              title: 'Move Out of Center Block 44D-E-F to Zero Middle Seats on the A330-300',
-              body: 'All three outbound seats (44D-E-F) are together, but 44E (Nikki) and 44F (Wathen IV) are both middle seats in the 2-4-2 center section (31" pitch). On VirginAtlantic.com → My Booking, check for an open 2-seat side pair (A-C or H-K) + adjacent aisle (D or G) on Jan 8 so nobody sits middle, grab a private 2-seat pair for Nikki & Wathen III’s Jan 15 return, and pick an aisle/window for Wathen IV’s 8h 30m Jun 7 return (Economy Delight 34" pitch is in rows ~49–51 / 53–56).',
+              title: 'Outbound Row 61 (61D · 61F · 61G) Locked ✓ — Confirm Return Side Pairs',
+              body: 'All three outbound seats now occupy the entire 3-seat Row 61 taper on the A330-300 (zero strangers, both 6’3" aisles!). On the Jan 15 return (DL 5983), ensure Nikki & Wathen III are saved in a private 2-seat side pair (62H & 62K or 61A & 61C — avoiding bulkhead Row 51), and Wathen IV in 61C / 61H (or 50C) on June 7.',
             },
             {
               step: '03',
-              title: 'Enroll Wathen III & Wathen IV in Free SkyMiles Before Departure',
-              body: 'Nikki’s SkyMiles (••••••8375) is attached, but both Wathen III’s and Wathen IV’s receipts show "Join SkyMiles®." Creating free accounts and adding their numbers to PNR ••••BZ and PNR ••••IH captures thousands of miles on $2,580+ in paid tickets.',
+              title: 'Enroll Wathen IV in Free SkyMiles (Nikki & Wathen III Both Attached ✓)',
+              body: `Nikki (${NIKKI_SKYMILES_MASKED}) and Wathen III (${WATHEN_III_SKYMILES_MASKED}) are both attached! Create a free Delta SkyMiles account for Wathen IV and attach it to PNR ••••IH before Jan 8 to capture miles on his $1,356.09 round-trip.`,
             },
             {
               step: '04',

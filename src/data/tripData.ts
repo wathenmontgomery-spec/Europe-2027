@@ -10,6 +10,7 @@ import {
 
 // Privacy Rule: Never include unmasked SkyMiles digits anywhere in source or bundle.
 export const NIKKI_SKYMILES_MASKED = '••••••8375';
+export const WATHEN_III_SKYMILES_MASKED = '••••••2807';
 
 export const VERIFIED_LINKS = {
   googleFlights: 'https://www.google.com/travel/flights',
@@ -46,7 +47,7 @@ export const CONFIRMED_FLIGHTS = {
     departTime: '7:30 PM EST',
     arriveAirport: 'London Heathrow (LHR · Terminal 3)',
     arriveTime: '7:55 AM GMT (+1 day · Sat, Jan 9)',
-    currentSeats: 'Wathen IV 61D (Confirmed) · Nikki & Wathen III moving to 61F / 61G',
+    currentSeats: 'Wathen IV 61D · Nikki 61F · Wathen III 61G (Confirmed — Full 3-Seat Row)',
   },
   parentsReservation: {
     maskedPnr: '••••BZ',
@@ -125,12 +126,12 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
     id: 'flight-optimize',
     priorityNumber: 4,
     priorityLabel: 'Priority 04 · 24-Hr Window',
-    title: 'Flight Optimization: Re-Shop Fares, Pick Seats, Add SkyMiles & Link PNRs',
-    shortTitle: 'Delta Risk-Free Window & Seats',
+    title: 'Flight Optimization: Re-Shop Window, Wathen IV SkyMiles & Link PNRs',
+    shortTitle: 'Delta Risk-Free Window & Link PNRs',
     deadlineDisplay: 'Thu, Dec 10, 2026 · 11:59 PM EST',
     isoTimestamp: '2026-12-10T23:59:00-05:00',
     whyItMatters:
-      'Delta Risk-Free Cancellation ends midnight Thu Dec 10—compare United/BA/Virgin direct fares, select Virgin Atlantic seats, add free SkyMiles for Wathen III & IV, and link PNRs.',
+      'Outbound 61D/61F/61G & Mom/Dad SkyMiles confirmed! Before midnight Thu Dec 10: enroll Wathen IV in free SkyMiles, link PNRs ••••BZ & ••••IH, and confirm return seat selection.',
     targetTab: 'flights',
     actionUrl: VERIFIED_LINKS.virginMyBooking,
     actionLabel: 'Virgin My Booking',

@@ -5,6 +5,7 @@ import {
   LONDON_TRACKS,
   NIKKI_SKYMILES_MASKED,
   RESTAURANTS,
+  WATHEN_III_SKYMILES_MASKED,
   WATHEN_RETURN_OPTIONS,
 } from '../data/tripData';
 import { TripSelections } from '../types';
@@ -41,11 +42,11 @@ export function buildShareSummary(selections: TripSelections): string {
     'EUROPE 2027 — YORKSHIRE & LONDON SELECTIONS',
     'Montgomery Family · January 8–15, 2027',
     '',
-    `Confirmed Flights: DL 5982 (IAD 7:30 PM → LHR 7:55 AM) · Economy Classic (V)`,
+    `Confirmed Flights: DL 5982 (IAD 7:30 PM → LHR 7:55 AM) · Outbound Row 61 (61D W-IV · 61F Nikki · 61G W-III)`,
     `• Nikki & Wathen III (PNR ${CONFIRMED_FLIGHTS.parentsReservation.maskedPnr}): Jan 8–15 · DL 5983 (2:00 PM → 5:40 PM) · $${CONFIRMED_FLIGHTS.parentsReservation.subtotal.toLocaleString()}`,
     `• Wathen IV (PNR ${CONFIRMED_FLIGHTS.wathenIVReservation.maskedPnr}): Jan 8 – Jun 7 · DL 5983 (5:10 PM → 8:40 PM) · $${CONFIRMED_FLIGHTS.wathenIVReservation.total.toLocaleString()} (${wathenReturn.label})`,
     `• Combined Airfare Paid: $${CONFIRMED_FLIGHTS.combinedTotal.toLocaleString()} (1 free 50 lb checked bag each · $0 change fee)`,
-    `• Nikki SkyMiles: ${NIKKI_SKYMILES_MASKED} (still add free SkyMiles for Wathen III & IV)`,
+    `• SkyMiles Attached: Nikki ${NIKKI_SKYMILES_MASKED} · Wathen III ${WATHEN_III_SKYMILES_MASKED} (still enroll Wathen IV)`,
     '',
     'Accommodations:',
     '• Leeds (Jan 9–12): Leeds Marriott Hotel (Cash)',

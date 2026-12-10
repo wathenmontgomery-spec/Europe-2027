@@ -12,6 +12,7 @@ import { CountdownChip } from '../CountdownChip';
 import { EditorialImage } from '../EditorialImage';
 import { InteractiveMap } from '../InteractiveMap';
 import { PassportStamp } from '../PassportStamp';
+import { SeatMapVisual } from '../SeatMapVisual';
 import { TransitCorridorSvg } from '../TransitCorridorSvg';
 
 interface ExploreTabProps {
@@ -62,9 +63,9 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
       date: 'Fri, Jan 8',
       badge: 'Confirmed · DL 5982',
       location: 'IAD → LHR Overnight (Virgin Atlantic VS 22)',
-      title: 'Depart Washington Dulles 7:30 PM EST · Nonstop to Heathrow',
+      title: 'Depart Washington Dulles 7:30 PM EST · Confirmed Row 61 (61D · 61F · 61G)',
       detail:
-        'Economy Classic (V) — 1 free carry-on + 1 free 50 lb checked bag per traveler (150 lbs total family allowance). Keep Wathen IV’s printed ISEP contract, Bradford acceptance letter, and Jun 7 return flight receipt in carry-on luggage. Toggle Verizon Data Roaming OFF before takeoff.',
+        'Economy Classic (V) — Entire 3-seat Row 61 taper secured (Wathen IV 61D, Nikki 61F, Wathen III 61G) with 1 free carry-on + 1 free 50 lb checked bag per traveler. Keep Wathen IV’s printed ISEP contract, Bradford acceptance letter, and Jun 7 return receipt in carry-on luggage. Toggle Verizon Data Roaming OFF before takeoff.',
     },
     {
       date: 'Sat, Jan 9',
@@ -423,10 +424,15 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
               Day-by-Day Itinerary · January 8–15
             </h2>
             <p className="mt-1 text-xs font-light uppercase tracking-[0.14em] text-graphite">
-              DL 5982 / 5983 Confirmed · {selectedHotel.shortName} · Track 0
+              DL 5982 (61D·61F·61G) &amp; DL 5983 Confirmed · {selectedHotel.shortName} · Track 0
               {selectedTrack.number}
             </p>
           </div>
+        </div>
+
+        {/* Visual Cabin Seating Summary Inside Itinerary */}
+        <div className="mt-6">
+          <SeatMapVisual compact />
         </div>
 
         <ol className="mt-6 divide-y divide-stone-hairline border-y border-stone-hairline">
