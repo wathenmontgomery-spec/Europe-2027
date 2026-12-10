@@ -46,7 +46,7 @@ export const CONFIRMED_FLIGHTS = {
     departTime: '7:30 PM EST',
     arriveAirport: 'London Heathrow (LHR · Terminal 3)',
     arriveTime: '7:55 AM GMT (+1 day · Sat, Jan 9)',
-    currentSeats: 'Wathen III 44D · Nikki 44E · Wathen IV 44F (All 3 Together)',
+    currentSeats: 'Wathen IV 61D (Confirmed) · Nikki & Wathen III moving to 61F / 61G',
   },
   parentsReservation: {
     maskedPnr: '••••BZ',
