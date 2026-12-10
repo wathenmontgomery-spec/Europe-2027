@@ -124,7 +124,7 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
               Ticketed Flights &amp; Actual Fares
             </h2>
             <p className="mt-1 text-xs font-light uppercase tracking-[0.14em] text-graphite">
-              {CONFIRMED_FLIGHTS.cabinClass}
+              {CONFIRMED_FLIGHTS.aircraft} · {CONFIRMED_FLIGHTS.cabinClass}
             </p>
           </div>
           <div className="text-right">
@@ -142,8 +142,10 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
               Outbound · All Three Travelers Together
             </p>
             <span className="text-xs font-normal text-charcoal">
-              {CONFIRMED_FLIGHTS.outbound.flightNumber} · Operated by{' '}
-              {CONFIRMED_FLIGHTS.outbound.operatingCarrier}
+              {CONFIRMED_FLIGHTS.outbound.flightNumber} ·{' '}
+              {CONFIRMED_FLIGHTS.outbound.operatingCarrier} ·{' '}
+              {CONFIRMED_FLIGHTS.outbound.aircraft} ·{' '}
+              {CONFIRMED_FLIGHTS.outbound.duration}
             </span>
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -171,13 +173,14 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
-                Seats &amp; Baggage
+                Current Seats &amp; Baggage
               </p>
               <p className="mt-1 text-sm font-medium text-bordeaux">
-                Unassigned — Select via Virgin Atlantic
+                {CONFIRMED_FLIGHTS.outbound.currentSeats}
               </p>
               <p className="mt-0.5 text-xs font-light text-graphite">
-                1 free carry-on + 1 free 50 lb checked bag each (150 lbs family allowance)
+                A330-300 is 2-4-2: move from middle block 44D/44E to a 2-seat window pair
+                (A-C or H-K) + across-aisle D/G for Wathen IV.
               </p>
             </div>
           </div>
@@ -200,7 +203,8 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
               Return: {CONFIRMED_FLIGHTS.parentsReservation.returnDate}
             </p>
             <p className="text-sm font-light text-graphite">
-              {CONFIRMED_FLIGHTS.parentsReservation.returnFlight} · Depart{' '}
+              {CONFIRMED_FLIGHTS.parentsReservation.returnFlight} (
+              {CONFIRMED_FLIGHTS.parentsReservation.returnDuration}) · Depart{' '}
               <span className="font-normal text-charcoal">
                 {CONFIRMED_FLIGHTS.parentsReservation.departTime}
               </span>{' '}
@@ -322,8 +326,8 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             },
             {
               step: '02',
-              title: 'Select Seats Today via Virgin Atlantic & Check Economy Delight (34" Pitch)',
-              body: 'All three receipts currently show unassigned seats. Open Delta My Trips (or Delta Chat) to grab the 6-character Virgin Atlantic booking reference, log into VirginAtlantic.com → My Booking to select complimentary Economy Classic seats together, and check the live upgrade fee for Economy Delight (34" pitch for 6’3" legroom).',
+              title: 'Move Out of Middle Block 44D/44E to A330-300 Side Pairs (A-C or H-K)',
+              body: 'The Virgin Atlantic A330-300 is a 2-4-2 cabin—44E puts Nikki in a middle seat in the 4-across center block (31" standard pitch). On VirginAtlantic.com → My Booking, switch Mom & Dad to an open 2-seat side pair (A-C or H-K, zero strangers!) on both DL 5982 and the 8h 40m DL 5983 return, and place Wathen IV across the aisle (D or G) on Jan 8. For 34" Economy Delight extra legroom, check rows 49–51 / 53–56.',
             },
             {
               step: '03',
@@ -337,8 +341,8 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             },
             {
               step: '05',
-              title: 'Use Your Free 3-Suitcase Outbound Allowance ($100 Saved)',
-              body: 'Every ticket includes 1 free 50 lb checked bag plus a carry-on. If Wathen IV brings two checked suitcases for his semester while Mom & Dad share one checked bag for 7 days, checking his second bag under Mom/Dad on Jan 8 saves the $100 second-bag fee.',
+              title: 'Free 3-Bag Strategy ($100 Saved) & Skip Redundant $192 Trip Insurance',
+              body: 'Each ticket includes 1 free 50 lb checked bag—check Wathen IV’s second bag under Mom/Dad on Jan 8 to save $100. For Delta’s $192.28 Allianz add-on: Economy Classic already provides full eCredit if canceled, and Delta SkyMiles Platinum/Reserve Amex cards include built-in trip delay/cancellation protection (check your card tier before buying add-on insurance).',
             },
           ].map((item) => (
             <li key={item.step} className="grid gap-2 py-4 sm:grid-cols-[56px_1fr]">
