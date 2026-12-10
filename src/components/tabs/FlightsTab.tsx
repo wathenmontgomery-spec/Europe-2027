@@ -175,12 +175,12 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
               <p className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
                 Current Seats &amp; Baggage
               </p>
-              <p className="mt-1 text-sm font-medium text-bordeaux">
+              <p className="mt-1 text-sm font-medium text-charcoal">
                 {CONFIRMED_FLIGHTS.outbound.currentSeats}
               </p>
               <p className="mt-0.5 text-xs font-light text-graphite">
-                A330-300 is 2-4-2: move from middle block 44D/44E to a 2-seat window pair
-                (A-C or H-K) + across-aisle D/G for Wathen IV.
+                44E &amp; 44F are both middle seats in the 2-4-2 center block—swap to a
+                2-seat window pair (A-C or H-K) + across-aisle D/G for zero middle seats.
               </p>
             </div>
           </div>
@@ -237,7 +237,8 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
               Return: {CONFIRMED_FLIGHTS.wathenIVReservation.returnDate}
             </p>
             <p className="text-sm font-light text-graphite">
-              {CONFIRMED_FLIGHTS.wathenIVReservation.returnFlight} · Depart{' '}
+              {CONFIRMED_FLIGHTS.wathenIVReservation.returnFlight} (
+              {CONFIRMED_FLIGHTS.wathenIVReservation.returnDuration}) · Depart{' '}
               <span className="font-normal text-charcoal">
                 {CONFIRMED_FLIGHTS.wathenIVReservation.departTime}
               </span>{' '}
@@ -326,8 +327,8 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             },
             {
               step: '02',
-              title: 'Move Out of Middle Block 44D/44E to A330-300 Side Pairs (A-C or H-K)',
-              body: 'The Virgin Atlantic A330-300 is a 2-4-2 cabin—44E puts Nikki in a middle seat in the 4-across center block (31" standard pitch). On VirginAtlantic.com → My Booking, switch Mom & Dad to an open 2-seat side pair (A-C or H-K, zero strangers!) on both DL 5982 and the 8h 40m DL 5983 return, and place Wathen IV across the aisle (D or G) on Jan 8. For 34" Economy Delight extra legroom, check rows 49–51 / 53–56.',
+              title: 'Move Out of Center Block 44D-E-F to Zero Middle Seats on the A330-300',
+              body: 'All three outbound seats (44D-E-F) are together, but 44E (Nikki) and 44F (Wathen IV) are both middle seats in the 2-4-2 center section (31" pitch). On VirginAtlantic.com → My Booking, check for an open 2-seat side pair (A-C or H-K) + adjacent aisle (D or G) on Jan 8 so nobody sits middle, grab a private 2-seat pair for Nikki & Wathen III’s Jan 15 return, and pick an aisle/window for Wathen IV’s 8h 30m Jun 7 return (Economy Delight 34" pitch is in rows ~49–51 / 53–56).',
             },
             {
               step: '03',
@@ -341,8 +342,8 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
             },
             {
               step: '05',
-              title: 'Free 3-Bag Strategy ($100 Saved) & Skip Redundant $192 Trip Insurance',
-              body: 'Each ticket includes 1 free 50 lb checked bag—check Wathen IV’s second bag under Mom/Dad on Jan 8 to save $100. For Delta’s $192.28 Allianz add-on: Economy Classic already provides full eCredit if canceled, and Delta SkyMiles Platinum/Reserve Amex cards include built-in trip delay/cancellation protection (check your card tier before buying add-on insurance).',
+              title: 'Free 3-Bag Strategy ($100 Saved) & Skip Redundant Allianz Add-Ons ($299 Total)',
+              body: 'Each ticket includes 1 free 50 lb checked bag—check Wathen IV’s second bag under Mom/Dad on Jan 8 to save $100. Skip Wathen IV’s $106.45 Allianz offer (his mandatory ISEP insurance already covers international medical/evacuation, and Economy Classic gives $0-fee eCredit), and check your Delta Amex tier before paying $192.28 for Mom & Dad.',
             },
           ].map((item) => (
             <li key={item.step} className="grid gap-2 py-4 sm:grid-cols-[56px_1fr]">

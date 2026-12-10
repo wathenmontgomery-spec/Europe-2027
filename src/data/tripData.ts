@@ -46,7 +46,7 @@ export const CONFIRMED_FLIGHTS = {
     departTime: '7:30 PM EST',
     arriveAirport: 'London Heathrow (LHR · Terminal 3)',
     arriveTime: '7:55 AM GMT (+1 day · Sat, Jan 9)',
-    currentSeats: 'Nikki 44E · Wathen III 44D · Wathen IV Unassigned',
+    currentSeats: 'Wathen III 44D · Nikki 44E · Wathen IV 44F (All 3 Together)',
   },
   parentsReservation: {
     maskedPnr: '••••BZ',
@@ -65,7 +65,8 @@ export const CONFIRMED_FLIGHTS = {
   wathenIVReservation: {
     maskedPnr: '••••IH',
     traveler: 'Wathen IV',
-    returnFlight: 'DL 5983 (Virgin Atlantic VS 21)',
+    returnFlight: 'DL 5983 (Virgin Atlantic VS 21 · A330-300)',
+    returnDuration: '8h 30m Nonstop',
     returnDate: 'Mon, Jun 7, 2027 (+1 Week Post-Term)',
     departTime: '5:10 PM BST (LHR · Terminal 3)',
     arriveTime: '8:40 PM EDT (IAD)',
