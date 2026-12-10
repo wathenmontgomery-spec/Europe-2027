@@ -64,9 +64,11 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
 
         <div className="mt-7 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           <div className="py-4 sm:pr-6">
-            <p className="brochure-eyebrow">ISEP Health Insurance &amp; Dec Modules</p>
+            <p className="brochure-eyebrow text-pine">
+              ISEP Health Insurance (CISI · $660 Paid)
+            </p>
             <p className="mt-1 mb-2.5 text-xs font-light text-graphite">
-              {isepDeadline.deadlineDisplay}
+              Enrolled Dec 3, 2026 · Download myCISI app &amp; check Jun 1–7 extension
             </p>
             <CountdownChip
               isoTimestamp={isepDeadline.isoTimestamp}
@@ -139,7 +141,11 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
               </h3>
               <p className="mt-1 text-sm font-light leading-relaxed text-graphite">
                 Queue for a staffed UK Border Force officer with physical printed copies of
-                the ISEP contract, University of Bradford acceptance letter, and your{' '}
+                the ISEP contract, University of Bradford acceptance letter,{' '}
+                <span className="font-normal text-charcoal">
+                  CISI insurance ID card / consulate letter
+                </span>
+                , and your{' '}
                 <span className="font-normal text-charcoal">
                   confirmed round-trip return flight itinerary
                 </span>{' '}
@@ -176,7 +182,12 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
           <span className="font-normal text-charcoal">Monday, June 7, 2027</span>—giving you
           a full bonus week after ISEP housing at The Green finishes on May 31. Because
           Economy Classic carries a $0 Delta change fee, you can adjust to another June
-          return later if you want more time in the UK or Europe:
+          return later if you want more time in the UK or Europe.{' '}
+          <span className="font-normal text-charcoal">
+            Insurance tip: check your CISI end date on myCISI and click &ldquo;Extend my
+            Insurance Plan&rdquo; to cover personal travel June 1–7 if ISEP coverage ends
+            May 31.
+          </span>
         </p>
 
         <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">

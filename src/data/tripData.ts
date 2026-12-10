@@ -29,6 +29,7 @@ export const VERIFIED_LINKS = {
   ukEta: 'https://www.gov.uk/electronic-travel-authorisation',
   lnerRail: 'https://www.lner.co.uk/routes/london-kings-cross-to-leeds-trains/',
   giffgaff: 'https://www.giffgaff.com/sim-only-deals/monthly-rolling',
+  myCisi: 'https://www.mycisi.com',
 } as const;
 
 export const CONFIRMED_FLIGHTS = {
@@ -97,16 +98,16 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
   {
     id: 'isep-insurance',
     priorityNumber: 2,
-    priorityLabel: 'Priority 02 · Critical',
-    title: "Verify Wathen IV's ISEP Health Insurance & December Modules",
-    shortTitle: 'ISEP Insurance & Modules',
-    deadlineDisplay: 'Wed, Dec 9, 2026 · 5:00 PM EST',
+    priorityLabel: 'Priority 02 · Enrolled ✓',
+    title: 'ISEP Health Insurance Enrolled (CISI · $660 Paid Dec 3, 2026)',
+    shortTitle: 'ISEP Insurance Enrolled (CISI)',
+    deadlineDisplay: 'Confirmed Dec 3, 2026',
     isoTimestamp: '2026-12-09T17:00:00-05:00',
     whyItMatters:
-      'ISEP contract requires single-semester health coverage 45 days prior to arrival along with confirming December course modules.',
+      'Semester 2 – 2027 ISEP health insurance paid in full ($660) with Cultural Insurance Services International (CISI). Download myCISI app, verify Dec modules in Bradford portal, and extend CISI for Jun 1–7 personal travel if policy ends May 31.',
     targetTab: 'wathen',
-    actionUrl: VERIFIED_LINKS.theGreen,
-    actionLabel: 'Bradford Portal',
+    actionUrl: VERIFIED_LINKS.myCisi,
+    actionLabel: 'myCISI Portal',
   },
   {
     id: 'hotels',
@@ -801,11 +802,13 @@ export const MAP_LOCATIONS: MapLocation[] = [
 export const WATHEN_CHECKLIST: WathenChecklistItem[] = [
   {
     id: 'isep-health-insurance',
-    title: 'ISEP Health Insurance Enrolled',
+    title: 'ISEP Health Insurance Enrolled (CISI · $660 Paid Dec 3)',
     detail:
-      'Mandatory single-semester ISEP policy required 45 days before arrival—retain confirmation certificate.',
-    timing: 'Due Dec 9',
-    critical: true,
+      'Confirmed via CISI welcome email & ISEP payment receipt ($660.00 paid Dec 3, 2026). Download the myCISI Traveler app, print CISI ID card for carry-on, and extend coverage via myCISI for Jun 1–7 if policy ends May 31.',
+    timing: 'Confirmed Dec 3 ✓',
+    critical: false,
+    linkUrl: VERIFIED_LINKS.myCisi,
+    linkLabel: 'myCISI Portal',
   },
   {
     id: 'dec-modules',
@@ -914,7 +917,7 @@ export const DEFAULT_SELECTIONS: TripSelections = {
   leedsPointsInput: 28000,
   londonTrack: 'track-1',
   favoriteRestaurants: ['blacklock', 'my-peshawar', 'flat-iron-leeds'],
-  completedDeadlines: { flights: true },
-  wathenChecklist: {},
+  completedDeadlines: { flights: true, 'isep-insurance': true },
+  wathenChecklist: { 'isep-health-insurance': true },
   nikkiNote: '',
 };
