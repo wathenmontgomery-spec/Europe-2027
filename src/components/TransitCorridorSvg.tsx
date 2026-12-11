@@ -243,8 +243,8 @@ export const TransitCorridorSvg: React.FC<TransitCorridorSvgProps> = ({
               stroke={activeLeg === 'london-return' ? '#1E3A2F' : '#E6E3DC'}
               strokeWidth={activeLeg === 'london-return' ? 1.5 : 1}
             />
-            <text x="382" y="186" fontSize="9.5" fontWeight="500" fill="#555B65" letterSpacing="0.14em">
-              JAN 12–15 · SELECTED LONDON STAY
+            <text x="382" y="186" fontSize="9.5" fontWeight="500" fill="#1E3A2F" letterSpacing="0.14em">
+              JAN 12–15 · CONFIRMED LONDON STAY
             </text>
             <text x="382" y="206" fontSize="14" fontFamily="Georgia, serif" fill="#1C1F24">
               {hotel.name}
