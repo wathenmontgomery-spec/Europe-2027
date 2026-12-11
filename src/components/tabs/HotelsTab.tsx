@@ -5,12 +5,15 @@ import {
   Minus,
   Navigation,
   Plus,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   CONFIRMED_HOTELS,
   DECISION_DEADLINES,
   LEEDS_HOTEL,
   LONDON_HOTELS,
+  MARRIOTT_BONVOY_MASKED,
+  MARRIOTT_BONVOY_STATUS,
 } from '../../data/tripData';
 import {
   LondonHotelId,
@@ -107,6 +110,19 @@ export const HotelsTab: React.FC<HotelsTabProps> = ({
               </span>{' '}
               (guaranteed to American Express; always settle in GBP at check-out).
             </p>
+            <div className="mt-3 inline-flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-stone-hairline pb-1 text-xs">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-pine stroke-[1.5]" />
+                <span className="font-light text-graphite">Marriott Bonvoy:</span>
+                <span className="font-mono font-medium tracking-wider text-charcoal">
+                  {MARRIOTT_BONVOY_MASKED}
+                </span>
+              </span>
+              <span className="text-stone-muted">·</span>
+              <span className="font-light text-pine">
+                {MARRIOTT_BONVOY_STATUS} (+10% bonus pts &amp; priority late checkout)
+              </span>
+            </div>
           </div>
           <CountdownChip
             isoTimestamp={hotelDeadline.isoTimestamp}

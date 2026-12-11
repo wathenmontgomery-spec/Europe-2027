@@ -8,9 +8,11 @@ import {
   WathenChecklistItem,
 } from '../types';
 
-// Privacy Rule: Never include unmasked SkyMiles digits anywhere in source or bundle.
+// Privacy Rule: Never include unmasked loyalty or confirmation digits anywhere in source or bundle.
 export const NIKKI_SKYMILES_MASKED = '••••••8375';
 export const WATHEN_III_SKYMILES_MASKED = '••••••2807';
+export const MARRIOTT_BONVOY_MASKED = '•••••2126';
+export const MARRIOTT_BONVOY_STATUS = 'Silver Elite (Nicole)';
 
 export const VERIFIED_LINKS = {
   googleFlights: 'https://www.google.com/travel/flights',
@@ -110,7 +112,7 @@ export const CONFIRMED_HOTELS = {
     maskedConf: '••••6616',
     dates: 'Tue, Jan 12 – Fri, Jan 15, 2027 (3 Nights)',
     roomType: 'Deluxe King Room · 1 King · Barlow House (1 Room · 2 Adults)',
-    preferences: 'No room preferences selected yet (add High Floor / Quiet in Bonvoy app)',
+    preferences: 'Requested (Not Guaranteed): High floor',
     ratePlan: 'Stay Longer On Us',
     freeCancelUntil: 'Mon, Jan 11, 2027 · 11:59 PM GMT',
     nightlyBreakdown: [
