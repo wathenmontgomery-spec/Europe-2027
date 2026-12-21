@@ -92,14 +92,14 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
       location: 'The Green · University of Bradford',
       title: 'University of Bradford Move-In Day (De Walden Way, BD7 1BP)',
       detail:
-        '25-minute Uber from Leeds Marriott directly to The Green. Collect Classic Ensuite keys (bedding pack included; £50 refundable deposit only), settle room essentials, attend Welcome & Induction, and share a celebratory farewell dinner in Bradford.',
+        '25-minute Uber from Leeds Marriott directly to The Green. Collect Classic Ensuite keys (bedding pack included; £50 refundable deposit only), settle room essentials, walk the campus route to Richmond Building, and share a celebratory farewell dinner in Bradford.',
     },
     {
       date: 'Tue, Jan 12',
-      badge: 'London Begins',
-      location: `Leeds → ${selectedHotel.shortName}`,
-      title: `LNER Direct South to London · Check-In at ${selectedHotel.shortName}`,
-      detail: `Morning coffee with Wathen IV followed by the 2h 15m LNER Azuma south to King’s Cross. ${selectedHotel.transitPerk}`,
+      badge: 'Induction & London',
+      location: `Bradford (9:15 AM) · Leeds → ${selectedHotel.shortName}`,
+      title: `Wathen IV 9:15 AM Induction (Richmond E59) · Mom & Dad LNER South to ${selectedHotel.shortName}`,
+      detail: `Wathen IV arrives at Richmond Building, Room E59 by 9:15 AM for Welcome & Induction (followed by Wed Jan 13 Re-Freshers Fair & his mandatory 30-min IOT appointment Jan 13–15). Nikki & Wathen III ride the 2h 15m LNER Azuma south from Leeds to King’s Cross. ${selectedHotel.transitPerk}`,
     },
     {
       date: 'Wed, Jan 13',

@@ -7,6 +7,7 @@ export type LondonHotelId = 'st-pancras' | 'county-hall' | 'marble-arch';
 export type PaymentPreference = 'cash' | 'points';
 export type LondonTrackId = 'track-1' | 'track-2' | 'track-3';
 export type CityFilter = 'all' | 'Bradford' | 'Leeds' | 'London' | 'favorites';
+export type IotSlotId = 'wed-jan-13' | 'thu-jan-14' | 'fri-jan-15';
 
 export interface DecisionDeadline {
   id: string;
@@ -107,5 +108,7 @@ export interface TripSelections {
   favoriteRestaurants: string[];
   completedDeadlines: Record<string, boolean>;
   wathenChecklist: Record<string, boolean>;
+  iotPreferredSlot: IotSlotId;
+  wathenTrips: string[];
   nikkiNote: string;
 }

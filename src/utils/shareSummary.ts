@@ -1,4 +1,5 @@
 import {
+  BRADFORD_PREARRIVAL,
   CONFIRMED_FLIGHTS,
   CONFIRMED_HOTELS,
   DECISION_DEADLINES,
@@ -27,6 +28,15 @@ export function buildShareSummary(selections: TripSelections): string {
     (d) => selections.completedDeadlines[d.id]
   ).length;
 
+  const selectedIotSlot =
+    BRADFORD_PREARRIVAL.iotAppointments.slots.find(
+      (s) => s.id === selections.iotPreferredSlot
+    ) ?? BRADFORD_PREARRIVAL.iotAppointments.slots[0];
+  const iotBooked = Boolean(selections.completedDeadlines['iot-appointment']);
+  const selectedTripNames = BRADFORD_PREARRIVAL.studentTrips
+    .filter((t) => selections.wathenTrips.includes(t.id))
+    .map((t) => `${t.destination} (${t.date})`);
+
   const lines: string[] = [
     'EUROPE 2027 — YORKSHIRE & LONDON SELECTIONS',
     'Montgomery Family · January 8–15, 2027',
@@ -46,6 +56,14 @@ export function buildShareSummary(selections: TripSelections): string {
     '',
     `Dining Preferences (Zero Oysters): ${
       favNames.length > 0 ? favNames.join(', ') : 'Open to recommendations'
+    }`,
+    '',
+    'Wathen IV — Bradford Pre-Arrival:',
+    `• Welcome & Induction: Tue, Jan 12 · Arrive by 9:15 AM · Richmond Building, Room E59`,
+    `• Mandatory IOT Appointment (${iotBooked ? 'Booked ✓' : 'Due Jan 4 · 8 AM EST / 1 PM UK'}): Preferred slot ${selectedIotSlot.date} (${selectedIotSlot.format})`,
+    `• Semester 2 Exams Finish: Fri, May 7, 2027 (Return flight Mon, Jun 7)`,
+    `• Bradford Student Trips Interested: ${
+      selectedTripNames.length > 0 ? selectedTripNames.join(', ') : 'None selected yet'
     }`,
     '',
     `Milestones Confirmed: ${completedCount}/${DECISION_DEADLINES.length}`,

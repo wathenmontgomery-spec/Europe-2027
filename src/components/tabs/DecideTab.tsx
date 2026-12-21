@@ -198,7 +198,9 @@ export const DecideTab: React.FC<DecideTabProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={`text-[10px] font-medium uppercase tracking-[0.18em] ${
-                        item.priorityNumber <= 2 && !done
+                        (item.priorityNumber <= 2 ||
+                          item.priorityLabel.includes('Mandatory')) &&
+                        !done
                           ? 'text-bordeaux'
                           : 'text-stone-muted'
                       }`}

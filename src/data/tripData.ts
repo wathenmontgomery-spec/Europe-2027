@@ -32,6 +32,198 @@ export const VERIFIED_LINKS = {
   lnerRail: 'https://www.lner.co.uk/routes/london-kings-cross-to-leeds-trains/',
   giffgaff: 'https://www.giffgaff.com/sim-only-deals/monthly-rolling',
   myCisi: 'https://www.mycisi.com',
+  iotEmail:
+    'mailto:studyabroad@bradford.ac.uk?subject=Mandatory%20IOT%20Appointment%20Booking%20-%20Wathen%20Montgomery',
+  bradfordEvents: 'https://bradford.native.fm/',
+  trainline: 'https://www.thetrainline.com/',
+  northernRail: 'https://www.northernrailway.co.uk/',
+  avantiWestCoast: 'https://www.avantiwestcoast.co.uk/',
+  transdevGo: 'https://www.transdevbus.co.uk/app',
+  mCard: 'https://www.m-card.co.uk/about-mcard/how-to-use/',
+  nationalExpress: 'https://www.nationalexpress.com/en',
+  flixbus: 'https://www.flixbus.co.uk/',
+} as const;
+
+export const BRADFORD_PREARRIVAL = {
+  sessionDate: 'Thu, Dec 10, 2026',
+  contactEmail: 'studyabroad@bradford.ac.uk',
+  teamName: 'International Opportunities Team (IOT)',
+  christmasBreak: {
+    closesLabel: 'Fri, Dec 18, 2026 · 16:00 UK (11:00 AM EST)',
+    reopensLabel: 'Mon, Jan 4, 2027',
+    reopensIso: '2027-01-04T04:00:00-05:00',
+    note: 'The University of Bradford is closed for Christmas from Friday, 18 December at 16:00 (UK time) and reopens Monday, 4 January 2027. Staff will not check or reply to emails during these dates—send your IOT appointment request now so it is at the top of the queue when staff return.',
+  },
+  welcomeInduction: {
+    date: 'Tuesday, 12 January 2027',
+    location: 'Richmond Building, Room E59',
+    arrivalTime: 'Please arrive by 9:15 am',
+    isoTimestamp: '2027-01-12T04:15:00-05:00',
+  },
+  iotAppointments: {
+    duration: 'Mandatory 30-minute appointment',
+    bookingDeadlineUk: 'Mon, Jan 4, 2027 by 1:00 pm UK',
+    bookingDeadlineEst: 'Mon, Jan 4, 2027 · 8:00 AM EST',
+    bookingInstructions:
+      'Email studyabroad@bradford.ac.uk with your preferred date and time—include your UB number and full name. You will receive an Outlook calendar confirmation for your chosen (or approximate) slot—first come, first served.',
+    slots: [
+      {
+        id: 'wed-jan-13' as const,
+        date: 'Wed, Jan 13, 2027',
+        format: 'On-Campus (Physical)',
+        location: 'Student Central, MyBradford',
+        hours: '9:30 am – 3:30 pm',
+        emailSummary: 'Wednesday, 13 January 2027 (On-Campus, 9:30 am – 3:30 pm)',
+      },
+      {
+        id: 'thu-jan-14' as const,
+        date: 'Thu, Jan 14, 2027',
+        format: 'On-Campus (Physical)',
+        location: 'Student Central, MyBradford',
+        hours: '9:30 am – 3:30 pm',
+        emailSummary: 'Thursday, 14 January 2027 (On-Campus, 9:30 am – 3:30 pm)',
+      },
+      {
+        id: 'fri-jan-15' as const,
+        date: 'Fri, Jan 15, 2027',
+        format: 'Virtual',
+        location: 'Microsoft Teams',
+        hours: '9:00 am – 4:00 pm',
+        emailSummary: 'Friday, 15 January 2027 (Virtual via Microsoft Teams, 9:00 am – 4:00 pm)',
+      },
+    ],
+    marchFollowUp:
+      'Week commencing Monday, 1 March 2027 — mandatory follow-up appointments with all exchange students.',
+    marchFollowUpIso: '2027-03-01T04:00:00-05:00',
+  },
+  semesterDates: [
+    {
+      label: 'Teaching',
+      range: 'Mon, Jan 18 – Fri, Apr 23, 2027',
+      isoTimestamp: '2027-01-18T04:00:00-05:00',
+      timerLabel: 'Classes Start',
+      note: 'Core Semester 2 lectures, labs, and seminars.',
+    },
+    {
+      label: 'Easter Break',
+      range: 'Apr 4 – Sun, Apr 18, 2027',
+      isoTimestamp: '2027-04-04T04:00:00-04:00',
+      timerLabel: 'Break Begins',
+      note: 'Two-week spring recess (listed as Fri 4th – Sun 18th Apr on the IOT slide; confirm Fri Apr 2 vs. Sun Apr 4 start in portal).',
+    },
+    {
+      label: 'Semester 2 Exams',
+      range: 'Mon, Apr 26 – Fri, May 7, 2027',
+      isoTimestamp: '2027-05-07T12:00:00-04:00',
+      timerLabel: 'Exams Finish',
+      note: 'Exams finish May 7—leaving three full weeks in The Green (through May 31) and a full month before his confirmed Jun 7 flight home.',
+    },
+  ],
+  refreshersFair: {
+    date: 'Wed, Jan 13, 2027',
+    isoTimestamp: '2027-01-13T05:00:00-05:00',
+    pillars: [
+      {
+        title: 'Sports',
+        detail:
+          'Competitive leagues and casual sports clubs to stay active, challenge yourself, and represent Bradford.',
+      },
+      {
+        title: 'Societies',
+        detail:
+          'Cultural groups, academic networks, and niche hobby clubs—a crew for every interest.',
+      },
+      {
+        title: 'Services',
+        detail:
+          'Dedicated teams offering confidential academic advice, wellbeing support, and financial or career guidance.',
+      },
+      {
+        title: 'Freebies',
+        detail:
+          'Student discounts, exclusive vouchers, free pizza, and student stash from local and national brands.',
+      },
+    ],
+  },
+  studentTrips: [
+    {
+      id: 'trip-birmingham',
+      date: 'Sat, Jan 30, 2027',
+      isoTimestamp: '2027-01-30T04:00:00-05:00',
+      destination: 'Birmingham trip',
+    },
+    {
+      id: 'trip-newcastle',
+      date: 'Sat, Feb 20, 2027',
+      isoTimestamp: '2027-02-20T04:00:00-05:00',
+      destination: 'Newcastle trip',
+    },
+    {
+      id: 'trip-whitby',
+      date: 'Sat, Mar 20, 2027',
+      isoTimestamp: '2027-03-20T05:00:00-04:00',
+      destination: 'Whitby trip',
+    },
+    {
+      id: 'trip-lake-district',
+      date: 'Sat, Apr 10, 2027',
+      isoTimestamp: '2027-04-10T04:00:00-04:00',
+      destination: 'Lake District trip',
+    },
+    {
+      id: 'trip-flamingo-land',
+      date: 'Sat, May 8, 2027',
+      isoTimestamp: '2027-05-08T04:00:00-04:00',
+      destination: 'Flamingo Land',
+    },
+  ],
+  ukTransport: {
+    stationsHeadline:
+      'Bradford has two train stations — Bradford Forster Square and Bradford Interchange.',
+    stationsNote:
+      'For long-distance trains (Manchester, York, London, etc.), always use Bradford Interchange.',
+    railLinks: [
+      {
+        name: 'Trainline',
+        role: 'Search all UK train journeys, connections, and mobile tickets',
+        url: 'https://www.thetrainline.com/',
+      },
+      {
+        name: 'Northern Railway',
+        role: 'Book direct for regional Yorkshire & Northern routes (often cheaper)',
+        url: 'https://www.northernrailway.co.uk/',
+      },
+      {
+        name: 'Avanti West Coast',
+        role: 'Book direct for West Coast Main Line routes (often cheaper)',
+        url: 'https://www.avantiwestcoast.co.uk/',
+      },
+    ],
+    localBusLinks: [
+      {
+        name: 'Transdev Go App',
+        role: 'Find routes and live departures for local Bradford buses',
+        url: 'https://www.transdevbus.co.uk/app',
+      },
+      {
+        name: 'M-Card App',
+        role: 'Buy single or day tickets across Bradford & West Yorkshire',
+        url: 'https://www.m-card.co.uk/about-mcard/how-to-use/',
+      },
+    ],
+    coachLinks: [
+      {
+        name: 'National Express',
+        role: 'Long-distance intercity coaches across the UK',
+        url: 'https://www.nationalexpress.com/en',
+      },
+      {
+        name: 'FlixBus UK',
+        role: 'Budget long-distance UK city-to-city coaches',
+        url: 'https://www.flixbus.co.uk/',
+      },
+    ],
+  },
 } as const;
 
 export const CONFIRMED_FLIGHTS = {
@@ -241,9 +433,23 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
     targetTab: 'explore',
   },
   {
-    id: 'uk-esim-setup',
+    id: 'iot-appointment',
     priorityNumber: 9,
-    priorityLabel: 'Priority 09 · Dual-eSIM',
+    priorityLabel: 'Priority 09 · Mandatory',
+    title: 'Book Wathen IV’s Mandatory 30-Min Bradford IOT Appointment',
+    shortTitle: 'Book Bradford IOT Appointment',
+    deadlineDisplay: 'Mon, Jan 4, 2027 · 8:00 AM EST (1:00 PM UK)',
+    isoTimestamp: '2027-01-04T08:00:00-05:00',
+    whyItMatters:
+      'Email studyabroad@bradford.ac.uk with UB number, full name, and preferred slot (Jan 13–14 on-campus 9:30–3:30 at Student Central MyBradford, or Jan 15 virtual Teams 9:00–4:00). First come, first served; university closed Dec 18–Jan 4.',
+    targetTab: 'wathen',
+    actionUrl: VERIFIED_LINKS.iotEmail,
+    actionLabel: 'Email Bradford IOT',
+  },
+  {
+    id: 'uk-esim-setup',
+    priorityNumber: 10,
+    priorityLabel: 'Priority 10 · Dual-eSIM',
     title: 'Install Wathen IV’s UK eSIM (giffgaff) & Switch Mom/Dad to Unlimited Ultimate',
     shortTitle: 'Install UK eSIM & Verizon Jan Plan',
     deadlineDisplay: 'Tue, Jan 5, 2027 · 8:00 PM EST',
@@ -256,8 +462,8 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
   },
   {
     id: 'wheels-up',
-    priorityNumber: 10,
-    priorityLabel: 'Priority 10 · Departure',
+    priorityNumber: 11,
+    priorityLabel: 'Priority 11 · Departure',
     title: 'Departure: DL 5982 IAD → LHR (7:30 PM EST · Toggle Dual-eSIM at Gate)',
     shortTitle: 'Departure: DL 5982 (7:30 PM EST)',
     deadlineDisplay: 'Fri, Jan 8, 2027 · 7:30 PM EST',
@@ -705,7 +911,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
     category: 'campus',
     lat: 53.7916,
     lng: -1.7661,
-    subtitle: 'Main Academic Building & Welcome and Induction Check-In',
+    subtitle: 'Welcome & Induction · Tue, Jan 12 · Arrive by 9:15 AM · Room E59',
     address: 'Richmond Rd, Bradford BD7 1DP, UK',
   },
   {
@@ -881,10 +1087,20 @@ export const WATHEN_CHECKLIST: WathenChecklistItem[] = [
   },
   {
     id: 'pre-arrival-webinar',
-    title: 'January Pre-Arrival Webinar Attended',
+    title: 'Pre-Arrival Online Session Attended (Dec 10)',
     detail:
-      'Join the Bradford / ISEP briefing and save arrival check-in details.',
-    timing: 'Early Jan 2027',
+      'Completed Bradford International Opportunities Team briefing on Thu, Dec 10, 2026; Welcome & Induction, IOT appointments, Semester 2 dates, trips, and UK transport details added above.',
+    timing: 'Attended Dec 10 ✓',
+  },
+  {
+    id: 'book-iot-appointment',
+    title: 'Book Mandatory 30-Min IOT Appointment (Email UB # & Name)',
+    detail:
+      'Email studyabroad@bradford.ac.uk ASAP with preferred slot (Wed Jan 13 or Thu Jan 14 on-campus 9:30–3:30 at Student Central MyBradford, or Fri Jan 15 virtual Teams 9:00–4:00). First come, first served; university closed Dec 18–Jan 4.',
+    timing: 'Due Mon, Jan 4 · 8 AM EST (1 PM UK)',
+    critical: true,
+    linkUrl: VERIFIED_LINKS.iotEmail,
+    linkLabel: 'Email studyabroad@bradford.ac.uk',
   },
   {
     id: 'printed-contract',
@@ -911,10 +1127,27 @@ export const WATHEN_CHECKLIST: WathenChecklistItem[] = [
   },
   {
     id: 'welcome-induction',
-    title: 'Compulsory Welcome & Induction Calendared',
+    title: 'Welcome & Induction · Richmond Building, Room E59',
     detail:
-      'Official ISEP arrival is Monday, January 11, 2027—attend mandatory orientation and initiate UK bank account setup.',
-    timing: 'Mon, Jan 11',
+      'Arrive by 9:15 AM on Tuesday, January 12 (the morning after Mon Jan 11 check-in at The Green). Re-Freshers Fair follows Wed, Jan 13.',
+    timing: 'Tue, Jan 12 · 9:15 AM',
+    critical: true,
+  },
+  {
+    id: 'uk-transport-apps',
+    title: 'UK Rail & Bus Apps Installed (Trainline, Transdev Go & M-Card)',
+    detail:
+      'Download Trainline (plus Northern Railway / Avanti West Coast for direct fares), Transdev Go, and M-Card ahead of arrival. Remember: use Bradford Interchange for long-distance trains.',
+    timing: 'Before Jan 11',
+    linkUrl: VERIFIED_LINKS.trainline,
+    linkLabel: 'Trainline UK',
+  },
+  {
+    id: 'iot-march-followup',
+    title: 'Mandatory March IOT Follow-Up Calendared',
+    detail:
+      'Save the week commencing Monday, 1 March 2027 for mandatory mid-semester follow-up appointments with the International Opportunities Team.',
+    timing: 'Week of Mar 1, 2027',
   },
 ];
 
@@ -974,6 +1207,11 @@ export const DEFAULT_SELECTIONS: TripSelections = {
     hotels: true,
     'flight-optimize': true,
   },
-  wathenChecklist: { 'isep-health-insurance': true },
+  wathenChecklist: {
+    'isep-health-insurance': true,
+    'pre-arrival-webinar': true,
+  },
+  iotPreferredSlot: 'wed-jan-13',
+  wathenTrips: [],
   nikkiNote: '',
 };

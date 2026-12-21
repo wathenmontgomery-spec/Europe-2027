@@ -4,6 +4,7 @@ import { useLiveNow } from './hooks/useEstCountdown';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import {
   FlightDateOption,
+  IotSlotId,
   LondonHotelId,
   LondonTrackId,
   PaymentPreference,
@@ -20,7 +21,7 @@ import { HotelsTab } from './components/tabs/HotelsTab';
 import { ExploreTab } from './components/tabs/ExploreTab';
 import { DecideTab } from './components/tabs/DecideTab';
 
-const STORAGE_KEY = 'montgomery-europe-2027-v4';
+const STORAGE_KEY = 'montgomery-europe-2027-v5';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('flights');
@@ -106,23 +107,55 @@ export const App: React.FC = () => {
   };
 
   const handleToggleDeadline = (id: string) => {
-    setSelections((prev) => ({
-      ...prev,
-      completedDeadlines: {
-        ...prev.completedDeadlines,
-        [id]: !prev.completedDeadlines[id],
-      },
-    }));
+    setSelections((prev) => {
+      const nextVal = !prev.completedDeadlines[id];
+      const nextChecklist =
+        id === 'iot-appointment'
+          ? { ...prev.wathenChecklist, 'book-iot-appointment': nextVal }
+          : prev.wathenChecklist;
+      return {
+        ...prev,
+        completedDeadlines: {
+          ...prev.completedDeadlines,
+          [id]: nextVal,
+        },
+        wathenChecklist: nextChecklist,
+      };
+    });
   };
 
   const handleToggleWathenItem = (id: string) => {
-    setSelections((prev) => ({
-      ...prev,
-      wathenChecklist: {
-        ...prev.wathenChecklist,
-        [id]: !prev.wathenChecklist[id],
-      },
-    }));
+    setSelections((prev) => {
+      const nextVal = !prev.wathenChecklist[id];
+      const nextDeadlines =
+        id === 'book-iot-appointment'
+          ? { ...prev.completedDeadlines, 'iot-appointment': nextVal }
+          : prev.completedDeadlines;
+      return {
+        ...prev,
+        completedDeadlines: nextDeadlines,
+        wathenChecklist: {
+          ...prev.wathenChecklist,
+          [id]: nextVal,
+        },
+      };
+    });
+  };
+
+  const handleSelectIotSlot = (iotPreferredSlot: IotSlotId) => {
+    setSelections((prev) => ({ ...prev, iotPreferredSlot }));
+  };
+
+  const handleToggleWathenTrip = (tripId: string) => {
+    setSelections((prev) => {
+      const exists = prev.wathenTrips.includes(tripId);
+      return {
+        ...prev,
+        wathenTrips: exists
+          ? prev.wathenTrips.filter((t) => t !== tripId)
+          : [...prev.wathenTrips, tripId],
+      };
+    });
   };
 
   const handleChangeNote = (nikkiNote: string) => {
@@ -165,6 +198,9 @@ export const App: React.FC = () => {
             selections={selections}
             nowMs={nowMs}
             onToggleWathenItem={handleToggleWathenItem}
+            onToggleDeadline={handleToggleDeadline}
+            onSelectIotSlot={handleSelectIotSlot}
+            onToggleWathenTrip={handleToggleWathenTrip}
             onChangeWathenReturn={handleChangeWathenReturn}
           />
         )}

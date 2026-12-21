@@ -2,16 +2,22 @@ import React from 'react';
 import {
   Check,
   ExternalLink,
+  Mail,
   MapPin,
   Navigation,
 } from 'lucide-react';
 import {
+  BRADFORD_PREARRIVAL,
   DECISION_DEADLINES,
   VERIFIED_LINKS,
   WATHEN_CHECKLIST,
   WATHEN_RETURN_OPTIONS,
 } from '../../data/tripData';
-import { TripSelections, WathenReturnOption } from '../../types';
+import {
+  IotSlotId,
+  TripSelections,
+  WathenReturnOption,
+} from '../../types';
 import { getAppleMapsUrl, getGoogleMapsUrl } from '../../utils/mapLinks';
 import { CountdownChip } from '../CountdownChip';
 import { InteractiveMap } from '../InteractiveMap';
@@ -21,6 +27,9 @@ interface WathenIVTabProps {
   selections: TripSelections;
   nowMs: number;
   onToggleWathenItem: (id: string) => void;
+  onToggleDeadline: (id: string) => void;
+  onSelectIotSlot: (slot: IotSlotId) => void;
+  onToggleWathenTrip: (tripId: string) => void;
   onChangeWathenReturn: (ret: WathenReturnOption) => void;
 }
 
@@ -28,12 +37,36 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
   selections,
   nowMs,
   onToggleWathenItem,
+  onToggleDeadline,
+  onSelectIotSlot,
+  onToggleWathenTrip,
   onChangeWathenReturn,
 }) => {
   const isepDeadline = DECISION_DEADLINES.find((d) => d.id === 'isep-insurance')!;
   const etaDeadline = DECISION_DEADLINES.find((d) => d.id === 'uk-etas')!;
+  const iotDeadline = DECISION_DEADLINES.find((d) => d.id === 'iot-appointment')!;
   const unlockDeadline = DECISION_DEADLINES.find((d) => d.id === 'verizon-unlock')!;
   const esimDeadline = DECISION_DEADLINES.find((d) => d.id === 'uk-esim-setup')!;
+
+  const isIotBooked = Boolean(selections.completedDeadlines[iotDeadline.id]);
+  const isInductionReady = Boolean(selections.wathenChecklist['welcome-induction']);
+  const isMarchSaved = Boolean(selections.wathenChecklist['iot-march-followup']);
+  const isTransportReady = Boolean(selections.wathenChecklist['uk-transport-apps']);
+
+  const selectedIotSlot =
+    BRADFORD_PREARRIVAL.iotAppointments.slots.find(
+      (s) => s.id === selections.iotPreferredSlot
+    ) ?? BRADFORD_PREARRIVAL.iotAppointments.slots[0];
+
+  const dynamicIotMailto = `mailto:${
+    BRADFORD_PREARRIVAL.contactEmail
+  }?subject=${encodeURIComponent(
+    'Mandatory IOT Appointment Booking - Wathen Montgomery'
+  )}&body=${encodeURIComponent(
+    `Hello International Opportunities Team,\n\nI would like to book my mandatory 30-minute IOT appointment.\n\nName: Wathen Montgomery\nUB Number: [Insert UB Number]\nPreferred Slot: ${selectedIotSlot.emailSummary}\n\nThank you!`
+  )}`;
+
+  const selectedTripsCount = selections.wathenTrips.length;
 
   const completedCount = WATHEN_CHECKLIST.filter(
     (item) => selections.wathenChecklist[item.id]
@@ -62,13 +95,13 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
           <PassportStamp label="Spring Term 2027" tone="emerald" />
         </div>
 
-        <div className="mt-7 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-          <div className="py-4 sm:pr-6">
+        <div className="mt-7 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="py-4 sm:pr-5">
             <p className="brochure-eyebrow text-pine">
               ISEP Health Insurance (CISI · $660 Paid)
             </p>
             <p className="mt-1 mb-2.5 text-xs font-light text-graphite">
-              Enrolled Dec 3, 2026 · Download myCISI app &amp; check Jun 1–7 extension
+              Enrolled Dec 3 · Download myCISI &amp; check Jun 1–7 extension
             </p>
             <CountdownChip
               isoTimestamp={isepDeadline.isoTimestamp}
@@ -77,7 +110,7 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
               compact
             />
           </div>
-          <div className="py-4 sm:pl-6">
+          <div className="py-4 sm:px-5">
             <p className="brochure-eyebrow">UK Electronic Travel Authorisation</p>
             <p className="mt-1 mb-2.5 text-xs font-light text-graphite">
               {etaDeadline.deadlineDisplay} · £16 GBP per traveler
@@ -89,11 +122,537 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
               compact
             />
           </div>
+          <div className="py-4 sm:pl-5">
+            <p className="brochure-eyebrow text-bordeaux">
+              Mandatory IOT Appointment Booking
+            </p>
+            <p className="mt-1 mb-2.5 text-xs font-light text-graphite">
+              Due {BRADFORD_PREARRIVAL.iotAppointments.bookingDeadlineEst} (1:00 PM UK)
+            </p>
+            <CountdownChip
+              isoTimestamp={iotDeadline.isoTimestamp}
+              nowMs={nowMs}
+              completed={Boolean(selections.completedDeadlines[iotDeadline.id])}
+              compact
+            />
+          </div>
+        </div>
+
+        {/* Editorial Chapter Jump Links */}
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+          {[
+            { href: '#wathen-orientation', label: '01 · Orientation & IOT' },
+            { href: '#wathen-calendar', label: '02 · Dates & Trips' },
+            { href: '#wathen-transport', label: '03 · UK Transport' },
+            { href: '#wathen-border', label: '04 · Border & Return' },
+            { href: '#wathen-housing', label: '05 · Housing & Money' },
+            { href: '#wathen-checklist', label: '06 · Checklist' },
+          ].map((anchor) => (
+            <a
+              key={anchor.href}
+              href={anchor.href}
+              className="inline-flex min-h-[40px] items-center text-xs uppercase tracking-[0.15em] text-graphite transition hover:text-pine"
+            >
+              {anchor.label}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Bradford Pre-Arrival Briefing: Orientation, IOT Appointments & Christmas Closure */}
+      <section id="wathen-orientation" className="brochure-section scroll-mt-24">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="brochure-eyebrow text-pine">
+              Pre-Arrival Briefing ({BRADFORD_PREARRIVAL.sessionDate}) ·{' '}
+              {BRADFORD_PREARRIVAL.teamName}
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+              Welcome, Induction &amp; Mandatory IOT Appointments
+            </h2>
+          </div>
+          <PassportStamp label="Pre-Arrival Synced" tone="emerald" />
+        </div>
+
+        {/* Welcome & Induction Agenda */}
+        <div className="mt-6 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="p-4">
+            <p className="brochure-eyebrow text-pine">Welcome &amp; Induction Date</p>
+            <p className="mt-1.5 font-display text-xl text-charcoal">
+              {BRADFORD_PREARRIVAL.welcomeInduction.date}
+            </p>
+            <p className="mt-1 text-xs font-light text-graphite">
+              Morning following Mon, Jan 11 check-in at The Green
+            </p>
+          </div>
+          <div className="p-4">
+            <p className="brochure-eyebrow text-pine">Building &amp; Room</p>
+            <p className="mt-1.5 font-display text-xl text-charcoal">
+              {BRADFORD_PREARRIVAL.welcomeInduction.location}
+            </p>
+            <p className="mt-1 text-xs font-light text-graphite">
+              2–5 minute walk from The Green residence
+            </p>
+          </div>
+          <div className="bg-pine-tint/55 p-4">
+            <p className="brochure-eyebrow text-pine">Arrival Time &amp; Countdown</p>
+            <p className="mt-1.5 font-display text-xl text-pine">
+              {BRADFORD_PREARRIVAL.welcomeInduction.arrivalTime}
+            </p>
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              <CountdownChip
+                isoTimestamp={BRADFORD_PREARRIVAL.welcomeInduction.isoTimestamp}
+                nowMs={nowMs}
+                completed={isInductionReady}
+                compact
+              />
+              <button
+                type="button"
+                onClick={() => onToggleWathenItem('welcome-induction')}
+                aria-pressed={isInductionReady}
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] transition ${
+                  isInductionReady
+                    ? 'border-pine bg-pine text-white'
+                    : 'border-pine/40 bg-paper text-pine hover:bg-pine hover:text-white'
+                }`}
+              >
+                <Check className="h-3 w-3 stroke-[2]" />
+                <span>{isInductionReady ? 'Calendared ✓' : 'Mark Calendared'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mandatory 30-Minute IOT Appointments */}
+        <div className="mt-7">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <p className="brochure-eyebrow text-bordeaux">
+                Mandatory 30-Minute Check-In · First Come, First Served
+              </p>
+              <h3
+                className={`mt-1 font-display text-2xl font-normal text-charcoal ${
+                  isIotBooked ? 'line-through opacity-55' : ''
+                }`}
+              >
+                Book Appointment with International Opportunities Team
+              </h3>
+              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-bordeaux">
+                Deadline · {BRADFORD_PREARRIVAL.iotAppointments.bookingDeadlineUk} (8:00 AM EST)
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 sm:flex-col sm:items-end">
+              <CountdownChip
+                isoTimestamp={iotDeadline.isoTimestamp}
+                nowMs={nowMs}
+                completed={isIotBooked}
+                compact
+              />
+              <button
+                type="button"
+                onClick={() => onToggleDeadline(iotDeadline.id)}
+                aria-pressed={isIotBooked}
+                className={`inline-flex min-h-[42px] items-center gap-2 rounded-sm border px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] transition ${
+                  isIotBooked
+                    ? 'border-pine bg-pine-tint text-pine'
+                    : 'border-stone-hairline bg-paper text-charcoal hover:border-charcoal'
+                }`}
+              >
+                <Check className="h-3.5 w-3.5 stroke-[1.75]" />
+                <span>{isIotBooked ? 'Appointment Booked ✓' : 'Mark Booked'}</span>
+              </button>
+            </div>
+          </div>
+
+          <p className="mt-2.5 text-sm font-light leading-relaxed text-graphite">
+            {BRADFORD_PREARRIVAL.iotAppointments.bookingInstructions}{' '}
+            <span className="font-normal text-charcoal">
+              Tap a preferred day below to pre-fill your booking email.
+            </span>
+          </p>
+
+          <div
+            role="radiogroup"
+            aria-label="Preferred IOT appointment day"
+            className="mt-4 divide-y divide-stone-hairline border-y border-stone-hairline"
+          >
+            {BRADFORD_PREARRIVAL.iotAppointments.slots.map((slot) => {
+              const active = selections.iotPreferredSlot === slot.id;
+              return (
+                <button
+                  key={slot.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => onSelectIotSlot(slot.id)}
+                  className={`grid w-full gap-1.5 py-3.5 text-left transition sm:grid-cols-[28px_170px_1fr_160px] sm:items-center sm:gap-4 ${
+                    active
+                      ? 'border-l-2 border-l-pine bg-paper px-4'
+                      : 'px-2 hover:bg-paper/60 sm:px-4'
+                  }`}
+                >
+                  <span
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                      active
+                        ? 'border-pine bg-pine text-white'
+                        : 'border-stone-muted bg-paper'
+                    }`}
+                  >
+                    {active && <Check className="h-3 w-3 stroke-[2.2]" />}
+                  </span>
+                  <p className="font-display text-lg font-normal text-charcoal">
+                    {slot.date}
+                  </p>
+                  <p className="text-sm font-light text-graphite">
+                    <span className="font-normal text-charcoal">{slot.format}</span> ·{' '}
+                    {slot.location}
+                  </p>
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-pine sm:text-right">
+                    {slot.hours}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <a
+              href={dynamicIotMailto}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-pine px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white transition hover:bg-pine-dark"
+            >
+              <Mail className="h-3.5 w-3.5 stroke-[1.5]" />
+              <span>Email IOT ({selectedIotSlot.date})</span>
+            </a>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="text-xs font-light text-graphite">
+                <span className="font-medium uppercase tracking-[0.12em] text-charcoal">
+                  Save the Date:{' '}
+                </span>
+                {BRADFORD_PREARRIVAL.iotAppointments.marchFollowUp}
+              </p>
+              <button
+                type="button"
+                onClick={() => onToggleWathenItem('iot-march-followup')}
+                aria-pressed={isMarchSaved}
+                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] transition ${
+                  isMarchSaved
+                    ? 'border-pine bg-pine-tint text-pine'
+                    : 'border-stone-hairline bg-paper text-charcoal hover:border-charcoal'
+                }`}
+              >
+                <Check className="h-3 w-3 stroke-[2]" />
+                <span>{isMarchSaved ? 'Mar 1 Saved ✓' : 'Save Mar 1'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Christmas Office Closure Notice */}
+        <div className="mt-7 flex flex-col justify-between gap-4 border-l-2 border-bordeaux pl-5 sm:flex-row sm:items-start">
+          <div>
+            <p className="brochure-eyebrow text-bordeaux">
+              University Christmas Closure · {BRADFORD_PREARRIVAL.christmasBreak.closesLabel}{' '}
+              → {BRADFORD_PREARRIVAL.christmasBreak.reopensLabel}
+            </p>
+            <p className="mt-1.5 text-sm font-light leading-relaxed text-graphite">
+              {BRADFORD_PREARRIVAL.christmasBreak.note}
+            </p>
+          </div>
+          <div className="shrink-0">
+            <p className="mb-1 text-[10px] font-medium uppercase tracking-[0.16em] text-stone-muted sm:text-right">
+              Office Reopens
+            </p>
+            <CountdownChip
+              isoTimestamp={BRADFORD_PREARRIVAL.christmasBreak.reopensIso}
+              nowMs={nowMs}
+              compact
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Semester 2 Dates, Re-Freshers Fair & Student Trips */}
+      <section id="wathen-calendar" className="brochure-section scroll-mt-24 space-y-9">
+        {/* Semester 2 Calendar */}
+        <div>
+          <p className="brochure-eyebrow text-pine">
+            Academic Calendar · Spring 2027 · Live EST Timers
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+            Semester 2 Dates
+          </h2>
+
+          <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {BRADFORD_PREARRIVAL.semesterDates.map((period, idx) => (
+              <div
+                key={period.label}
+                className={`flex flex-col justify-between p-4 ${
+                  idx === 2 ? 'bg-pine-tint/55' : ''
+                }`}
+              >
+                <div>
+                  <p
+                    className={`brochure-eyebrow ${idx === 2 ? 'text-pine' : ''}`}
+                  >
+                    {period.label}
+                  </p>
+                  <p
+                    className={`mt-1.5 font-display text-xl ${
+                      idx === 2 ? 'text-pine' : 'text-charcoal'
+                    }`}
+                  >
+                    {period.range}
+                  </p>
+                  <p className="mt-1.5 text-xs font-light leading-relaxed text-graphite">
+                    {period.note}
+                  </p>
+                </div>
+                <div className="mt-3 pt-3 border-t border-stone-hairline/70">
+                  <p className="mb-1 text-[10px] uppercase tracking-[0.16em] text-stone-muted">
+                    {period.timerLabel}
+                  </p>
+                  <CountdownChip
+                    isoTimestamp={period.isoTimestamp}
+                    nowMs={nowMs}
+                    compact
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Re-Freshers Fair & Student Trips */}
+        <div>
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <div>
+              <p className="brochure-eyebrow text-pine">
+                Campus Life &amp; Day Trips · Book via Bradford Native
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+                Re-Freshers Fair &amp; Organized Student Trips
+              </h2>
+            </div>
+            <a
+              href={VERIFIED_LINKS.bradfordEvents}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-charcoal px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:bg-charcoal hover:text-white"
+            >
+              <span>bradford.native.fm</span>
+              <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
+            </a>
+          </div>
+
+          {/* Re-Freshers Fair 4 Pillars */}
+          <div className="mt-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-charcoal">
+                {BRADFORD_PREARRIVAL.refreshersFair.date} · Re-Freshers Fair Highlights
+              </p>
+              <CountdownChip
+                isoTimestamp={BRADFORD_PREARRIVAL.refreshersFair.isoTimestamp}
+                nowMs={nowMs}
+                compact
+              />
+            </div>
+            <div className="mt-3 grid divide-y divide-stone-hairline border-y border-stone-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              {BRADFORD_PREARRIVAL.refreshersFair.pillars.map((pillar, idx) => (
+                <div
+                  key={pillar.title}
+                  className={`py-4 sm:px-5 ${idx % 2 === 0 ? 'sm:pl-0' : 'sm:pr-0'} ${
+                    idx >= 2 ? 'sm:border-t sm:border-stone-hairline' : ''
+                  }`}
+                >
+                  <p className="font-sans text-sm font-medium text-charcoal">
+                    {pillar.title}
+                  </p>
+                  <p className="mt-1 text-sm font-light leading-relaxed text-graphite">
+                    {pillar.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Scheduled Excursion Calendar with Selection Checks */}
+          <div className="mt-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-charcoal">
+                Spring 2027 Student Excursions · Tap to Track Interest
+              </p>
+              <span className="text-xs uppercase tracking-[0.16em] text-pine">
+                {selectedTripsCount}/{BRADFORD_PREARRIVAL.studentTrips.length} Selected
+              </span>
+            </div>
+            <ol className="mt-2 divide-y divide-stone-hairline border-y border-stone-hairline">
+              {BRADFORD_PREARRIVAL.studentTrips.map((trip) => {
+                const picked = selections.wathenTrips.includes(trip.id);
+                return (
+                  <li
+                    key={trip.id}
+                    className={`flex items-center justify-between gap-3 py-3 transition ${
+                      picked ? 'bg-pine-tint/35 px-3 -mx-3' : ''
+                    }`}
+                  >
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={picked}
+                        onClick={() => onToggleWathenTrip(trip.id)}
+                        aria-label={`Select ${trip.destination}`}
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border transition ${
+                          picked
+                            ? 'border-pine bg-pine text-white'
+                            : 'border-stone-hairline bg-paper text-transparent hover:border-pine'
+                        }`}
+                      >
+                        <Check className="h-4 w-4 stroke-[2]" />
+                      </button>
+                      <div>
+                        <p className="font-display text-xl font-normal text-charcoal">
+                          {trip.destination}
+                        </p>
+                        <p className="text-xs font-medium uppercase tracking-[0.16em] text-pine">
+                          {trip.date}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="shrink-0">
+                      <CountdownChip
+                        isoTimestamp={trip.isoTimestamp}
+                        nowMs={nowMs}
+                        completed={picked}
+                        compact
+                      />
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* UK Transport Directory from Bradford */}
+      <section id="wathen-transport" className="brochure-section scroll-mt-24">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="brochure-eyebrow text-pine">
+              Rail, Local Buses &amp; Intercity Coaches · Bradford Hub
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-normal text-charcoal sm:text-3xl">
+              Getting Around Bradford &amp; the UK
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onToggleWathenItem('uk-transport-apps')}
+            aria-pressed={isTransportReady}
+            className={`inline-flex min-h-[42px] items-center gap-2 rounded-sm border px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] transition ${
+              isTransportReady
+                ? 'border-pine bg-pine-tint text-pine'
+                : 'border-stone-hairline bg-paper text-charcoal hover:border-charcoal'
+            }`}
+          >
+            <Check className="h-3.5 w-3.5 stroke-[1.75]" />
+            <span>{isTransportReady ? 'Apps Installed ✓' : 'Mark Apps Ready'}</span>
+          </button>
+        </div>
+
+        <p className="mt-4 border-l border-pine pl-5 font-editorial text-lg font-light italic text-charcoal">
+          {BRADFORD_PREARRIVAL.ukTransport.stationsHeadline}{' '}
+          <span className="not-italic font-normal text-pine">
+            {BRADFORD_PREARRIVAL.ukTransport.stationsNote}
+          </span>
+        </p>
+
+        <div className="mt-6 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {/* Trains */}
+          <div className="p-4">
+            <p className="brochure-eyebrow text-pine">Trains (Search &amp; Direct)</p>
+            <p className="mt-1 text-xs font-light text-graphite">
+              Search routes on Trainline; check direct operators as fares can be cheaper.
+            </p>
+            <ul className="mt-3 divide-y divide-stone-hairline">
+              {BRADFORD_PREARRIVAL.ukTransport.railLinks.map((link) => (
+                <li key={link.name} className="py-2.5">
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 text-sm font-medium text-charcoal underline underline-offset-4 transition hover:text-pine"
+                  >
+                    <span>{link.name}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
+                  </a>
+                  <p className="text-xs font-light leading-relaxed text-graphite">
+                    {link.role}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Local Buses */}
+          <div className="p-4">
+            <p className="brochure-eyebrow text-pine">Local Bradford Buses</p>
+            <p className="mt-1 text-xs font-light text-graphite">
+              Short-distance city centre &amp; West Yorkshire bus apps.
+            </p>
+            <ul className="mt-3 divide-y divide-stone-hairline">
+              {BRADFORD_PREARRIVAL.ukTransport.localBusLinks.map((link) => (
+                <li key={link.name} className="py-2.5">
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 text-sm font-medium text-charcoal underline underline-offset-4 transition hover:text-pine"
+                  >
+                    <span>{link.name}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
+                  </a>
+                  <p className="text-xs font-light leading-relaxed text-graphite">
+                    {link.role}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Long-Distance Coaches */}
+          <div className="p-4">
+            <p className="brochure-eyebrow text-pine">Long-Distance Coaches</p>
+            <p className="mt-1 text-xs font-light text-graphite">
+              Budget intercity coaches departing from Bradford city centre.
+            </p>
+            <ul className="mt-3 divide-y divide-stone-hairline">
+              {BRADFORD_PREARRIVAL.ukTransport.coachLinks.map((link) => (
+                <li key={link.name} className="py-2.5">
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 text-sm font-medium text-charcoal underline underline-offset-4 transition hover:text-pine"
+                  >
+                    <span>{link.name}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
+                  </a>
+                  <p className="text-xs font-light leading-relaxed text-graphite">
+                    {link.role}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       {/* Border Entry Protocol — Understated Bordeaux Hairline */}
-      <section className="brochure-section">
+      <section id="wathen-border" className="brochure-section scroll-mt-24">
         <div className="border-l-2 border-bordeaux pl-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="brochure-eyebrow text-bordeaux">
@@ -234,7 +793,7 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
       </section>
 
       {/* The Green Residence */}
-      <section className="brochure-section">
+      <section id="wathen-housing" className="brochure-section scroll-mt-24">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <p className="brochure-eyebrow text-pine">
@@ -604,7 +1163,7 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
       </section>
 
       {/* Move-In Checklist */}
-      <section className="brochure-section">
+      <section id="wathen-checklist" className="brochure-section scroll-mt-24">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <p className="brochure-eyebrow">Saved Locally on Device</p>
