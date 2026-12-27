@@ -113,17 +113,12 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
             />
           </div>
           <div className="py-4 sm:px-5">
-            <p
-              className={`brochure-eyebrow ${
-                isWathenEtaDone ? 'text-pine' : 'text-bordeaux'
-              }`}
-            >
-              UK ETA Status · {isWathenEtaDone ? '3 of 3 Approved ✓' : '2 of 3 Approved ✓'}
+            <p className="brochure-eyebrow text-pine">
+              UK ETA Status · 3 of 3 Approved ✓
             </p>
             <p className="mt-1 mb-2.5 text-xs font-light text-graphite">
-              {isWathenEtaDone
-                ? `All 3 travelers approved (Mom & Dad valid to ${UK_ETA_STATUS.validUntilLabel})`
-                : `Mom & Dad valid to ${UK_ETA_STATUS.validUntilLabel} · Wathen IV due Tue, Jan 5 (£20 GBP)`}
+              Wathen IV valid to {UK_ETA_STATUS.travelers[2].validUntil} · Mom &amp; Dad to{' '}
+              {UK_ETA_STATUS.validUntilLabel}
             </p>
             <CountdownChip
               isoTimestamp={etaDeadline.isoTimestamp}
@@ -683,8 +678,7 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
         <div className="mt-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="brochure-eyebrow text-pine">
-              Family UK ETA Verification · {isWathenEtaDone ? '3 of 3' : '2 of 3'} Approved ·{' '}
-              {UK_ETA_STATUS.feeLabel}
+              Family UK ETA Verification · 3 of 3 Approved ✓ · All Passports Linked
             </p>
             <span className="text-[11px] font-light text-stone-muted">
               Digitally linked to passport · Refs masked for privacy
@@ -692,83 +686,42 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
           </div>
 
           <div className="mt-3 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {UK_ETA_STATUS.travelers.map((t) => {
-              const approved = t.approved || (t.id === 'eta-wathen-iv' && isWathenEtaDone);
-              return (
-                <div
-                  key={t.id}
-                  className={`flex flex-col justify-between p-4 ${
-                    approved ? 'bg-pine-tint/45' : ''
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="font-sans text-sm font-medium text-charcoal">
-                        {t.shortName}
-                      </p>
-                      <span
-                        className={`text-[10px] font-medium uppercase tracking-[0.16em] ${
-                          approved ? 'text-pine' : 'text-bordeaux'
-                        }`}
-                      >
-                        {approved ? 'Approved ✓' : 'Action Needed'}
-                      </span>
-                    </div>
-
-                    {t.approved ? (
-                      <div className="mt-2 space-y-1 text-xs font-light text-graphite">
-                        <p className="font-normal text-charcoal">
-                          Valid until {t.validUntil}
-                        </p>
-                        <p>
-                          Ref:{' '}
-                          <span className="font-mono text-charcoal">{t.maskedRef}</span>
-                        </p>
-                        <p>
-                          Passport:{' '}
-                          <span className="font-mono text-charcoal">
-                            {t.passportEnding}
-                          </span>
-                        </p>
-                        <p className="pt-1 text-[11px] text-stone-muted">
-                          Approved {t.approvedDate} · Multiple entries (up to 6 mo)
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="mt-2 space-y-2 text-xs font-light text-graphite">
-                        <p>{t.note}</p>
-                        <CountdownChip
-                          isoTimestamp={etaDeadline.isoTimestamp}
-                          nowMs={nowMs}
-                          completed={isWathenEtaDone}
-                          compact
-                        />
-                      </div>
-                    )}
+            {UK_ETA_STATUS.travelers.map((t) => (
+              <div
+                key={t.id}
+                className="flex flex-col justify-between bg-pine-tint/45 p-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-sans text-sm font-medium text-charcoal">
+                      {t.shortName}
+                    </p>
+                    <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-pine">
+                      Approved ✓
+                    </span>
                   </div>
 
-                  {t.id === 'eta-wathen-iv' && (
-                    <div className="mt-3 pt-3 border-t border-stone-hairline/70">
-                      <button
-                        type="button"
-                        onClick={() => onToggleDeadline(etaDeadline.id)}
-                        aria-pressed={isWathenEtaDone}
-                        className={`inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-sm border px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] transition ${
-                          isWathenEtaDone
-                            ? 'border-pine bg-pine text-white'
-                            : 'border-bordeaux/50 bg-paper text-bordeaux hover:bg-bordeaux hover:text-white'
-                        }`}
-                      >
-                        <Check className="h-3 w-3 stroke-[2]" />
-                        <span>
-                          {isWathenEtaDone ? 'Wathen IV Approved ✓' : 'Mark Approved'}
-                        </span>
-                      </button>
-                    </div>
-                  )}
+                  <div className="mt-2 space-y-1 text-xs font-light text-graphite">
+                    <p className="font-normal text-charcoal">
+                      Valid until {t.validUntil}
+                    </p>
+                    <p>
+                      Ref:{' '}
+                      <span className="font-mono text-charcoal">{t.maskedRef}</span>
+                    </p>
+                    <p>
+                      Passport:{' '}
+                      <span className="font-mono text-charcoal">
+                        {t.passportEnding}
+                      </span>
+                    </p>
+                    <p className="pt-1 text-[11px] text-stone-muted">
+                      Approved {t.approvedDate} · Multiple entries (up to 6 mo)
+                    </p>
+                  </div>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
 
           <p className="mt-3 text-xs font-light leading-relaxed text-graphite">
@@ -778,40 +731,38 @@ export const WathenIVTab: React.FC<WathenIVTabProps> = ({
 
         <ol className="mt-6 divide-y divide-stone-hairline border-t border-stone-hairline">
           <li className="grid gap-3 py-4 sm:grid-cols-[56px_1fr]">
-            <span
-              className={`font-display text-xl font-light ${
-                isWathenEtaDone ? 'text-pine' : 'text-bordeaux'
-              }`}
-            >
-              01
-            </span>
+            <span className="font-display text-xl font-light text-pine">01</span>
             <div className="space-y-2">
               <h3 className="font-sans text-sm font-medium text-charcoal">
-                Submit Wathen IV&apos;s UK ETA (£20 GBP, valid two years · Mom &amp; Dad Approved ✓)
+                All Three UK ETAs Approved ✓ (Valid Two Years · Digitally Linked)
               </h3>
               <p className="text-sm font-light leading-relaxed text-graphite">
-                Nikki and Wathen III were approved Dec 26, 2026 through Dec 27, 2028. Submit
-                Wathen IV&apos;s application through GOV.UK by Tuesday, Jan 5 (standard review
-                takes up to three working days, though approvals are often automated within
-                minutes). Short-term study up to six months is explicitly permitted under ETA.
+                Wathen IV (Ref {UK_ETA_STATUS.travelers[2].shortRef} · Passport{' '}
+                {UK_ETA_STATUS.travelers[2].passportEnding}, valid through Nov 30, 2028),
+                Nikki (Ref {UK_ETA_STATUS.travelers[0].shortRef} · Passport{' '}
+                {UK_ETA_STATUS.travelers[0].passportEnding}, valid through Dec 27, 2028), and
+                Wathen III (Ref {UK_ETA_STATUS.travelers[1].shortRef} · Passport{' '}
+                {UK_ETA_STATUS.travelers[1].passportEnding}, valid through Dec 27, 2028) are
+                all cleared. Short-term study up to six months is explicitly permitted under
+                ETA; reapply only if a passport is replaced.
               </p>
               <div className="flex flex-wrap gap-2.5">
-                <a
-                  href={VERIFIED_LINKS.ukEta}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-bordeaux/50 px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-bordeaux transition hover:bg-bordeaux hover:text-white"
-                >
-                  <span>Apply on GOV.UK ETA</span>
-                  <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
-                </a>
                 <a
                   href={VERIFIED_LINKS.ukEtaCheck}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-pine/50 px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-pine transition hover:bg-pine hover:text-white"
+                >
+                  <span>Check ETA Expiry (GOV.UK)</span>
+                  <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
+                </a>
+                <a
+                  href={VERIFIED_LINKS.ukEta}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-stone-hairline bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:border-charcoal"
                 >
-                  <span>Check ETA Expiry</span>
+                  <span>GOV.UK ETA Guidance</span>
                   <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
                 </a>
               </div>

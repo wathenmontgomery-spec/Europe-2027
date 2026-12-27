@@ -265,16 +265,11 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
                 Wathen IV SkyMiles missing
               </span>
             </p>
-            <p
-              className={`pt-1 text-xs ${
-                selections.completedDeadlines['uk-etas']
-                  ? 'font-light text-pine'
-                  : 'font-medium text-bordeaux'
-              }`}
-            >
-              {selections.completedDeadlines['uk-etas']
-                ? 'UK ETA Approved ✓ (3 of 3 Travelers Ready)'
-                : 'UK ETA Pending (£20.00 GBP · Apply via GOV.UK before Fri, Jan 8)'}
+            <p className="pt-1 text-xs font-light text-pine">
+              <span className="font-medium">UK ETA Approved ✓</span> (Valid to{' '}
+              {UK_ETA_STATUS.travelers[2].validUntil}) · Ref{' '}
+              <span className="font-mono">{UK_ETA_STATUS.travelers[2].shortRef}</span>{' '}
+              (Passport {UK_ETA_STATUS.travelers[2].passportEnding})
             </p>
           </div>
         </div>
