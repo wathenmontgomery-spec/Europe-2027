@@ -79,6 +79,8 @@ export const VERIFIED_LINKS = {
   ukEta: 'https://www.gov.uk/electronic-travel-authorisation',
   ukEtaCheck: 'https://www.gov.uk/check-eta',
   lnerRail: 'https://www.lner.co.uk/routes/london-kings-cross-to-leeds-trains/',
+  lnerMyBookings: 'https://www.lner.co.uk/my-account/my-bookings/',
+  lnerLuggage: 'https://www.lner.co.uk/our-trains/luggage/',
   giffgaff: 'https://www.giffgaff.com/sim-only-deals/monthly-rolling',
   myCisi: 'https://www.mycisi.com',
   iotEmail:
@@ -372,6 +374,47 @@ export const CONFIRMED_HOTELS = {
   combinedTotalGbp: 1731.22,
 } as const;
 
+// Privacy Rule: Mask LNER booking references (never include full 10-character transaction codes).
+export const CONFIRMED_RAIL = {
+  operator: 'LNER (London North Eastern Railway)',
+  bookedDate: 'Sat, Dec 26, 2026',
+  ticketFormat:
+    'Advance Single eTickets (PDF attached in email · Add to Apple Wallet or Google Pay via LNER My Bookings)',
+  luggageRule:
+    'LNER allows a maximum of 1 large suitcase, 1 carry-on bag, and 1 small handbag per passenger.',
+  outbound: {
+    route: 'London King’s Cross → Leeds',
+    date: 'Sat, Jan 9, 2027',
+    departTime: '11:40 AM GMT',
+    arriveTime: '1:49 PM GMT',
+    duration: '2h 09m Direct',
+    travelers: '3 Adults (Nikki, Wathen III & Wathen IV)',
+    coach: 'Coach K',
+    seats: 'Seats 51, 53 & 54',
+    fareType: 'Advance Single × 3',
+    totalGbp: 105.3,
+    perPersonGbp: 35.1,
+    maskedRef: '••••••R6IR',
+    isoDepart: '2027-01-09T06:40:00-05:00',
+  },
+  returnLeg: {
+    route: 'Leeds → London King’s Cross',
+    date: 'Tue, Jan 12, 2027',
+    departTime: '11:10 AM GMT',
+    arriveTime: '1:24 PM GMT',
+    duration: '2h 14m Direct',
+    travelers: '2 Adults (Nikki & Wathen III)',
+    coach: 'Coach J',
+    seats: 'Seats 19 & 20',
+    fareType: 'Advance Single × 2',
+    totalGbp: 57.2,
+    perPersonGbp: 28.6,
+    maskedRef: '••••••0Y9N',
+    isoDepart: '2027-01-12T06:10:00-05:00',
+  },
+  combinedTotalGbp: 162.5,
+} as const;
+
 export const DECISION_DEADLINES: DecisionDeadline[] = [
   {
     id: 'flights',
@@ -432,16 +475,16 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
   {
     id: 'lner-rail',
     priorityNumber: 5,
-    priorityLabel: 'Priority 05 · Medium',
-    title: 'Reserve LNER Direct Rail Advance Tickets (Sat Jan 9 ~11 AM & Tue Jan 12)',
-    shortTitle: 'Reserve LNER Direct Rail',
-    deadlineDisplay: 'Sun, Dec 13, 2026 · 8:00 PM EST',
-    isoTimestamp: '2026-12-13T20:00:00-05:00',
+    priorityLabel: 'Priority 05 · Booked ✓',
+    title: 'LNER Direct Rail Confirmed (Sat Jan 9 11:40 AM & Tue Jan 12 11:10 AM · £162.50 GBP)',
+    shortTitle: 'LNER Rail Booked (£162.50 GBP)',
+    deadlineDisplay: 'Confirmed Dec 26, 2026',
+    isoTimestamp: '2026-12-26T20:49:00-05:00',
     whyItMatters:
-      'DL 5982 lands at LHR at 7:55 AM—book an 11:03 AM or 11:33 AM King’s Cross → Leeds LNER Azuma for a calm border & cab buffer.',
+      'Both LNER Azuma Advance Single bookings confirmed: Sat Jan 9 11:40 AM → 1:49 PM (3 Adults · Coach K Seats 51, 53, 54 · £105.30 · Ref ••••••R6IR) and Tue Jan 12 11:10 AM → 1:24 PM (2 Adults · Coach J Seats 19, 20 · £57.20 · Ref ••••••0Y9N). Add eTickets to Apple Wallet via LNER My Bookings.',
     targetTab: 'explore',
-    actionUrl: VERIFIED_LINKS.lnerRail,
-    actionLabel: 'LNER Trains',
+    actionUrl: VERIFIED_LINKS.lnerMyBookings,
+    actionLabel: 'LNER My Bookings',
   },
   {
     id: 'uk-etas',
@@ -940,7 +983,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
     category: 'transit',
     lat: 53.7947,
     lng: -1.5477,
-    subtitle: 'Direct 2h 15m LNER Azuma terminus from London King’s Cross',
+    subtitle: 'Confirmed LNER Azuma · Arrives Sat Jan 9 1:49 PM (Coach K) · Departs Tue Jan 12 11:10 AM (Coach J)',
     address: 'New Station St, Leeds LS1 4DY, UK',
   },
   {
@@ -1255,6 +1298,7 @@ export const DEFAULT_SELECTIONS: TripSelections = {
     'isep-insurance': true,
     hotels: true,
     'flight-optimize': true,
+    'lner-rail': true,
   },
   wathenChecklist: {
     'isep-health-insurance': true,

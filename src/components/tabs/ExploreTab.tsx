@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { Check, Heart, MapPin, Navigation } from 'lucide-react';
+import { Check, ExternalLink, Heart, MapPin, Navigation } from 'lucide-react';
 import {
+  CONFIRMED_RAIL,
   DECISION_DEADLINES,
   LONDON_HOTELS,
   LONDON_TRACKS,
   RESTAURANTS,
+  VERIFIED_LINKS,
 } from '../../data/tripData';
 import { CityFilter, LondonTrackId, TripSelections } from '../../types';
 import { getAppleMapsUrl, getGoogleMapsUrl } from '../../utils/mapLinks';
@@ -69,11 +71,11 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
     },
     {
       date: 'Sat, Jan 9',
-      badge: 'Arrive 7:55 AM GMT',
-      location: 'Heathrow T3 → King’s Cross → Leeds Marriott',
-      title: 'Staffed UK Border Arrival · ~11:03 / 11:33 AM LNER Azuma to Leeds',
+      badge: 'LHR 7:55 AM · LNER 11:40 AM',
+      location: 'Heathrow T3 → King’s Cross (11:40 AM) → Leeds (1:49 PM)',
+      title: 'Staffed UK Border Arrival · Confirmed 11:40 AM LNER Azuma (Coach K · Seats 51, 53, 54)',
       detail:
-        'Land LHR Terminal 3 at 7:55 AM → Wathen IV clears staffed UK Border Force desk (skip eGates) by ~9:15 AM → Uber XL (50–60m) to King’s Cross → target 11:03 AM or 11:33 AM LNER Direct to Leeds (arriving ~1:16–1:46 PM). Easy first-night dinner at Gino D’Acampo onsite.',
+        'Land LHR Terminal 3 at 7:55 AM → Wathen IV clears staffed UK Border Force desk (skip eGates) by ~9:15 AM → Uber XL (50–60m) to King’s Cross → board confirmed 11:40 AM LNER Direct to Leeds (Coach K · Seats 51, 53 & 54 · Ref ••••••R6IR · £105.30), arriving 1:49 PM (5-min level walk to Leeds Marriott). Easy first-night dinner at Gino D’Acampo onsite.',
     },
     {
       date: 'Sun, Jan 10',
@@ -96,10 +98,10 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
     },
     {
       date: 'Tue, Jan 12',
-      badge: 'Induction & London',
-      location: `Bradford (9:15 AM) · Leeds → ${selectedHotel.shortName}`,
-      title: `Wathen IV 9:15 AM Induction (Richmond E59) · Mom & Dad LNER South to ${selectedHotel.shortName}`,
-      detail: `Wathen IV arrives at Richmond Building, Room E59 by 9:15 AM for Welcome & Induction (followed by Wed Jan 13 Re-Freshers Fair & his mandatory 30-min IOT appointment Jan 13–15). Nikki & Wathen III ride the 2h 15m LNER Azuma south from Leeds to King’s Cross. ${selectedHotel.transitPerk}`,
+      badge: 'Induction · LNER 11:10 AM',
+      location: `Bradford (9:15 AM) · Leeds (11:10 AM) → King’s Cross (1:24 PM)`,
+      title: `Wathen IV 9:15 AM Induction (Richmond E59) · Confirmed 11:10 AM LNER South (Coach J · Seats 19, 20)`,
+      detail: `Wathen IV arrives at Richmond Building, Room E59 by 9:15 AM for Welcome & Induction (followed by Wed Jan 13 Re-Freshers Fair & his mandatory 30-min IOT appointment Jan 13–15). Nikki & Wathen III depart Leeds on the confirmed 11:10 AM LNER Azuma (Coach J · Seats 19 & 20 · Ref ••••••0Y9N · £57.20), arriving King’s Cross at 1:24 PM. ${selectedHotel.transitPerk}`,
     },
     {
       date: 'Wed, Jan 13',
@@ -150,10 +152,11 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-b border-stone-hairline pb-4">
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             {[
-              { href: '#explore-maps', label: '01 · Maps' },
-              { href: '#explore-tracks', label: '02 · London Tracks' },
-              { href: '#explore-dining', label: '03 · Dining' },
-              { href: '#explore-timeline', label: '04 · Day-by-Day' },
+              { href: '#explore-rail', label: '01 · Confirmed Rail' },
+              { href: '#explore-maps', label: '02 · Maps' },
+              { href: '#explore-tracks', label: '03 · London Tracks' },
+              { href: '#explore-dining', label: '04 · Dining' },
+              { href: '#explore-timeline', label: '05 · Day-by-Day' },
             ].map((anchor) => (
               <a
                 key={anchor.href}
@@ -173,9 +176,184 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
         </div>
 
         <p className="mt-5 border-l border-pine pl-5 font-editorial text-lg font-light italic text-charcoal">
-          Direct LNER high-speed rail between King’s Cross and Leeds paired with local Ubers
-          eliminates rental cars and roundabout driving throughout the week.
+          Both direct LNER high-speed rail legs between King’s Cross and Leeds are now
+          confirmed (£{CONFIRMED_RAIL.combinedTotalGbp.toFixed(2)} GBP combined), eliminating
+          rental cars and roundabout driving throughout the week.
         </p>
+      </section>
+
+      {/* Confirmed LNER Direct Rail Tickets */}
+      <section id="explore-rail" className="brochure-section scroll-mt-24 space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div>
+            <p className="brochure-eyebrow text-pine">
+              Confirmed {CONFIRMED_RAIL.bookedDate} · {CONFIRMED_RAIL.operator}
+            </p>
+            <h2 className="mt-1 font-display text-3xl font-light text-charcoal">
+              Confirmed LNER High-Speed Rail Tickets
+            </h2>
+            <p className="mt-1 text-xs font-light uppercase tracking-[0.14em] text-graphite">
+              Advance Single eTickets · Reserved Seats Both Ways · Refs Masked
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="brochure-eyebrow">Combined Paid (Both Legs)</p>
+            <p className="font-display text-3xl font-normal text-pine">
+              £{CONFIRMED_RAIL.combinedTotalGbp.toFixed(2)} GBP
+            </p>
+          </div>
+        </div>
+
+        <div className="grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          {/* Northbound Leg: Sat Jan 9 */}
+          <div className="flex flex-col justify-between p-5 space-y-4">
+            <div className="space-y-2">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="brochure-eyebrow text-pine">
+                  Northbound · Ref {CONFIRMED_RAIL.outbound.maskedRef}
+                </p>
+                <span className="font-display text-2xl text-charcoal">
+                  £{CONFIRMED_RAIL.outbound.totalGbp.toFixed(2)}
+                </span>
+              </div>
+              <h3 className="font-display text-2xl font-normal text-charcoal">
+                {CONFIRMED_RAIL.outbound.route}
+              </h3>
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-pine">
+                {CONFIRMED_RAIL.outbound.date} · {CONFIRMED_RAIL.outbound.duration}
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 pt-2 border-t border-stone-hairline/70">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
+                    Depart King’s Cross
+                  </p>
+                  <p className="mt-0.5 font-display text-xl text-charcoal">
+                    {CONFIRMED_RAIL.outbound.departTime}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
+                    Arrive Leeds
+                  </p>
+                  <p className="mt-0.5 font-display text-xl text-charcoal">
+                    {CONFIRMED_RAIL.outbound.arriveTime}
+                  </p>
+                </div>
+              </div>
+
+              <p className="pt-1 text-sm font-normal text-charcoal">
+                {CONFIRMED_RAIL.outbound.coach} · {CONFIRMED_RAIL.outbound.seats}
+              </p>
+              <p className="text-xs font-light text-graphite">
+                {CONFIRMED_RAIL.outbound.travelers} · {CONFIRMED_RAIL.outbound.fareType} (£
+                {CONFIRMED_RAIL.outbound.perPersonGbp.toFixed(2)} ea)
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-stone-hairline/70 flex items-center justify-between gap-2">
+              <span className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
+                Departs In
+              </span>
+              <CountdownChip
+                isoTimestamp={CONFIRMED_RAIL.outbound.isoDepart}
+                nowMs={nowMs}
+                compact
+              />
+            </div>
+          </div>
+
+          {/* Southbound Leg: Tue Jan 12 */}
+          <div className="flex flex-col justify-between p-5 space-y-4">
+            <div className="space-y-2">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="brochure-eyebrow text-pine">
+                  Southbound · Ref {CONFIRMED_RAIL.returnLeg.maskedRef}
+                </p>
+                <span className="font-display text-2xl text-charcoal">
+                  £{CONFIRMED_RAIL.returnLeg.totalGbp.toFixed(2)}
+                </span>
+              </div>
+              <h3 className="font-display text-2xl font-normal text-charcoal">
+                {CONFIRMED_RAIL.returnLeg.route}
+              </h3>
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-pine">
+                {CONFIRMED_RAIL.returnLeg.date} · {CONFIRMED_RAIL.returnLeg.duration}
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 pt-2 border-t border-stone-hairline/70">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
+                    Depart Leeds
+                  </p>
+                  <p className="mt-0.5 font-display text-xl text-charcoal">
+                    {CONFIRMED_RAIL.returnLeg.departTime}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
+                    Arrive King’s Cross
+                  </p>
+                  <p className="mt-0.5 font-display text-xl text-charcoal">
+                    {CONFIRMED_RAIL.returnLeg.arriveTime}
+                  </p>
+                </div>
+              </div>
+
+              <p className="pt-1 text-sm font-normal text-charcoal">
+                {CONFIRMED_RAIL.returnLeg.coach} · {CONFIRMED_RAIL.returnLeg.seats}
+              </p>
+              <p className="text-xs font-light text-graphite">
+                {CONFIRMED_RAIL.returnLeg.travelers} · {CONFIRMED_RAIL.returnLeg.fareType} (£
+                {CONFIRMED_RAIL.returnLeg.perPersonGbp.toFixed(2)} ea)
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-stone-hairline/70 flex items-center justify-between gap-2">
+              <span className="text-[10px] uppercase tracking-[0.16em] text-stone-muted">
+                Departs In
+              </span>
+              <CountdownChip
+                isoTimestamp={CONFIRMED_RAIL.returnLeg.isoDepart}
+                nowMs={nowMs}
+                compact
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between gap-4 border-l border-pine pl-5 sm:flex-row sm:items-center">
+          <div className="space-y-1 text-xs font-light leading-relaxed text-graphite">
+            <p>
+              <span className="font-medium text-charcoal">eTickets &amp; Wallet:</span>{' '}
+              {CONFIRMED_RAIL.ticketFormat}
+            </p>
+            <p>
+              <span className="font-medium text-charcoal">Luggage Allowance:</span>{' '}
+              {CONFIRMED_RAIL.luggageRule}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5 shrink-0">
+            <a
+              href={VERIFIED_LINKS.lnerMyBookings}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-sm bg-pine px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white transition hover:bg-pine-dark"
+            >
+              <span>LNER My Bookings</span>
+              <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
+            </a>
+            <a
+              href={VERIFIED_LINKS.lnerLuggage}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-stone-hairline bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:border-charcoal"
+            >
+              <span>Luggage Guide</span>
+              <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* Dual Maps */}
@@ -424,8 +602,8 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
               Day-by-Day Itinerary · January 8–15
             </h2>
             <p className="mt-1 text-xs font-light uppercase tracking-[0.14em] text-graphite">
-              DL 5982 (61D·61F·61G) &amp; DL 5983 Confirmed · {selectedHotel.shortName} · Track 0
-              {selectedTrack.number}
+              DL 5982 &amp; DL 5983 Confirmed · LNER Coach K / Coach J Confirmed ·{' '}
+              {selectedHotel.shortName} · Track 0{selectedTrack.number}
             </p>
           </div>
         </div>

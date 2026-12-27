@@ -27,12 +27,12 @@ export const TransitCorridorSvg: React.FC<TransitCorridorSvgProps> = ({
       note: 'After Wathen IV clears the staffed UK Border Force desk, depart Heathrow directly to King’s Cross concourse with all luggage.',
     },
     'kx-leeds': {
-      title: 'King’s Cross ↔ Leeds Station (LNER Direct)',
-      mode: 'LNER Azuma High-Speed Rail',
-      duration: '2 hours 15 minutes',
-      note: 'Effortless intercity rail without a rental car. Reserve Advance tickets by December 13 (from £28.60 or First Class). Arrives five minutes on foot from Leeds Marriott.',
-      link: VERIFIED_LINKS.lnerRail,
-      linkText: 'LNER Timetables & Fares',
+      title: 'King’s Cross ↔ Leeds Station (LNER Direct · Booked ✓)',
+      mode: 'LNER Azuma High-Speed Rail · £162.50 GBP Combined',
+      duration: '2h 09m Northbound · 2h 14m Southbound',
+      note: 'Confirmed Advance Singles: Sat Jan 9 11:40 AM → 1:49 PM (3 Adults · Coach K Seats 51, 53, 54 · Ref ••••••R6IR) and Tue Jan 12 11:10 AM → 1:24 PM (2 Adults · Coach J Seats 19, 20 · Ref ••••••0Y9N). Five-minute walk to Leeds Marriott and two minutes to St. Pancras London.',
+      link: VERIFIED_LINKS.lnerMyBookings,
+      linkText: 'LNER My Bookings & eTickets',
     },
     'leeds-green': {
       title: 'Leeds Marriott ↔ The Green (University of Bradford)',
@@ -155,7 +155,7 @@ export const TransitCorridorSvg: React.FC<TransitCorridorSvgProps> = ({
               fill={activeLeg === 'kx-leeds' ? '#1E3A2F' : '#1C1F24'}
               letterSpacing="0.08em"
             >
-              LNER DIRECT RAIL · 2H 15M
+              LNER CONFIRMED · 11:40 / 11:10
             </text>
           </g>
 

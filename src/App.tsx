@@ -21,7 +21,7 @@ import { HotelsTab } from './components/tabs/HotelsTab';
 import { ExploreTab } from './components/tabs/ExploreTab';
 import { DecideTab } from './components/tabs/DecideTab';
 
-const STORAGE_KEY = 'montgomery-europe-2027-v6';
+const STORAGE_KEY = 'montgomery-europe-2027-v7';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('flights');
