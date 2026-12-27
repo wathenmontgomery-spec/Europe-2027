@@ -7,6 +7,7 @@ import {
   MARRIOTT_BONVOY_MASKED,
   NIKKI_SKYMILES_MASKED,
   RESTAURANTS,
+  UK_ETA_STATUS,
   WATHEN_III_SKYMILES_MASKED,
   WATHEN_RETURN_OPTIONS,
 } from '../data/tripData';
@@ -33,6 +34,7 @@ export function buildShareSummary(selections: TripSelections): string {
       (s) => s.id === selections.iotPreferredSlot
     ) ?? BRADFORD_PREARRIVAL.iotAppointments.slots[0];
   const iotBooked = Boolean(selections.completedDeadlines['iot-appointment']);
+  const wathenEtaApproved = Boolean(selections.completedDeadlines['uk-etas']);
   const selectedTripNames = BRADFORD_PREARRIVAL.studentTrips
     .filter((t) => selections.wathenTrips.includes(t.id))
     .map((t) => `${t.destination} (${t.date})`);
@@ -46,6 +48,7 @@ export function buildShareSummary(selections: TripSelections): string {
     `• Wathen IV (PNR ${CONFIRMED_FLIGHTS.wathenIVReservation.maskedPnr}): Jan 8 – Jun 7 · DL 5983 (5:10 PM → 8:40 PM) · $${CONFIRMED_FLIGHTS.wathenIVReservation.total.toLocaleString()} (${wathenReturn.label})`,
     `• Combined Airfare Paid: $${CONFIRMED_FLIGHTS.combinedTotal.toLocaleString()} (1 free 50 lb checked bag each · $0 change fee)`,
     `• SkyMiles Attached: Nikki ${NIKKI_SKYMILES_MASKED} · Wathen III ${WATHEN_III_SKYMILES_MASKED} (still enroll Wathen IV)`,
+    `• UK ETAs: Nikki ${UK_ETA_STATUS.travelers[0].shortRef} (Passport ${UK_ETA_STATUS.travelers[0].passportEnding}) & Wathen III ${UK_ETA_STATUS.travelers[1].shortRef} (Passport ${UK_ETA_STATUS.travelers[1].passportEnding}) Approved ✓ (Valid to ${UK_ETA_STATUS.validUntilLabel}) · Wathen IV: ${wathenEtaApproved ? 'Approved ✓' : 'Pending (£20 GBP)'}`,
     '',
     'Confirmed Accommodations (£1,731.22 GBP Combined · Flexible):',
     `• Marriott Bonvoy (Silver Elite): ${MARRIOTT_BONVOY_MASKED}`,

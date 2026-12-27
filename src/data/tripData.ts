@@ -14,6 +14,54 @@ export const WATHEN_III_SKYMILES_MASKED = '••••••2807';
 export const MARRIOTT_BONVOY_MASKED = '•••••2126';
 export const MARRIOTT_BONVOY_STATUS = 'Silver Elite (Nicole)';
 
+// Privacy Rule: Mask full 16-digit UK ETA references & never store WorldPay payment IDs or OTP codes.
+export const UK_ETA_STATUS = {
+  feeGbp: 20,
+  feeLabel: '£20.00 GBP per traveler',
+  validUntilLabel: 'Dec 27, 2028',
+  approvedDateLabel: 'Sat, Dec 26, 2026',
+  travelers: [
+    {
+      id: 'eta-nikki',
+      name: 'Nikki (Tina Nicole Montgomery)',
+      shortName: 'Nikki',
+      approved: true,
+      approvedDate: 'Sat, Dec 26, 2026',
+      validUntil: 'Dec 27, 2028',
+      maskedRef: '••••-••••-••••-7695',
+      shortRef: '••••-7695',
+      passportEnding: '••••8977',
+      note: 'Digitally linked to passport ending 8977. Multiple UK visits up to 6 months; no printout needed. Reapply only if passport changes.',
+    },
+    {
+      id: 'eta-wathen-iii',
+      name: 'Wathen III',
+      shortName: 'Wathen III',
+      approved: true,
+      approvedDate: 'Sat, Dec 26, 2026',
+      validUntil: 'Dec 27, 2028',
+      maskedRef: '••••-••••-••••-7851',
+      shortRef: '••••-7851',
+      passportEnding: '••••0010',
+      note: 'Digitally linked to passport ending 0010 (£20.00 GBP paid). Multiple UK visits up to 6 months; no printout needed.',
+    },
+    {
+      id: 'eta-wathen-iv',
+      name: 'Wathen IV',
+      shortName: 'Wathen IV',
+      approved: false,
+      approvedDate: null,
+      validUntil: null,
+      maskedRef: null,
+      shortRef: null,
+      passportEnding: null,
+      note: 'Still required before Fri, Jan 8 departure (£20.00 GBP · covers short-term study up to 6 months). Must be approved prior to travel; allow up to 3 working days.',
+    },
+  ],
+  digitalLinkNote:
+    'Approved ETAs are digitally linked to each passport (Mom & Dad do not need to print confirmation emails—just travel with passports ending 8977 and 0010). Wathen IV still carries printed ISEP & Bradford letters for the staffed Heathrow Border Force desk.',
+} as const;
+
 export const VERIFIED_LINKS = {
   googleFlights: 'https://www.google.com/travel/flights',
   deltaMyTrips: 'https://www.delta.com/my-trips',
@@ -29,6 +77,7 @@ export const VERIFIED_LINKS = {
     'https://www.marriott.com/en-us/hotels/lonma-london-marriott-hotel-marble-arch/overview/',
   theGreen: 'https://www.bradford.ac.uk/accommodation/the-green',
   ukEta: 'https://www.gov.uk/electronic-travel-authorisation',
+  ukEtaCheck: 'https://www.gov.uk/check-eta',
   lnerRail: 'https://www.lner.co.uk/routes/london-kings-cross-to-leeds-trains/',
   giffgaff: 'https://www.giffgaff.com/sim-only-deals/monthly-rolling',
   myCisi: 'https://www.mycisi.com',
@@ -397,13 +446,13 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
   {
     id: 'uk-etas',
     priorityNumber: 6,
-    priorityLabel: 'Priority 06 · Mandatory',
-    title: 'Submit All Three UK Electronic Travel Authorisations (£16 GBP each)',
-    shortTitle: 'Submit UK ETAs (£16 ea)',
-    deadlineDisplay: 'Fri, Dec 18, 2026 · 5:00 PM EST',
-    isoTimestamp: '2026-12-18T17:00:00-05:00',
+    priorityLabel: 'Priority 06 · 2/3 Approved · Mandatory',
+    title: 'UK ETAs: Nikki & Wathen III Approved ✓ · Submit Wathen IV (£20 GBP)',
+    shortTitle: 'Wathen IV UK ETA (2/3 Approved)',
+    deadlineDisplay: 'Tue, Jan 5, 2027 · 5:00 PM EST (3 Working Days Pre-Flight)',
+    isoTimestamp: '2027-01-05T17:00:00-05:00',
     whyItMatters:
-      'Standard review takes approximately three working days; submitting before Christmas avoids seasonal UKVI delays.',
+      'Nikki (••••-7695 · Passport ••••8977) and Wathen III (••••-7851 · Passport ••••0010) were approved Dec 26, 2026 through Dec 27, 2028 (£20 GBP each). Wathen IV still needs his £20 GBP ETA before Fri, Jan 8 (covers short-term study up to 6 months; standard review up to 3 working days).',
     targetTab: 'wathen',
     actionUrl: VERIFIED_LINKS.ukEta,
     actionLabel: 'GOV.UK ETA',
@@ -1077,10 +1126,10 @@ export const WATHEN_CHECKLIST: WathenChecklistItem[] = [
   },
   {
     id: 'uk-eta',
-    title: 'UK ETA Approved (£16 GBP)',
+    title: 'Wathen IV UK ETA Approved (£20 GBP · Mom & Dad Approved ✓)',
     detail:
-      'Valid two years; apply via GOV.UK ahead of seasonal UKVI processing queues.',
-    timing: 'Due Dec 18',
+      'Nikki (Passport ••••8977) and Wathen III (Passport ••••0010) approved Dec 26, 2026 through Dec 27, 2028. Wathen IV must submit his own £20 GBP ETA via GOV.UK before Fri, Jan 8 (covers short-term study up to 6 months; allow up to 3 working days).',
+    timing: 'Apply by Tue, Jan 5',
     critical: true,
     linkUrl: VERIFIED_LINKS.ukEta,
     linkLabel: 'GOV.UK ETA',

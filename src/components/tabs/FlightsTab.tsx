@@ -4,6 +4,7 @@ import {
   CONFIRMED_FLIGHTS,
   DECISION_DEADLINES,
   NIKKI_SKYMILES_MASKED,
+  UK_ETA_STATUS,
   VERIFIED_LINKS,
   WATHEN_III_SKYMILES_MASKED,
   WATHEN_RETURN_OPTIONS,
@@ -223,6 +224,14 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
               <span className="font-mono text-charcoal">{WATHEN_III_SKYMILES_MASKED}</span>{' '}
               ✓
             </p>
+            <p className="pt-1 text-xs font-light text-pine">
+              <span className="font-medium">UK ETA Approved ✓</span> (Valid to{' '}
+              {UK_ETA_STATUS.validUntilLabel}) · Nikki{' '}
+              <span className="font-mono">{UK_ETA_STATUS.travelers[0].shortRef}</span>{' '}
+              (Passport {UK_ETA_STATUS.travelers[0].passportEnding}) · Wathen III{' '}
+              <span className="font-mono">{UK_ETA_STATUS.travelers[1].shortRef}</span>{' '}
+              (Passport {UK_ETA_STATUS.travelers[1].passportEnding})
+            </p>
           </div>
 
           {/* Reservation 2: Wathen IV */}
@@ -255,6 +264,17 @@ export const FlightsTab: React.FC<FlightsTabProps> = ({
               <span className="font-medium text-bordeaux">
                 Wathen IV SkyMiles missing
               </span>
+            </p>
+            <p
+              className={`pt-1 text-xs ${
+                selections.completedDeadlines['uk-etas']
+                  ? 'font-light text-pine'
+                  : 'font-medium text-bordeaux'
+              }`}
+            >
+              {selections.completedDeadlines['uk-etas']
+                ? 'UK ETA Approved ✓ (3 of 3 Travelers Ready)'
+                : 'UK ETA Pending (£20.00 GBP · Apply via GOV.UK before Fri, Jan 8)'}
             </p>
           </div>
         </div>

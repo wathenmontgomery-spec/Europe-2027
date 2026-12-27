@@ -21,7 +21,7 @@ import { HotelsTab } from './components/tabs/HotelsTab';
 import { ExploreTab } from './components/tabs/ExploreTab';
 import { DecideTab } from './components/tabs/DecideTab';
 
-const STORAGE_KEY = 'montgomery-europe-2027-v5';
+const STORAGE_KEY = 'montgomery-europe-2027-v6';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('flights');
@@ -109,10 +109,12 @@ export const App: React.FC = () => {
   const handleToggleDeadline = (id: string) => {
     setSelections((prev) => {
       const nextVal = !prev.completedDeadlines[id];
-      const nextChecklist =
-        id === 'iot-appointment'
-          ? { ...prev.wathenChecklist, 'book-iot-appointment': nextVal }
-          : prev.wathenChecklist;
+      const nextChecklist = { ...prev.wathenChecklist };
+      if (id === 'iot-appointment') {
+        nextChecklist['book-iot-appointment'] = nextVal;
+      } else if (id === 'uk-etas') {
+        nextChecklist['uk-eta'] = nextVal;
+      }
       return {
         ...prev,
         completedDeadlines: {
@@ -127,10 +129,12 @@ export const App: React.FC = () => {
   const handleToggleWathenItem = (id: string) => {
     setSelections((prev) => {
       const nextVal = !prev.wathenChecklist[id];
-      const nextDeadlines =
-        id === 'book-iot-appointment'
-          ? { ...prev.completedDeadlines, 'iot-appointment': nextVal }
-          : prev.completedDeadlines;
+      const nextDeadlines = { ...prev.completedDeadlines };
+      if (id === 'book-iot-appointment') {
+        nextDeadlines['iot-appointment'] = nextVal;
+      } else if (id === 'uk-eta') {
+        nextDeadlines['uk-etas'] = nextVal;
+      }
       return {
         ...prev,
         completedDeadlines: nextDeadlines,
