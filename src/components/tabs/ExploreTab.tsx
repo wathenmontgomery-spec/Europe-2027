@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Check, ExternalLink, Heart, MapPin, Navigation } from 'lucide-react';
 import {
   CONFIRMED_RAIL,
+  CONFIRMED_SKY_GARDEN,
   DECISION_DEADLINES,
   LONDON_HOTELS,
   LONDON_TRACKS,
@@ -98,10 +99,10 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
     },
     {
       date: 'Tue, Jan 12',
-      badge: 'Induction · LNER 11:10 AM',
+      badge: 'Induction · LNER 11:10 AM · Alert',
       location: `Bradford (9:15 AM) · Leeds (11:10 AM) → King’s Cross (1:24 PM)`,
       title: `Wathen IV 9:15 AM Induction (Richmond E59) · Confirmed 11:10 AM LNER South (Coach J · Seats 19, 20)`,
-      detail: `Wathen IV arrives at Richmond Building, Room E59 by 9:15 AM for Welcome & Induction (followed by Wed Jan 13 Re-Freshers Fair & his mandatory 30-min IOT appointment Jan 13–15). Nikki & Wathen III depart Leeds on the confirmed 11:10 AM LNER Azuma (Coach J · Seats 19 & 20 · Ref ••••••0Y9N · £57.20), arriving King’s Cross at 1:24 PM. ${selectedHotel.transitPerk}`,
+      detail: `Wathen IV arrives at Richmond Building, Room E59 by 9:15 AM for Welcome & Induction (followed by Wed Jan 13 Re-Freshers Fair & his mandatory 30-min IOT appointment Jan 13–15). Nikki & Wathen III depart Leeds on the confirmed 11:10 AM LNER Azuma (Coach J · Seats 19 & 20 · Ref ••••••0Y9N · £57.20), arriving King’s Cross at 1:24 PM. ${selectedHotel.transitPerk} ⚠ Sky Garden Timing Alert: Your current Sky Garden entry (Order ••••-••••7002 · £0.00) is booked for 1:00 PM GMT today—24 minutes before your train arrives—and Sky Garden does not allow large suitcases; rebook free tickets for 2:30 PM+ today or Wed/Thu.`,
     },
     {
       date: 'Wed, Jan 13',
@@ -364,8 +365,100 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
         </div>
       </section>
 
-      {/* Nikki's 3 London Getaway Tracks */}
+      {/* Nikki's 3 London Getaway Tracks & Confirmed London Bookings */}
       <section id="explore-tracks" className="brochure-section scroll-mt-24">
+        {/* Confirmed London Timed Entry: Sky Garden */}
+        <div className="mb-10 pb-8 border-b border-stone-hairline">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="brochure-eyebrow text-pine">
+                Confirmed London Booking ({CONFIRMED_SKY_GARDEN.bookedDate}) · Order{' '}
+                {CONFIRMED_SKY_GARDEN.maskedOrder}
+              </p>
+              <h2 className="mt-1 font-display text-3xl font-light text-charcoal">
+                {CONFIRMED_SKY_GARDEN.venue}
+              </h2>
+              <p className="mt-1 flex items-center gap-1.5 text-xs font-light text-graphite">
+                <MapPin className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
+                <span>{CONFIRMED_SKY_GARDEN.address}</span>
+              </p>
+            </div>
+            <PassportStamp
+              label="Timing Alert"
+              sublabel="Overlaps 1:24 PM Train"
+              tone="crimson"
+            />
+          </div>
+
+          <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="p-4">
+              <p className="brochure-eyebrow text-bordeaux">Booked Entry Slot</p>
+              <p className="mt-1.5 font-display text-xl text-charcoal">
+                {CONFIRMED_SKY_GARDEN.visitDate}
+              </p>
+              <p className="text-sm font-medium text-bordeaux">
+                {CONFIRMED_SKY_GARDEN.visitTime}
+              </p>
+            </div>
+            <div className="p-4">
+              <p className="brochure-eyebrow">Tickets &amp; Guests</p>
+              <p className="mt-1.5 font-display text-xl text-charcoal">
+                {CONFIRMED_SKY_GARDEN.priceLabel}
+              </p>
+              <p className="mt-0.5 text-xs font-light text-graphite">
+                {CONFIRMED_SKY_GARDEN.travelers}
+              </p>
+            </div>
+            <div className="p-4 flex flex-col justify-between">
+              <div>
+                <p className="brochure-eyebrow">Slot Countdown</p>
+                <p className="mt-1 mb-2 text-xs font-light text-graphite">
+                  Present E-tickets to Welcome Host on arrival
+                </p>
+              </div>
+              <CountdownChip
+                isoTimestamp={CONFIRMED_SKY_GARDEN.isoTimestamp}
+                nowMs={nowMs}
+                compact
+              />
+            </div>
+          </div>
+
+          {/* Bordeaux Timing Conflict Alert */}
+          <div className="mt-5 border-l-2 border-bordeaux bg-bordeaux-tint/45 py-3.5 pl-5 pr-4">
+            <p className="brochure-eyebrow text-bordeaux">
+              ⚠ {CONFIRMED_SKY_GARDEN.conflictHeadline}
+            </p>
+            <p className="mt-1.5 text-sm font-light leading-relaxed text-charcoal">
+              {CONFIRMED_SKY_GARDEN.conflictDetail}
+            </p>
+            <div className="mt-3.5 flex flex-wrap gap-2.5">
+              <a
+                href={VERIFIED_LINKS.skyGarden}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm bg-bordeaux px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white transition hover:opacity-90"
+              >
+                <span>Rebook Free Slot (Sky Garden)</span>
+                <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
+              </a>
+              <a
+                href={getAppleMapsUrl(
+                  'Sky Garden London',
+                  CONFIRMED_SKY_GARDEN.lat,
+                  CONFIRMED_SKY_GARDEN.lng
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-charcoal bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:bg-charcoal hover:text-white"
+              >
+                <Navigation className="h-3.5 w-3.5 stroke-[1.5]" />
+                <span>Apple Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <p className="brochure-eyebrow text-pine">

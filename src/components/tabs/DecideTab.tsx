@@ -199,7 +199,8 @@ export const DecideTab: React.FC<DecideTabProps> = ({
                     <span
                       className={`text-[10px] font-medium uppercase tracking-[0.18em] ${
                         (item.priorityNumber <= 2 ||
-                          item.priorityLabel.includes('Mandatory')) &&
+                          item.priorityLabel.includes('Mandatory') ||
+                          item.priorityLabel.includes('Alert')) &&
                         !done
                           ? 'text-bordeaux'
                           : 'text-stone-muted'
