@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Check, ExternalLink, Heart, MapPin, Navigation } from 'lucide-react';
+import { Check, ExternalLink, Heart, MapPin, Navigation, Phone } from 'lucide-react';
 import {
+  CONFIRMED_DINING,
   CONFIRMED_RAIL,
   CONFIRMED_SKY_GARDEN,
   DECISION_DEADLINES,
@@ -117,16 +118,10 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
     },
     {
       date: 'Thu, Jan 14',
-      badge: `Track ${selectedTrack.number} · Day Two`,
-      location: 'Central London',
-      title: 'London Finale & Farewell Dinner',
-      detail: `${selectedTrack.thuPlan}${
-        londonFavs.length > 1
-          ? ` Farewell dinner selection: ${londonFavs[1].name}.`
-          : londonFavs.length === 1
-          ? ` Farewell dinner selection: ${londonFavs[0].name}.`
-          : ' Consider Blacklock Covent Garden or Brother Marcus (reserve by Dec 22).'
-      }`,
+      badge: `Blacklock 5:30 PM · Track ${selectedTrack.number}`,
+      location: 'Central London · Blacklock Covent Garden (5:30 PM)',
+      title: 'London Finale · Confirmed 5:30 PM Farewell Dinner at Blacklock Covent Garden',
+      detail: `${selectedTrack.thuPlan} Confirmed OpenTable dinner at ${CONFIRMED_DINING.blacklock.venue} (${CONFIRMED_DINING.blacklock.address}) at ${CONFIRMED_DINING.blacklock.reservationTime} — ${CONFIRMED_DINING.blacklock.party} (Conf ${CONFIRMED_DINING.blacklock.maskedConf} · ${CONFIRMED_DINING.blacklock.tableDuration}).`,
     },
     {
       date: 'Fri, Jan 15',
@@ -462,6 +457,111 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
           </div>
         </div>
 
+        {/* Confirmed London Farewell Dinner: Blacklock Covent Garden */}
+        <div id="explore-blacklock" className="mb-10 pb-8 border-b border-stone-hairline scroll-mt-24">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="brochure-eyebrow text-pine">
+                Confirmed OpenTable Dinner ({CONFIRMED_DINING.blacklock.bookedDate}) · Conf{' '}
+                {CONFIRMED_DINING.blacklock.maskedConf}
+              </p>
+              <h2 className="mt-1 font-display text-3xl font-light text-charcoal">
+                {CONFIRMED_DINING.blacklock.venue}
+              </h2>
+              <p className="mt-1 flex items-center gap-1.5 text-xs font-light text-graphite">
+                <MapPin className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
+                <span>{CONFIRMED_DINING.blacklock.address}</span>
+              </p>
+            </div>
+            <PassportStamp
+              label="Confirmed ✓"
+              sublabel="Thu Jan 14 · 5:30 PM"
+              tone="emerald"
+            />
+          </div>
+
+          <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="bg-pine-tint/45 p-4">
+              <p className="brochure-eyebrow text-pine">Confirmed Seating</p>
+              <p className="mt-1.5 font-display text-xl text-charcoal">
+                {CONFIRMED_DINING.blacklock.reservationDate}
+              </p>
+              <p className="text-sm font-medium text-pine">
+                {CONFIRMED_DINING.blacklock.reservationTime}
+              </p>
+            </div>
+            <div className="p-4">
+              <p className="brochure-eyebrow">Party &amp; Duration</p>
+              <p className="mt-1.5 font-display text-xl text-charcoal">
+                Table for 2
+              </p>
+              <p className="mt-0.5 text-xs font-light text-graphite">
+                {CONFIRMED_DINING.blacklock.party} · {CONFIRMED_DINING.blacklock.tableDuration}
+              </p>
+            </div>
+            <div className="p-4 flex flex-col justify-between">
+              <div>
+                <p className="brochure-eyebrow">Dinner Countdown</p>
+                <p className="mt-1 mb-2 text-xs font-light text-graphite">
+                  OpenTable Conf{' '}
+                  <span className="font-mono text-charcoal">
+                    {CONFIRMED_DINING.blacklock.maskedConf}
+                  </span>
+                </p>
+              </div>
+              <CountdownChip
+                isoTimestamp={CONFIRMED_DINING.blacklock.isoTimestamp}
+                nowMs={nowMs}
+                compact
+              />
+            </div>
+          </div>
+
+          {/* Dining Notes & Quick Actions */}
+          <div className="mt-5 flex flex-col justify-between gap-4 border-l border-pine pl-5 sm:flex-row sm:items-center">
+            <p className="text-sm font-light leading-relaxed text-graphite">
+              <span className="font-medium text-charcoal">Dining Notes:</span>{' '}
+              {CONFIRMED_DINING.blacklock.gracePeriodNote}
+            </p>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <a
+                href={CONFIRMED_DINING.blacklock.phoneHref}
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm bg-pine px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white transition hover:bg-pine-dark"
+              >
+                <Phone className="h-3.5 w-3.5 stroke-[1.5]" />
+                <span>Call {CONFIRMED_DINING.blacklock.phone}</span>
+              </a>
+              <a
+                href={getAppleMapsUrl(
+                  CONFIRMED_DINING.blacklock.venue,
+                  CONFIRMED_DINING.blacklock.lat,
+                  CONFIRMED_DINING.blacklock.lng
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-charcoal bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:bg-charcoal hover:text-white"
+              >
+                <Navigation className="h-3.5 w-3.5 stroke-[1.5]" />
+                <span>Apple Maps</span>
+              </a>
+              <a
+                href={getGoogleMapsUrl(
+                  CONFIRMED_DINING.blacklock.venue,
+                  CONFIRMED_DINING.blacklock.address,
+                  CONFIRMED_DINING.blacklock.lat,
+                  CONFIRMED_DINING.blacklock.lng
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-stone-hairline bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:border-charcoal"
+              >
+                <MapPin className="h-3.5 w-3.5 stroke-[1.5]" />
+                <span>Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <p className="brochure-eyebrow text-pine">
@@ -617,6 +717,11 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
                       <div className="min-w-0">
                         <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-stone-muted">
                           {rest.city} · {rest.rating} ★
+                          {rest.id === 'blacklock' && (
+                            <span className="ml-2 text-pine">
+                              · Confirmed Thu Jan 14 · 5:30 PM ✓
+                            </span>
+                          )}
                         </p>
                         <h3 className="mt-1 font-display text-2xl font-normal text-charcoal">
                           {rest.name}

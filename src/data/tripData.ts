@@ -435,6 +435,28 @@ export const CONFIRMED_SKY_GARDEN = {
   openingHours: 'Mon 10am–6pm · Tue–Wed 10am–11pm · Thu 10am–12am · Fri 10am–2am',
 } as const;
 
+// Privacy Rule: Mask OpenTable confirmation number (never expose full 6-digit code).
+export const CONFIRMED_DINING = {
+  blacklock: {
+    venue: 'Blacklock Covent Garden',
+    cuisine: 'London Chophouse · OpenTable Confirmed',
+    address: '16 Bedford St, Covent Garden, London WC2E 9HE, UK',
+    phone: '020 3034 1394',
+    phoneHref: 'tel:+442030341394',
+    lat: 51.5112,
+    lng: -0.1235,
+    bookedDate: 'Tue, Dec 29, 2026',
+    reservationDate: 'Thu, Jan 14, 2027',
+    reservationTime: '5:30 PM GMT (17:30)',
+    isoTimestamp: '2027-01-14T12:30:00-05:00',
+    party: 'Table for 2 (Booked under Nicole Montgomery)',
+    maskedConf: '••9984',
+    tableDuration: '1h 45m seating (5:30 PM – 7:15 PM · ideal pre-theatre window)',
+    gracePeriodNote:
+      '15-minute grace period — call 020 3034 1394 if running more than 15 minutes late. Tables for up to 3 are reserved for 1h 45m.',
+  },
+} as const;
+
 export const DECISION_DEADLINES: DecisionDeadline[] = [
   {
     id: 'flights',
@@ -535,13 +557,13 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
   {
     id: 'london-bookings',
     priorityNumber: 8,
-    priorityLabel: 'Priority 08 · Sky Garden ✓ · Dining & Theatre',
-    title: 'Sky Garden Confirmed (Wed Jan 13 11 AM ✓) · Book Theatre & Dinner Tables',
-    shortTitle: 'Book West End Theatre & Dining',
-    deadlineDisplay: 'Before Tue, Jan 12 (Sky Garden Booked ✓)',
+    priorityLabel: 'Priority 08 · Sky Garden & Blacklock ✓',
+    title: 'Sky Garden (Wed Jan 13 ✓) & Blacklock (Thu Jan 14 ✓) · Optional West End Theatre',
+    shortTitle: 'Sky Garden & Blacklock ✓ · Theatre',
+    deadlineDisplay: 'Before Tue, Jan 12 (2 Bookings Confirmed ✓)',
     isoTimestamp: '2027-01-12T12:00:00-05:00',
     whyItMatters:
-      'Sky Garden is confirmed conflict-free for Wed, Jan 13 at 11:00 AM GMT (Order ••••-••••4466 · £0.00). Remaining reservations: West End theatre seats and dinner tables (Blacklock Covent Garden, Brother Marcus, My Peshawar).',
+      'Confirmed: Sky Garden (Wed, Jan 13 · 11:00 AM · Order ••••-••••4466) and Blacklock Covent Garden (Thu, Jan 14 · 5:30 PM · Table for 2 · Conf ••9984 · 1h 45m seating ending 7:15 PM). Optional remaining bookings: West End show seats (7:30 PM curtain fits right after Blacklock) or Bradford / Leeds tables.',
     targetTab: 'explore',
   },
   {
@@ -789,7 +811,7 @@ export const LONDON_TRACKS: LondonTrack[] = [
     wedPlan:
       'Confirmed 11:00 AM Sky Garden timed entry (Order ••••-••••4466), riverside walk past St. Paul’s Cathedral across Millennium Bridge along the South Bank toward Westminster.',
     thuPlan:
-      'Morning visit to Westminster Abbey and Big Ben, relaxed afternoon near Tower Bridge or Borough Market, twilight drink at The Shard.',
+      'Morning visit to Westminster Abbey and Big Ben, relaxed afternoon near Tower Bridge or Borough Market, followed by your confirmed 5:30 PM farewell dinner at Blacklock Covent Garden.',
     proTip:
       'Arrive at Sky Garden by 10:45 AM on Wednesday with E-tickets and matching photo ID (no large bags).',
   },
@@ -811,7 +833,7 @@ export const LONDON_TRACKS: LondonTrack[] = [
     thuPlan:
       'Tate Modern galleries and 10th-floor Thames viewing deck, continuing upriver to Tate Britain.',
     proTip:
-      'Book West End seats alongside your Covent Garden dinner reservation by December 22 for prime availability.',
+      'Your confirmed 5:30 PM Blacklock Covent Garden table (1h 45m seating until 7:15 PM) pairs effortlessly with a 7:30 PM West End curtain right around the corner.',
   },
   {
     id: 'track-3',
@@ -942,10 +964,11 @@ export const RESTAURANTS: Restaurant[] = [
     rating: '4.7',
     cuisine: 'London Chophouse',
     proteinHighlight: 'Charcoal-grilled skinny chops over flatbread, aged steaks, and Sunday roasts',
-    address: '16A Bedford St, Covent Garden, London WC2E 9HE, UK',
+    address: '16 Bedford St, Covent Garden, London WC2E 9HE, UK',
     lat: 51.5112,
     lng: -0.1235,
-    bookingTip: 'High demand—reserve by December 22 for evening seating.',
+    bookingTip:
+      'Confirmed ✓ via OpenTable — Thu, Jan 14 at 5:30 PM GMT (Table for 2 under Nicole · Conf ••9984 · 1h 45m seating).',
   },
   {
     id: 'caravan-kx',
@@ -1143,8 +1166,8 @@ export const MAP_LOCATIONS: MapLocation[] = [
     category: 'dining',
     lat: 51.5112,
     lng: -0.1235,
-    subtitle: '4.7 · Classic London chophouse (reserve ahead)',
-    address: '16A Bedford St, Covent Garden, London WC2E 9HE, UK',
+    subtitle: 'Confirmed ✓ · Thu, Jan 14 at 5:30 PM GMT (Table for 2 · Conf ••9984)',
+    address: '16 Bedford St, Covent Garden, London WC2E 9HE, UK',
   },
   {
     id: 'map-brother-marcus',

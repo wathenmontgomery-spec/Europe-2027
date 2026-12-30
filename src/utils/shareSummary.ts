@@ -1,5 +1,6 @@
 import {
   BRADFORD_PREARRIVAL,
+  CONFIRMED_DINING,
   CONFIRMED_FLIGHTS,
   CONFIRMED_HOTELS,
   CONFIRMED_RAIL,
@@ -62,6 +63,7 @@ export function buildShareSummary(selections: TripSelections): string {
     '',
     `London Itinerary: Track ${track.number} — ${track.name}`,
     `• Sky Garden Confirmed ✓ (Order ${CONFIRMED_SKY_GARDEN.maskedOrder} · £0.00): ${CONFIRMED_SKY_GARDEN.visitDate} at ${CONFIRMED_SKY_GARDEN.visitTime} (arrive by 10:45 AM w/ E-tickets & photo ID)`,
+    `• Blacklock Covent Garden Confirmed ✓ (OpenTable Conf ${CONFIRMED_DINING.blacklock.maskedConf}): ${CONFIRMED_DINING.blacklock.reservationDate} at ${CONFIRMED_DINING.blacklock.reservationTime} · Table for 2 (16 Bedford St · 1h 45m seating)`,
     '',
     `Dining Preferences (Zero Oysters): ${
       favNames.length > 0 ? favNames.join(', ') : 'Open to recommendations'
