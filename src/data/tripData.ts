@@ -423,17 +423,15 @@ export const CONFIRMED_SKY_GARDEN = {
   lat: 51.5113,
   lng: -0.0836,
   bookedDate: 'Tue, Dec 29, 2026',
-  visitDate: 'Tue, Jan 12, 2027',
-  visitTime: '1:00 PM GMT (13:00)',
-  isoTimestamp: '2027-01-12T08:00:00-05:00',
-  travelers: '2 Adults (Wathen Montgomery & Nicole Montgomery)',
-  ticketType: 'Weekday Visit Public Access E-Tickets (Email delivery · Show Welcome Host)',
+  visitDate: 'Wed, Jan 13, 2027',
+  visitTime: '11:00 AM GMT (11:00)',
+  isoTimestamp: '2027-01-13T06:00:00-05:00',
+  travelers: '2 Adults (Nicole Montgomery & Wathen Montgomery)',
+  ticketType: 'Community Visit Public Access E-Tickets (2nd Wednesday · Show Welcome Host)',
   priceLabel: '£0.00 GBP (Complimentary)',
-  maskedOrder: '••••-••••7002',
-  hasTimingConflict: true,
-  conflictHeadline: 'Timing Conflict with Confirmed LNER Train (Arrives 1:24 PM)',
-  conflictDetail:
-    'Your confirmed LNER train from Leeds does not reach London King’s Cross until 1:24 PM GMT—after Sky Garden’s strict ~15-minute entry grace window (1:15 PM)—and Sky Garden does not allow large suitcases or offer luggage storage. Drop bags at St. Pancras first and rebook a free slot for Tue, Jan 12 at 2:30 PM+ (or Wed, Jan 13 / Thu, Jan 14).',
+  maskedOrder: '••••-••••4466',
+  arrivalTip:
+    'Arrive by 10:45 AM for airport-style security with your E-tickets and matching photo ID (strict ~15-minute entry window; no large suitcases; no local address proof needed). About 15 minutes by Tube or taxi from St. Pancras London.',
   openingHours: 'Mon 10am–6pm · Tue–Wed 10am–11pm · Thu 10am–12am · Fri 10am–2am',
 } as const;
 
@@ -537,16 +535,14 @@ export const DECISION_DEADLINES: DecisionDeadline[] = [
   {
     id: 'london-bookings',
     priorityNumber: 8,
-    priorityLabel: 'Priority 08 · Timing Alert',
-    title: 'Rebook Sky Garden Slot (1 PM Overlaps 1:24 PM Train) & Book Theatre / Dinner',
-    shortTitle: 'Rebook Sky Garden · Theatre & Dining',
-    deadlineDisplay: 'Rebook ASAP (Slots Open for Jan 12–14)',
-    isoTimestamp: '2027-01-12T08:00:00-05:00',
+    priorityLabel: 'Priority 08 · Sky Garden ✓ · Dining & Theatre',
+    title: 'Sky Garden Confirmed (Wed Jan 13 11 AM ✓) · Book Theatre & Dinner Tables',
+    shortTitle: 'Book West End Theatre & Dining',
+    deadlineDisplay: 'Before Tue, Jan 12 (Sky Garden Booked ✓)',
+    isoTimestamp: '2027-01-12T12:00:00-05:00',
     whyItMatters:
-      'Sky Garden free tickets booked (Order ••••-••••7002) for Tue, Jan 12 at 1:00 PM GMT—rebook to 2:30 PM+ (after dropping bags at St. Pancras) or move to Wed/Thu since LNER arrives King’s Cross at 1:24 PM and Sky Garden has no suitcase storage. Also book West End theatre & Blacklock / My Peshawar tables.',
+      'Sky Garden is confirmed conflict-free for Wed, Jan 13 at 11:00 AM GMT (Order ••••-••••4466 · £0.00). Remaining reservations: West End theatre seats and dinner tables (Blacklock Covent Garden, Brother Marcus, My Peshawar).',
     targetTab: 'explore',
-    actionUrl: VERIFIED_LINKS.skyGarden,
-    actionLabel: 'Rebook Sky Garden',
   },
   {
     id: 'iot-appointment',
@@ -787,15 +783,15 @@ export const LONDON_TRACKS: LondonTrack[] = [
       'Big Ben, Houses of Parliament, and Westminster Bridge',
       'Westminster Abbey nave and medieval cloisters',
       'South Bank riverside promenade across Millennium Bridge to St. Paul’s Cathedral',
-      'Sky Garden (booked Order ••••-••••7002 for Tue Jan 12 1:00 PM — shift to 2:30 PM+ or Wed/Thu to clear 1:24 PM LNER arrival)',
+      'Sky Garden (Confirmed ✓ · Wed, Jan 13 at 11:00 AM GMT · Order ••••-••••4466)',
       'Sunset aperitif or viewing gallery at The Shard',
     ],
     wedPlan:
-      'Morning visit to Westminster Abbey, walk across Westminster Bridge along the South Bank, cross Millennium Bridge to St. Paul’s Cathedral.',
+      'Confirmed 11:00 AM Sky Garden timed entry (Order ••••-••••4466), riverside walk past St. Paul’s Cathedral across Millennium Bridge along the South Bank toward Westminster.',
     thuPlan:
-      'Sky Garden timed entry (currently booked Tue Jan 12 1:00 PM — recommended to move to Tue 2:30 PM+ or Thu morning), riverside coffee near Tower Bridge, twilight drink at The Shard.',
+      'Morning visit to Westminster Abbey and Big Ben, relaxed afternoon near Tower Bridge or Borough Market, twilight drink at The Shard.',
     proTip:
-      'Sky Garden enforces a strict ~15-minute entry window and prohibits large suitcases—drop luggage at St. Pancras first and aim for Tue 2:30 PM+ or Wed/Thu.',
+      'Arrive at Sky Garden by 10:45 AM on Wednesday with E-tickets and matching photo ID (no large bags).',
   },
   {
     id: 'track-2',
@@ -1137,7 +1133,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
     category: 'landmark',
     lat: 51.5113,
     lng: -0.0836,
-    subtitle: 'Booked Order ••••-••••7002 (Tue Jan 12 1:00 PM — timing alert: LNER arrives 1:24 PM)',
+    subtitle: 'Confirmed ✓ · Wed, Jan 13 at 11:00 AM GMT (Order ••••-••••4466 · £0.00)',
     address: '1 Sky Garden Walk, London EC3M 8AF, UK',
   },
   {

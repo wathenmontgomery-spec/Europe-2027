@@ -61,7 +61,7 @@ export function buildShareSummary(selections: TripSelections): string {
     `• Tue, Jan 12 (Ref ${CONFIRMED_RAIL.returnLeg.maskedRef}): Leeds 11:10 AM → King’s Cross 1:24 PM · ${CONFIRMED_RAIL.returnLeg.coach} (${CONFIRMED_RAIL.returnLeg.seats}) · £${CONFIRMED_RAIL.returnLeg.totalGbp.toFixed(2)} GBP`,
     '',
     `London Itinerary: Track ${track.number} — ${track.name}`,
-    `• Sky Garden (Order ${CONFIRMED_SKY_GARDEN.maskedOrder} · £0.00): Booked ${CONFIRMED_SKY_GARDEN.visitDate} at ${CONFIRMED_SKY_GARDEN.visitTime} (⚠ Overlaps 1:24 PM LNER arrival — rebook to 2:30 PM+ or Wed/Thu)`,
+    `• Sky Garden Confirmed ✓ (Order ${CONFIRMED_SKY_GARDEN.maskedOrder} · £0.00): ${CONFIRMED_SKY_GARDEN.visitDate} at ${CONFIRMED_SKY_GARDEN.visitTime} (arrive by 10:45 AM w/ E-tickets & photo ID)`,
     '',
     `Dining Preferences (Zero Oysters): ${
       favNames.length > 0 ? favNames.join(', ') : 'Open to recommendations'

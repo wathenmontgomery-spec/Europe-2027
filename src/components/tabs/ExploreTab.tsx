@@ -99,17 +99,17 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
     },
     {
       date: 'Tue, Jan 12',
-      badge: 'Induction · LNER 11:10 AM · Alert',
+      badge: 'Induction · LNER 11:10 AM',
       location: `Bradford (9:15 AM) · Leeds (11:10 AM) → King’s Cross (1:24 PM)`,
       title: `Wathen IV 9:15 AM Induction (Richmond E59) · Confirmed 11:10 AM LNER South (Coach J · Seats 19, 20)`,
-      detail: `Wathen IV arrives at Richmond Building, Room E59 by 9:15 AM for Welcome & Induction (followed by Wed Jan 13 Re-Freshers Fair & his mandatory 30-min IOT appointment Jan 13–15). Nikki & Wathen III depart Leeds on the confirmed 11:10 AM LNER Azuma (Coach J · Seats 19 & 20 · Ref ••••••0Y9N · £57.20), arriving King’s Cross at 1:24 PM. ${selectedHotel.transitPerk} ⚠ Sky Garden Timing Alert: Your current Sky Garden entry (Order ••••-••••7002 · £0.00) is booked for 1:00 PM GMT today—24 minutes before your train arrives—and Sky Garden does not allow large suitcases; rebook free tickets for 2:30 PM+ today or Wed/Thu.`,
+      detail: `Wathen IV arrives at Richmond Building, Room E59 by 9:15 AM for Welcome & Induction (followed by Wed Jan 13 Re-Freshers Fair & his mandatory 30-min IOT appointment Jan 13–15). Nikki & Wathen III depart Leeds on the confirmed 11:10 AM LNER Azuma (Coach J · Seats 19 & 20 · Ref ••••••0Y9N · £57.20), arriving King’s Cross at 1:24 PM. ${selectedHotel.transitPerk}`,
     },
     {
       date: 'Wed, Jan 13',
-      badge: `Track ${selectedTrack.number} · Day One`,
-      location: 'Central London',
-      title: selectedTrack.name,
-      detail: `${selectedTrack.wedPlan}${
+      badge: `Sky Garden 11 AM · Track ${selectedTrack.number}`,
+      location: 'Sky Garden (11:00 AM) · Central London',
+      title: `Confirmed 11:00 AM Sky Garden · ${selectedTrack.name}`,
+      detail: `Confirmed Sky Garden public access at 11:00 AM GMT (Order ${CONFIRMED_SKY_GARDEN.maskedOrder} · arrive by 10:45 AM with E-tickets & photo ID). ${selectedTrack.wedPlan}${
         londonFavs.length > 0
           ? ` Highlighted dining selection: ${londonFavs[0].name}.`
           : ''
@@ -384,19 +384,19 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
               </p>
             </div>
             <PassportStamp
-              label="Timing Alert"
-              sublabel="Overlaps 1:24 PM Train"
-              tone="crimson"
+              label="Confirmed ✓"
+              sublabel="Wed Jan 13 · 11 AM"
+              tone="emerald"
             />
           </div>
 
           <div className="mt-5 grid divide-y divide-stone-hairline border-y border-stone-hairline bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            <div className="p-4">
-              <p className="brochure-eyebrow text-bordeaux">Booked Entry Slot</p>
+            <div className="bg-pine-tint/45 p-4">
+              <p className="brochure-eyebrow text-pine">Confirmed Entry Slot</p>
               <p className="mt-1.5 font-display text-xl text-charcoal">
                 {CONFIRMED_SKY_GARDEN.visitDate}
               </p>
-              <p className="text-sm font-medium text-bordeaux">
+              <p className="text-sm font-medium text-pine">
                 {CONFIRMED_SKY_GARDEN.visitTime}
               </p>
             </div>
@@ -411,9 +411,9 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
             </div>
             <div className="p-4 flex flex-col justify-between">
               <div>
-                <p className="brochure-eyebrow">Slot Countdown</p>
+                <p className="brochure-eyebrow">Entry Countdown</p>
                 <p className="mt-1 mb-2 text-xs font-light text-graphite">
-                  Present E-tickets to Welcome Host on arrival
+                  {CONFIRMED_SKY_GARDEN.ticketType}
                 </p>
               </div>
               <CountdownChip
@@ -424,24 +424,13 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
             </div>
           </div>
 
-          {/* Bordeaux Timing Conflict Alert */}
-          <div className="mt-5 border-l-2 border-bordeaux bg-bordeaux-tint/45 py-3.5 pl-5 pr-4">
-            <p className="brochure-eyebrow text-bordeaux">
-              ⚠ {CONFIRMED_SKY_GARDEN.conflictHeadline}
+          {/* Arrival Protocol & Directions */}
+          <div className="mt-5 flex flex-col justify-between gap-4 border-l border-pine pl-5 sm:flex-row sm:items-center">
+            <p className="text-sm font-light leading-relaxed text-graphite">
+              <span className="font-medium text-charcoal">Arrival Protocol:</span>{' '}
+              {CONFIRMED_SKY_GARDEN.arrivalTip}
             </p>
-            <p className="mt-1.5 text-sm font-light leading-relaxed text-charcoal">
-              {CONFIRMED_SKY_GARDEN.conflictDetail}
-            </p>
-            <div className="mt-3.5 flex flex-wrap gap-2.5">
-              <a
-                href={VERIFIED_LINKS.skyGarden}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm bg-bordeaux px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white transition hover:opacity-90"
-              >
-                <span>Rebook Free Slot (Sky Garden)</span>
-                <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
-              </a>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
               <a
                 href={getAppleMapsUrl(
                   'Sky Garden London',
@@ -450,10 +439,24 @@ export const ExploreTab: React.FC<ExploreTabProps> = ({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-charcoal bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:bg-charcoal hover:text-white"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm bg-pine px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white transition hover:bg-pine-dark"
               >
                 <Navigation className="h-3.5 w-3.5 stroke-[1.5]" />
                 <span>Apple Maps</span>
+              </a>
+              <a
+                href={getGoogleMapsUrl(
+                  'Sky Garden London',
+                  CONFIRMED_SKY_GARDEN.address,
+                  CONFIRMED_SKY_GARDEN.lat,
+                  CONFIRMED_SKY_GARDEN.lng
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-stone-hairline bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition hover:border-charcoal"
+              >
+                <MapPin className="h-3.5 w-3.5 stroke-[1.5]" />
+                <span>Google Maps</span>
               </a>
             </div>
           </div>
